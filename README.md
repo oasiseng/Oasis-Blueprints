@@ -72,6 +72,10 @@ bundled with the skill, which the tests also use; they are not the same sets. To
 - **Residential set from CAD** is a 14-sheet set for a new house (cover, civil, architectural, electrical,
   structural) whose linework is redrawn from CAD plots. Names, address, parcel and elevations are placeholders,
   and the site plans, maps and third-party details are left out.
+- **Detached patio cover** is a finished six-sheet set for a new detached structure, a freestanding open patio
+  cover beside a pool, with a site plan, structural notes and wind design, plans, elevations and details. Its
+  drawings are drawn by script (`source/pdraw.py`) and placed by the `cadset` job type. The address, names and lot
+  are placeholders.
 - **Detached ADU** is a 23-sheet draft set for a small accessory dwelling, with mechanical and plumbing
   sheets as well. It is published as a pre-drawn HTML copy; its project file follows when the job is final.
   Names, address and parcel are placeholders, and the site plan, maps and rendering are left out.
@@ -88,6 +92,7 @@ bundled with the skill, which the tests also use; they are not the same sets. To
 | Sunroom repair | `sunroom` (existing + new, imperial), 3 sheets, finished | [Live sheet set](https://oasisengineering.com/blueprints/examples/sunroom-repair/) · [PDF](https://oasisengineering.com/blueprints/examples/sunroom-repair/sheet-set.pdf) · [`project.json`](examples/sheet-sets/sunroom-repair/project.json) |
 | Site plan | `siteplan` (survey extract + one new building, decimal feet), 2 sheets, finished | [`project.json`](examples/sheet-sets/site-plan/project.json) · [`siteplan.js`](examples/sheet-sets/site-plan/siteplan.js) · [cover](examples/sheet-sets/site-plan/preview-cover.png) · [site plan sheet](examples/sheet-sets/site-plan/preview-site.png) |
 | Residential set from CAD | `cadset` (CAD linework in kit panels, native notes and tables), 14 sheets | [About and how to build](examples/sheet-sets/residential-set/README.md) · [`project.json`](examples/sheet-sets/residential-set/project.json) · [cover](examples/sheet-sets/residential-set/preview-cover.png) |
+| Detached patio cover | `cadset` (drawings from `source/pdraw.py` in kit panels, native notes and tables), 6 sheets, finished | [About and how to build](examples/sheet-sets/detached-patio-cover/README.md) · [`project.json`](examples/sheet-sets/detached-patio-cover/project.json) · [cover](examples/sheet-sets/detached-patio-cover/preview-cover.png) · [plans](examples/sheet-sets/detached-patio-cover/preview-framing.png) |
 | Detached ADU | pre-drawn copy of a full small-building set (civil, architectural, mechanical, plumbing, electrical, structural), 23 sheets, draft | [About](examples/sheet-sets/adu/README.md) · [`sheet-set.html`](examples/sheet-sets/adu/sheet-set.html) · [cover](examples/sheet-sets/adu/preview-cover.png) |
 | Detail library | `library` (sheets of standard details only), 12 sheets | [`project.json`](examples/sheet-sets/detail-library/project.json) · [sheet pictures](library/details/typical/sheets/) |
 | Manufactured home foundation | `manufactured-home` (site, foundation and deck sheets from one project file), 4 sheets, draft with open items | [`project.json`](examples/sheet-sets/manufactured-home/project.json) · [cover](examples/sheet-sets/manufactured-home/preview-cover.png) · [site plan](examples/sheet-sets/manufactured-home/preview-site.png) · [foundation](examples/sheet-sets/manufactured-home/preview-foundation.png) · [entry decks](examples/sheet-sets/manufactured-home/preview-deck.png) |

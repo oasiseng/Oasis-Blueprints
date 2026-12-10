@@ -1,0 +1,631 @@
+{
+ "schema": "oasis-blueprints/0.2",
+ "jobType": "cadset",
+ "status": "construction",
+ "project": {
+  "title": "Detached Patio Cover",
+  "subtitle": "Freestanding 18' x 20' open cover beside the pool",
+  "number": "EX-002",
+  "address": "123 Example St",
+  "locality": "Anytown, FL 00000",
+  "permit": "PERMIT-000000",
+  "use": "Open, unenclosed accessory structure. No change to the residence, the pool or the site grading."
+ },
+ "people": {
+  "drawnBy": "Drafter",
+  "checkedBy": "Engineer"
+ },
+ "issue": {
+  "copyright": "The Engineer reserves the common law copyright and other property rights in these plans. These plans are not to be reproduced, changed, or copied in any form or manner whatsoever, nor are they to be assigned to a third party without first obtaining the written permission and consent of the Engineer.",
+  "date": "2026-12-10",
+  "rev": "0",
+  "revisions": [
+   {
+    "no": "0",
+    "text": "Released for construction",
+    "date": "2026-12-10"
+   }
+  ],
+  "internal": []
+ },
+ "geometry": {
+  "units": "in",
+  "source": "Drawings: source/pdraw.py, written as SVG pages into the CAD sheet data at the end of cadset.js. The A0.0 symbols legend is CAD sheet data in the kit's DWG-sheet format.",
+  "textEdits": [],
+  "callBeforeYouDig": {
+   "text": [
+    "**Call 811, nationwide.** Know what's below. Call before you dig.",
+    "It is the contractor's responsibility to contact utility companies prior to any construction. The location of utilities shown on these plans are approximate and possibly incomplete, therefore certification to the location of all underground utilities is withheld."
+   ]
+  },
+  "sheets": {
+   "A0.0": {
+    "panels": [
+     {
+      "kind": "job",
+      "x": 0,
+      "y": 0,
+      "w": 5.0,
+      "h": 3.0,
+      "size": 17
+     },
+     {
+      "kind": "dig",
+      "x": 0,
+      "y": 3.12,
+      "w": 5.0,
+      "h": 2.02,
+      "img": 0.9
+     },
+     {
+      "html": "<table style=\"border-collapse:collapse;width:100%;font-size:11.5pt;line-height:1.3\"><tr><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Design criteria</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Value</th></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Building code</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Florida Building Code, 8th Edition (2023)</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Wind loads</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">ASCE 7-22</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Ultimate design wind speed</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">120 mph (3-second gust)</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Nominal design wind speed</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">93 mph</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Risk category</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">II</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Wind exposure</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">C, all directions</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Mean roof height, h</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">9 ft</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Internal pressure coefficient</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">+0.18 / -0.18</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Lumber</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Southern Pine No. 2; posts pressure treated</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Concrete</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">3,000 psi at 28 days</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Reinforcing</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">ASTM A615 grade 60</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Soil bearing</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">2,000 psf</td></tr></table>",
+      "title": "Design criteria",
+      "x": 5.12,
+      "y": 0,
+      "w": 7.3,
+      "h": 5.14
+     },
+     {
+      "kind": "scope",
+      "x": 12.54,
+      "y": 0,
+      "w": 6.2,
+      "h": 5.14
+     },
+     {
+      "html": "<p><b>SITE ADDRESS:</b> 123 Example St, Anytown, FL 00000</p><p><b>JURISDICTION:</b> Example County</p><p><b>PROJECT TYPE:</b> New detached accessory structure (open patio cover)</p><p><b>STRUCTURE:</b> 18'-0\" x 20'-0\" (360 sq ft), one story, wood framed, open on all sides</p><p><b>ROOF:</b> 26 ga. metal R-panel on 19/32\" sheathing, slope 1/2 : 12</p><p><b>FOUNDATION:</b> Six 18\" diameter x 36\" deep concrete footings</p><p><b>IMPERVIOUS AREA:</b> No increase. The cover is over the existing paver pool deck</p><p><b>ELECTRICAL:</b> Not part of this set</p>",
+      "cls": "cn",
+      "size": 10,
+      "title": "Project information",
+      "x": 18.86,
+      "y": 0,
+      "w": 7.6,
+      "h": 5.14
+     },
+     {
+      "html": "<p><b>OWNER:</b> Owner name</p><p><b>CONTRACTOR:</b> Contractor name</p><p><b>ENGINEER:</b> Your Company</p><p>Street address, City, State ZIP</p>",
+      "cls": "cn",
+      "size": 11,
+      "title": "Project contacts",
+      "x": 26.58,
+      "y": 0,
+      "w": 5.22,
+      "h": 5.14
+     },
+     {
+      "html": "<div style=\"columns:3;column-gap:.25in;font-size:8.6pt;line-height:1.28\"><div style=\"break-inside:avoid\"><b>&amp;</b> AND</div><div style=\"break-inside:avoid\"><b>@</b> AT</div><div style=\"break-inside:avoid\"><b>Ø</b> DIAMETER</div><div style=\"break-inside:avoid\"><b>AB</b> ANCHOR BOLT</div><div style=\"break-inside:avoid\"><b>ABV</b> ABOVE</div><div style=\"break-inside:avoid\"><b>ACOUST</b> ACOUSTICAL</div><div style=\"break-inside:avoid\"><b>ACT</b> ACOUSTIC CEILING TILE</div><div style=\"break-inside:avoid\"><b>AFF</b> ABOVE FINISH FLOOR</div><div style=\"break-inside:avoid\"><b>ALUM</b> ALUMINUM</div><div style=\"break-inside:avoid\"><b>AP</b> ACCESS PANEL</div><div style=\"break-inside:avoid\"><b>APPROX</b> APPROXIMATELY</div><div style=\"break-inside:avoid\"><b>ARCH</b> ARCHITECTURAL</div><div style=\"break-inside:avoid\"><b>BB</b> BULLETIN BOARD</div><div style=\"break-inside:avoid\"><b>BC</b> BOOKCASE</div><div style=\"break-inside:avoid\"><b>BIN SC</b> STORAGE CABINET W/BINS</div><div style=\"break-inside:avoid\"><b>BLK</b> BLOCK</div><div style=\"break-inside:avoid\"><b>BLDG</b> BUILDING</div><div style=\"break-inside:avoid\"><b>BLKG</b> BLOCKING</div><div style=\"break-inside:avoid\"><b>BLKHD</b> BULKHEAD</div><div style=\"break-inside:avoid\"><b>BM</b> BEAM</div><div style=\"break-inside:avoid\"><b>B.O.</b> BOTTOM OF</div><div style=\"break-inside:avoid\"><b>BOT</b> BOTTOM</div><div style=\"break-inside:avoid\"><b>B.R.</b> BULLET RESISTANT</div><div style=\"break-inside:avoid\"><b>BRNG</b> BEARING</div><div style=\"break-inside:avoid\"><b>C</b> CENTER LINE</div><div style=\"break-inside:avoid\"><b>CFLS</b> COUNTER FLASHING</div><div style=\"break-inside:avoid\"><b>CJ</b> CONTROL JOINT</div><div style=\"break-inside:avoid\"><b>CL</b> CLOSET CLG-CEILING</div><div style=\"break-inside:avoid\"><b>CMU</b> CONCRETE MASONRY UNIT</div><div style=\"break-inside:avoid\"><b>CSMU</b> CALCIUM SILICATE MASONRY UNIT</div><div style=\"break-inside:avoid\"><b>CND</b> CONDUIT</div><div style=\"break-inside:avoid\"><b>COL.</b> COLUMN</div><div style=\"break-inside:avoid\"><b>COOR</b> COORDINATE</div><div style=\"break-inside:avoid\"><b>CONC</b> CONCRETE</div><div style=\"break-inside:avoid\"><b>CONST</b> CONSTRUCTION</div><div style=\"break-inside:avoid\"><b>CONT</b> CONTINUOUS</div><div style=\"break-inside:avoid\"><b>C.T.</b> CERAMIC TILE</div><div style=\"break-inside:avoid\"><b>CTSK</b> COUNTERSUNK</div><div style=\"break-inside:avoid\"><b>CU</b> CUBIC</div><div style=\"break-inside:avoid\"><b>CU FT</b> CUBIC FOOT</div><div style=\"break-inside:avoid\"><b>CU YD</b> CUBIC YARD</div><div style=\"break-inside:avoid\"><b>D</b> DRYER</div><div style=\"break-inside:avoid\"><b>DEG</b> DEGREE</div><div style=\"break-inside:avoid\"><b>DIA</b> DIAMETER</div><div style=\"break-inside:avoid\"><b>DIM</b> DIMENSION</div><div style=\"break-inside:avoid\"><b>DL</b> DEAD LOAD</div><div style=\"break-inside:avoid\"><b>DMPR</b> DAMPER</div><div style=\"break-inside:avoid\"><b>DN</b> DOWN</div><div style=\"break-inside:avoid\"><b>DR</b> DOOR</div><div style=\"break-inside:avoid\"><b>DS</b> DOWNSPOUT</div><div style=\"break-inside:avoid\"><b>DSC</b> DIGITAL SCREEN DTL-DETAIL</div><div style=\"break-inside:avoid\"><b>DWG</b> DRAWING</div><div style=\"break-inside:avoid\"><b>EA</b> EACH</div><div style=\"break-inside:avoid\"><b>ELEC</b> ELECTRICAL</div><div style=\"break-inside:avoid\"><b>EL</b> ELEVATION</div><div style=\"break-inside:avoid\"><b>ELEV</b> ELEVATION</div><div style=\"break-inside:avoid\"><b>EMR</b> ELEVATOR MACHINE ROOM</div><div style=\"break-inside:avoid\"><b>ENT</b> ENTRANCE, ENTRY</div><div style=\"break-inside:avoid\"><b>EQ</b> EQUAL</div><div style=\"break-inside:avoid\"><b>EST</b> ESTIMATE</div><div style=\"break-inside:avoid\"><b>EW</b> EACH WAY</div><div style=\"break-inside:avoid\"><b>EXIST</b> EXISTING</div><div style=\"break-inside:avoid\"><b>EXST</b> EXISTING</div><div style=\"break-inside:avoid\"><b>EXT</b> EXTERIOR</div><div style=\"break-inside:avoid\"><b>EXP</b> EXPOSED</div><div style=\"break-inside:avoid\"><b>EXP JT</b> EXPANSION JOINT</div><div style=\"break-inside:avoid\"><b>FC</b> FILE CABINET</div><div style=\"break-inside:avoid\"><b>FD</b> FLOOR DRAIN</div><div style=\"break-inside:avoid\"><b>F.E.</b> FIRE EXTINGUISHER</div><div style=\"break-inside:avoid\"><b>F.E.C.</b> FIRE EXTINGUISHER CABINET</div><div style=\"break-inside:avoid\"><b>FF</b> FINISHED FLOOR</div><div style=\"break-inside:avoid\"><b>FF EL</b> FINISHED FLOOR ELEVATION</div><div style=\"break-inside:avoid\"><b>FG</b> FINISHED GRADE</div><div style=\"break-inside:avoid\"><b>FHY</b> FIRE HYDRANT</div><div style=\"break-inside:avoid\"><b>FIN</b> FINISH</div><div style=\"break-inside:avoid\"><b>FIN FL</b> FINISHED FLOOR</div><div style=\"break-inside:avoid\"><b>FL</b> FLOOR</div><div style=\"break-inside:avoid\"><b>FLEX</b> FLEXIBLE</div><div style=\"break-inside:avoid\"><b>FLOUR</b> FLOURESCENT</div><div style=\"break-inside:avoid\"><b>FND</b> FOUNDATION</div><div style=\"break-inside:avoid\"><b>FPM</b> FEET PER MINUTE</div><div style=\"break-inside:avoid\"><b>FRT</b> FIRE RETARDANT TREATED</div><div style=\"break-inside:avoid\"><b>FRP</b> FIBER REINFORCED PLASTIC</div><div style=\"break-inside:avoid\"><b>FSK</b> FOIL SCRIM KRAFT</div><div style=\"break-inside:avoid\"><b>FT</b> FEET, FOOT</div><div style=\"break-inside:avoid\"><b>FTG</b> FOOTING</div><div style=\"break-inside:avoid\"><b>GA</b> GAGE, GAUGE</div><div style=\"break-inside:avoid\"><b>GALV</b> GALVANIZED</div><div style=\"break-inside:avoid\"><b>GL</b> GLASS, GLAZING</div><div style=\"break-inside:avoid\"><b>GND</b> GROUND</div><div style=\"break-inside:avoid\"><b>GRTG</b> GRATING</div><div style=\"break-inside:avoid\"><b>GD</b> GEAR DRYER</div><div style=\"break-inside:avoid\"><b>GW</b> GEAR WASHER</div><div style=\"break-inside:avoid\"><b>GWB</b> GYPSUM WALL BOARD</div><div style=\"break-inside:avoid\"><b>HC</b> HANDICAPPED</div><div style=\"break-inside:avoid\"><b>HD</b> HEAD</div><div style=\"break-inside:avoid\"><b>HM</b> HOLLOW METAL</div><div style=\"break-inside:avoid\"><b>HORIZ</b> HORIZONTAL</div><div style=\"break-inside:avoid\"><b>HR</b> HOUR</div><div style=\"break-inside:avoid\"><b>HT</b> HEIGHT</div><div style=\"break-inside:avoid\"><b>ID</b> INSIDE DIAMETER</div><div style=\"break-inside:avoid\"><b>IN</b> INCH</div><div style=\"break-inside:avoid\"><b>INFO</b> INFORMATION</div><div style=\"break-inside:avoid\"><b>INSUL</b> INSULATION</div><div style=\"break-inside:avoid\"><b>JB</b> JUNCTION BOX</div><div style=\"break-inside:avoid\"><b>JST</b> JOIST</div><div style=\"break-inside:avoid\"><b>JT</b> JOINT</div><div style=\"break-inside:avoid\"><b>LG</b> LONG</div><div style=\"break-inside:avoid\"><b>LL</b> LIVE LOAD</div><div style=\"break-inside:avoid\"><b>LSC</b> LIFE SAFETY CODE</div><div style=\"break-inside:avoid\"><b>LTG</b> LIGHTING</div><div style=\"break-inside:avoid\"><b>MACH</b> MACHINE</div><div style=\"break-inside:avoid\"><b>MAT'L</b> MATERIAL</div><div style=\"break-inside:avoid\"><b>MAX</b> MAXIMUM</div><div style=\"break-inside:avoid\"><b>MB</b> MURPHY BED</div><div style=\"break-inside:avoid\"><b>MBT</b> MARBLE THRESHOLD</div><div style=\"break-inside:avoid\"><b>MECH</b> MECH</div><div style=\"break-inside:avoid\"><b>MFR</b> MANUFACTURER</div><div style=\"break-inside:avoid\"><b>MH</b> MANHOLE</div><div style=\"break-inside:avoid\"><b>MIN</b> MINIMUM</div><div style=\"break-inside:avoid\"><b>MO</b> MASONRY OPENING</div><div style=\"break-inside:avoid\"><b>M.O.D.</b> MOTOR OPERATED DAMPER</div><div style=\"break-inside:avoid\"><b>MSNRY</b> MASONRY</div><div style=\"break-inside:avoid\"><b>M.T.</b> METAL THRESHOLD</div><div style=\"break-inside:avoid\"><b>MET</b> METAL</div><div style=\"break-inside:avoid\"><b>MTD</b> MOUNTED</div><div style=\"break-inside:avoid\"><b>NA</b> NOT APPLICABLE</div><div style=\"break-inside:avoid\"><b>NIC</b> NOT IN CONTRACT</div><div style=\"break-inside:avoid\"><b>NO</b> NUMBER</div><div style=\"break-inside:avoid\"><b>NTS</b> NOT TO SCALE</div><div style=\"break-inside:avoid\"><b>O/C</b> ON CENTER</div><div style=\"break-inside:avoid\"><b>OD</b> OUTSIDE DIAMETER</div><div style=\"break-inside:avoid\"><b>OPNG</b> OPENING</div><div style=\"break-inside:avoid\"><b>OPP</b> OPPOSITE</div><div style=\"break-inside:avoid\"><b>OPP HND</b> OPPOSITE HAND</div><div style=\"break-inside:avoid\"><b>OV</b> OVER</div><div style=\"break-inside:avoid\"><b>OVHD</b> OVERHEAD</div><div style=\"break-inside:avoid\"><b>PLYWD</b> PLYWOOD</div><div style=\"break-inside:avoid\"><b>PNLBD</b> PANELBOARD</div><div style=\"break-inside:avoid\"><b>PNT/ PT</b> PAINT</div><div style=\"break-inside:avoid\"><b>POLYISO</b> POLYISOCYANURATE</div><div style=\"break-inside:avoid\"><b>PRESS</b> PRESSURE</div><div style=\"break-inside:avoid\"><b>PROJ</b> PROJECT</div><div style=\"break-inside:avoid\"><b>PROP</b> PROPERTY</div><div style=\"break-inside:avoid\"><b>PSF</b> POUNDS PER SQUARE FOOT</div><div style=\"break-inside:avoid\"><b>PSI</b> POUNDS PER SQUARE INCH</div><div style=\"break-inside:avoid\"><b>PT</b> PRESSURE TREATED</div><div style=\"break-inside:avoid\"><b>PTD</b> PAINTED</div><div style=\"break-inside:avoid\"><b>PVC</b> POLYVINYL CHLORIDE</div><div style=\"break-inside:avoid\"><b>PVMT</b> PAVEMENT</div><div style=\"break-inside:avoid\"><b>PWT</b> PREFABRICATED WOOD TRUSS</div><div style=\"break-inside:avoid\"><b>R</b> RADIUS</div><div style=\"break-inside:avoid\"><b>RCP</b> REFLECTED CEILING PLAN</div><div style=\"break-inside:avoid\"><b>REINF</b> REINFORCING, REINFORCED</div><div style=\"break-inside:avoid\"><b>REQD</b> REQUIRED</div><div style=\"break-inside:avoid\"><b>REV</b> REVISION</div><div style=\"break-inside:avoid\"><b>RGD</b> RIGID</div><div style=\"break-inside:avoid\"><b>RM</b> ROOM</div><div style=\"break-inside:avoid\"><b>RO</b> ROUGH OPENING</div><div style=\"break-inside:avoid\"><b>RST</b> REINFORCING STEEL</div><div style=\"break-inside:avoid\"><b>SB</b> SMART BOARD</div><div style=\"break-inside:avoid\"><b>SC</b> STORAGE CABINET</div><div style=\"break-inside:avoid\"><b>SCD</b> SEE CIVIL DRAWINGS</div><div style=\"break-inside:avoid\"><b>SCHED</b> SCHEDULE</div><div style=\"break-inside:avoid\"><b>SD</b> STORM DRAIN</div><div style=\"break-inside:avoid\"><b>SED</b> SEE ELECTRICAL DRAWINGS</div><div style=\"break-inside:avoid\"><b>SECT</b> SECTION</div><div style=\"break-inside:avoid\"><b>SF</b> SQUARE FOOT</div><div style=\"break-inside:avoid\"><b>SI</b> SQUARE INCH</div><div style=\"break-inside:avoid\"><b>SIM</b> SIMILAR</div><div style=\"break-inside:avoid\"><b>SLP</b> SLOPE</div><div style=\"break-inside:avoid\"><b>SMD</b> SEE MECHANICAL DRAWINGS</div><div style=\"break-inside:avoid\"><b>SPCL</b> SPECIAL</div><div style=\"break-inside:avoid\"><b>SPEC</b> SPECIFICATIONS</div><div style=\"break-inside:avoid\"><b>SPLY</b> SUPPLY</div><div style=\"break-inside:avoid\"><b>SQ</b> SQUARE</div><div style=\"break-inside:avoid\"><b>SS</b> STAINLESS STEEL</div><div style=\"break-inside:avoid\"><b>SSD</b> SEE STRUCTURAL DRAWINGS</div><div style=\"break-inside:avoid\"><b>ST</b> STREET</div><div style=\"break-inside:avoid\"><b>STD</b> STANDARD</div><div style=\"break-inside:avoid\"><b>STL</b> STEEL</div><div style=\"break-inside:avoid\"><b>STOR</b> STORAGE</div><div style=\"break-inside:avoid\"><b>STRUC</b> STRUCTURAL</div><div style=\"break-inside:avoid\"><b>SUSP</b> SUSPENDED</div><div style=\"break-inside:avoid\"><b>SW</b> SWITCH</div><div style=\"break-inside:avoid\"><b>SYS</b> SYSTEM</div><div style=\"break-inside:avoid\"><b>T &amp; B</b> TOP AND BOTTOM</div><div style=\"break-inside:avoid\"><b>T.B.</b> TACK BOARD</div><div style=\"break-inside:avoid\"><b>T.B.D.</b> TO BE DETERMINED</div><div style=\"break-inside:avoid\"><b>TEMP</b> TEMPERATURE</div><div style=\"break-inside:avoid\"><b>THK</b> THICK</div><div style=\"break-inside:avoid\"><b>T&amp;G</b> TONGUE &amp; GROOVE</div><div style=\"break-inside:avoid\"><b>T0</b> TOP OF</div><div style=\"break-inside:avoid\"><b>TOB</b> TOP OF BEARING POINT</div><div style=\"break-inside:avoid\"><b>TOC</b> TOP OF CONCRETE</div><div style=\"break-inside:avoid\"><b>TOF</b> TOP OF FOOTING</div><div style=\"break-inside:avoid\"><b>TOM</b> TOP OF MASONRY</div><div style=\"break-inside:avoid\"><b>TOP</b> TOP OF PAVEMENT, PARAPET</div><div style=\"break-inside:avoid\"><b>TOS</b> TOP OF STEEL</div><div style=\"break-inside:avoid\"><b>TRTD</b> TREATED</div><div style=\"break-inside:avoid\"><b>T.S.</b> TRANSITION STRIP</div><div style=\"break-inside:avoid\"><b>TYP</b> TYPICAL</div><div style=\"break-inside:avoid\"><b>UGND</b> UNDERGROUND</div><div style=\"break-inside:avoid\"><b>UL</b> UNDERWRITERS LAB</div><div style=\"break-inside:avoid\"><b>UNO</b> UNLESS NOTE OTHERWISE</div><div style=\"break-inside:avoid\"><b>UON</b> UNLESS OTHERWISE NOTED</div><div style=\"break-inside:avoid\"><b>VB</b> VAPOR BARRIER</div><div style=\"break-inside:avoid\"><b>VERT</b> VERTICAL</div><div style=\"break-inside:avoid\"><b>VIF</b> VERIFY IN FIELD</div><div style=\"break-inside:avoid\"><b>VOL</b> VOLUME</div><div style=\"break-inside:avoid\"><b>W</b> WASHER</div><div style=\"break-inside:avoid\"><b>W/</b> WITH</div><div style=\"break-inside:avoid\"><b>W/0</b> WITHOUT</div><div style=\"break-inside:avoid\"><b>W.B.</b> WHITEBOARD</div><div style=\"break-inside:avoid\"><b>WD</b> WOOD</div><div style=\"break-inside:avoid\"><b>WR</b> WATER RESISTANT</div><div style=\"break-inside:avoid\"><b>WS</b> WORKSTATION</div><div style=\"break-inside:avoid\"><b>WTRPRF</b> WATERPROOF</div><div style=\"break-inside:avoid\"><b>WWF</b> WELDED WIRE FABRIC</div><div style=\"break-inside:avoid\"><b>WWM</b> WELDED WIRE MESH</div></div>",
+      "title": "Abbreviations",
+      "x": 0,
+      "y": 5.26,
+      "w": 10.4,
+      "h": 12.1
+     },
+     {
+      "page": "hA00",
+      "crop": [
+       7.85,
+       18.45,
+       12.0,
+       22.75
+      ],
+      "x": 0,
+      "y": 17.48,
+      "w": 10.4,
+      "h": 5.12,
+      "title": "Symbols",
+      "nts": true,
+      "noOverlay": true
+     },
+     {
+      "html": "<p style=\"margin:0 0 .04in\"><b>SCOPE COVERED BY THESE PLANS</b></p><p>THE ENGINEER IS RESPONSIBLE FOR THE ENGINEERING DESIGN OF THE STRUCTURAL SYSTEM SHOWN IN THESE PLANS, INCLUDING THE FOUNDATION, FRAMING, CONNECTIONS, AND ASSOCIATED DESIGN DETAILS. ARCHITECTURAL AND SITE PLAN INFORMATION IS INCLUDED FOR PERMITTING AND COORDINATION PURPOSES, AS APPLICABLE TO THE PROJECT SCOPE.</p><p>THE CONTRACTOR SHALL BE RESPONSIBLE FOR VERIFYING FIELD CONDITIONS AND DIMENSIONS, COORDINATING ALL TRADES, AND PERFORMING THE WORK IN ACCORDANCE WITH THE APPROVED PLANS, APPLICABLE CODES, AND MANUFACTURER'S INSTALLATION REQUIREMENTS. CONSTRUCTION MEANS, METHODS, SEQUENCING, TEMPORARY BRACING, JOBSITE SAFETY, AND WORKMANSHIP REMAIN THE RESPONSIBILITY OF THE CONTRACTOR.</p><p>ANY DISCREPANCIES, UNFORESEEN CONDITIONS, OR PROPOSED DEVIATIONS FROM THE APPROVED PLANS SHALL BE REPORTED TO THE ENGINEER PRIOR TO PROCEEDING WITH THE AFFECTED WORK. ENGINEERING REVIEW OF SUBSTITUTIONS OR DESIGN CHANGES SHALL BE REQUIRED WHERE APPLICABLE.</p><p>ENGINEERING RESPONSIBILITY IS LIMITED TO THE SYSTEMS AND WORK EXPRESSLY IDENTIFIED IN THE CONTRACT DOCUMENTS. SITE INSPECTIONS, CONSTRUCTION SUPERVISION, AND VERIFICATION OF CONCEALED CONDITIONS ARE NOT INCLUDED UNLESS SEPARATELY AUTHORIZED.</p><p>CONTRACTOR SHALL FIELD VERIFY EXISTING UTILITY LOCATIONS, SERVICE CAPACITIES, CONNECTION POINTS, AND SITE CONDITIONS PRIOR TO CONSTRUCTION. ANY REQUIRED UTILITY UPGRADES OR MODIFICATIONS NOT SPECIFICALLY SHOWN SHALL BE COORDINATED WITH THE ENGINEER AND APPLICABLE UTILITY PROVIDERS.</p><p style=\"margin:.1in 0 .04in\"><b>GENERAL NOTES</b></p><ol style=\"margin:0;padding-left:1.5em\"><li style=\"margin-bottom:.05in\">ALL WORK SHALL CONFORM TO THE REQUIREMENTS OF APPLICABLE FEDERAL, STATE, AND LOCAL CODES AND OTHER REQUIREMENTS WHICH HAVE BEEN ADOPTED BY THE LOCAL JURISDICTION OR ARE OTHERWISE APPLICABLE TO THIS PROJECT.</li><li style=\"margin-bottom:.05in\">INDIVIDUAL CONTRACTORS TO PROVIDE THEIR OWN PLANNING AND PAPERWORK FOR PERMITTING AND APPROVAL.</li><li style=\"margin-bottom:.05in\">CONTRACTOR TO COORDINATE WITH COUNTY AND PERMITTING AUTHORITIES ANY INSPECTIONS OR APPROVALS NEEDED TO SATISFY PERMIT REQUIREMENTS.</li><li style=\"margin-bottom:.05in\">THE CONTRACTOR IS RESPONSIBLE FOR REPAIRING ANY DAMAGE TO EXISTING FACILITIES, ABOVE OR BELOW GROUND, THAT MAY OCCUR AS A RESULT OF THE WORK PERFORMED, BY THE CONTRACTOR OR SUBCONTRACTORS, AS CALLED FOR IN THESE CONTRACT DOCUMENTS.</li><li style=\"margin-bottom:.05in\">WRITTEN DIMENSIONS SHALL HAVE PRECEDENCE OVER SCALED DIMENSIONS.</li><li style=\"margin-bottom:.05in\">THESE DRAWINGS SHALL BE CONSIDERED SUBSTANTIALLY COMPLETE. IT IS THE RESPONSIBILITY OF THE GENERAL CONTRACTOR TO PROVIDE ALL LABOR AND MATERIALS NECESSARY TO RENDER THE WORK COMPLETE, AS IS THE INTENT OF THESE DRAWINGS, EITHER SHOWN OR INFERRED HEREIN, THROUGH PROPER AND ESTABLISHED CONSTRUCTION PRACTICES.</li><li style=\"margin-bottom:.05in\">EXISTING CONSTRUCTION DETAILS SHOWN HEREIN ARE ASSUMED TO BE SUBSTANTIALLY CORRECT AND MAY NOT DEPICT THE ACTUAL CONDITION.</li><li style=\"margin-bottom:.05in\">AREAS TO BE PATCHED ARE INTENDED TO BE PATCHED WITH SIMILAR MATERIALS.</li><li style=\"margin-bottom:.05in\">AN APPROVED SET OF PLANS, WITH REVISIONS AND DEFERRED SUBMITTALS, SHALL BE MAINTAINED ON THE JOB SITE AT ALL TIMES THE PERMIT IS ACTIVE.</li><li style=\"margin-bottom:.05in\">LABOR SAFETY REGULATIONS SHALL CONFORM TO THE PROVISIONS SET FORTH BY OSHA.</li><li style=\"margin-bottom:.05in\">INSTALLATION DOCUMENTATION REQUIRED: INSTALLING CONTRACTORS SHALL FILL OUT AN INDIVIDUAL FORM APPROPRIATE TO THEIR WORK AND ATTACH A SIGNED COPY TO THE BUILDING PERMIT. FORMS SHALL BE REVIEWED BY THE BUILDING INSPECTOR AT FINAL INSPECTION.</li></ol>",
+      "cls": "cn",
+      "size": 10.6,
+      "title": "General notes",
+      "x": 10.52,
+      "y": 5.26,
+      "w": 9.9,
+      "h": 9.4
+     },
+     {
+      "html": "<ol style=\"margin:0;padding-left:1.5em\"><li style=\"margin-bottom:.07in\">CONSTRUCT A NEW FREESTANDING, OPEN-SIDED PATIO COVER BESIDE THE EXISTING POOL, 18'-0\" x 20'-0\" (360 SF).</li><li style=\"margin-bottom:.07in\">NEW LOW-SLOPE METAL ROOF. THE ROOF SYSTEM SHALL HAVE A FLORIDA PRODUCT APPROVAL AND BE ATTACHED FOR THE PROJECT DESIGN WIND PRESSURES (S2.0).</li><li style=\"margin-bottom:.07in\">NEW WOOD FRAMING: POSTS, BEAMS, RAFTERS, ROOF DECKING, CONNECTORS AND UPLIFT ANCHORAGE PER THE STRUCTURAL DRAWINGS.</li><li style=\"margin-bottom:.07in\">NEW CONCRETE FOOTINGS PER THE STRUCTURAL DRAWINGS.</li><li style=\"margin-bottom:.07in\">THE NEW STRUCTURE IS SELF-SUPPORTING. NO STRUCTURAL CONNECTION TO THE EXISTING HOUSE.</li><li style=\"margin-bottom:.07in\">NO WORK TO THE EXISTING RESIDENCE, POOL OR SITE GRADING. NO WALLS, SCREENS OR ENCLOSURE.</li><li style=\"margin-bottom:.07in\">HARDWARE AND FASTENERS IN CONTACT WITH PRESSURE TREATED LUMBER: HOT-DIP GALVANIZED OR STAINLESS STEEL.</li><li style=\"margin-bottom:.07in\">INSTALL ALL CONNECTORS WITH THE FASTENERS LISTED BY THE MANUFACTURER.</li></ol>",
+      "cls": "cn",
+      "size": 11,
+      "title": "Construction notes",
+      "x": 10.52,
+      "y": 14.78,
+      "w": 9.9,
+      "h": 7.82
+     },
+     {
+      "html": "<table style=\"border-collapse:collapse;width:100%;font-size:11pt;line-height:1.3\"><tr><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Item</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">As drawn</th></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Plan</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">18'-0\" x 20'-0\" between post lines, 360 sq ft</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Roof</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">22'-0\" x 18'-0\", 12\" overhang all around, slope 1/2 : 12</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Posts</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">(6) 6x6 pressure treated SP No. 2</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Beams</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">(2) 2x12 SP No. 2 on each post line</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Rafters</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">2x10 SP No. 2 at 12\" o.c., Simpson H10S at each beam</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Fascia</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">2x10 SP No. 2</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Roof deck</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">19/32\" APA rated sheathing, 10d at 6\" / 6\"</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Roofing</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">26 ga. metal R-panel</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Footings</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">18\" diameter x 36\" deep, (2) #4 each way</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Underside of rafters</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">9'-0\" at the low side</td></tr></table>",
+      "title": "Cover summary",
+      "x": 20.54,
+      "y": 5.26,
+      "w": 5.6,
+      "h": 14.12
+     },
+     {
+      "html": "<p>FLORIDA BUILDING CODE, 8TH EDITION (2023)</p><p>ASCE 7-22 (DESIGN LOADS)</p><p>ACI 318-19 (STRUCTURAL CONCRETE)</p><p>NDS (WOOD CONSTRUCTION)</p>",
+      "cls": "cn",
+      "size": 10.5,
+      "title": "Reference codes and standards",
+      "x": 20.54,
+      "y": 19.5,
+      "w": 5.6,
+      "h": 3.1
+     },
+     {
+      "html": "<table style=\"border-collapse:collapse;width:100%;font-size:13pt;line-height:1.4\"><tr><td style=\"padding:2pt 10pt 2pt 0;font-weight:700;border-bottom:.5pt solid var(--rule)\">A0.0</td><td style=\"padding:2pt 0;border-bottom:.5pt solid var(--rule)\">Cover page</td></tr><tr><td style=\"padding:2pt 10pt 2pt 0;font-weight:700;border-bottom:.5pt solid var(--rule)\">C1.0</td><td style=\"padding:2pt 0;border-bottom:.5pt solid var(--rule)\">Site plan</td></tr><tr><td style=\"padding:2pt 10pt 2pt 0;font-weight:700;border-bottom:.5pt solid var(--rule)\">S0.0</td><td style=\"padding:2pt 0;border-bottom:.5pt solid var(--rule)\">Structural notes and wind design</td></tr><tr><td style=\"padding:2pt 10pt 2pt 0;font-weight:700;border-bottom:.5pt solid var(--rule)\">S1.0</td><td style=\"padding:2pt 0;border-bottom:.5pt solid var(--rule)\">Foundation and roof framing plans</td></tr><tr><td style=\"padding:2pt 10pt 2pt 0;font-weight:700;border-bottom:.5pt solid var(--rule)\">S1.1</td><td style=\"padding:2pt 0;border-bottom:.5pt solid var(--rule)\">Elevations</td></tr><tr><td style=\"padding:2pt 10pt 2pt 0;font-weight:700;border-bottom:.5pt solid var(--rule)\">S2.0</td><td style=\"padding:2pt 0;border-bottom:.5pt solid var(--rule)\">Details and wind pressures</td></tr></table>",
+      "title": "Sheet index",
+      "x": 26.26,
+      "y": 5.26,
+      "w": 5.54,
+      "h": 17.34
+     }
+    ]
+   },
+   "C1.0": {
+    "panels": [
+     {
+      "page": "Ssite_plan",
+      "crop": [
+       0,
+       0,
+       20.295,
+       17.605
+      ],
+      "x": 0,
+      "y": 0,
+      "w": 20.5,
+      "h": 22.6,
+      "num": 1,
+      "title": "Site plan",
+      "noOverlay": true,
+      "note": "",
+      "scale": "1\" = 16'"
+     },
+     {
+      "html": "<table style=\"border-collapse:collapse;width:100%;font-size:12pt;line-height:1.3\"><tr><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Site data</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\"></th></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Lot</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">150'-0\" x 220'-0\", 33,000 sq ft</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">(E) Residence</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">64'-0\" x 48'-0\", no change</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">(E) Pool and paver deck</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">No change</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">(N) Patio cover</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">18'-0\" x 20'-0\", 360 sq ft; roof 22'-0\" x 18'-0\"</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Cover to the residence</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">18'-0\"</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Cover to the side lot line</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">30'-0\"</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Cover to the rear lot line</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">64'-0\"</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Cover to the pool edge</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">12'-0\"</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Change to impervious area</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">None</td></tr></table>",
+      "title": "Site data",
+      "x": 20.62,
+      "y": 0,
+      "w": 11.18,
+      "h": 7.2
+     },
+     {
+      "html": "<ul style=\"margin:0;padding-left:1.2em\"><li style=\"margin-bottom:.07in\"><b>Site plan note.</b> This sheet is not a legal survey. The lot shown is an example lot. Proposed structures are positioned as shown based on a survey provided by others. Layout may differ in the field based on topography, soil conditions, existing trees or any number of unforeseen conditions. Contractor to field verify all dimensions.</li><li style=\"margin-bottom:.07in\"><b>Impervious area.</b> The new cover is built over an existing impervious surface (the paver pool deck). No increase in impervious area. No change to the existing site grading or drainage patterns.</li><li style=\"margin-bottom:.07in\"><b>Lot grading.</b> Lot grading to maintain its historical flow path, preventing the accumulation of water or excessive runoff onto adjacent properties.</li><li style=\"margin-bottom:.07in\">Exercise caution in areas of buried utilities and pool piping. Call 811 before digging the footings.</li></ul>",
+      "cls": "cn",
+      "size": 12.5,
+      "title": "Site notes",
+      "x": 20.62,
+      "y": 7.32,
+      "w": 11.18,
+      "h": 15.28
+     }
+    ]
+   },
+   "S0.0": {
+    "panels": [
+     {
+      "page": "Sroof_wind_zones",
+      "crop": [
+       0,
+       0,
+       10.963,
+       9.34
+      ],
+      "x": 0,
+      "y": 0,
+      "w": 11.16,
+      "h": 10.34,
+      "num": 1,
+      "title": "Roof wind zones",
+      "noOverlay": true,
+      "note": "Components and cladding zones for the roof uplift schedule",
+      "scale": "3/8\" = 1'-0\""
+     },
+     {
+      "html": "<table style=\"border-collapse:collapse;width:100%;font-size:16pt;line-height:1.3\"><tr><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Wind design data</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Value</th></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Ultimate design wind speed, V<sub>ult</sub></td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">120 mph (3-second gust)</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Nominal design wind speed, V<sub>asd</sub></td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">93 mph</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Risk category</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">II</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Wind exposure</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">C, all directions</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Mean roof height, h</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">9 ft</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Roof slope</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">1/2 : 12 (about 2.4&deg;)</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Internal pressure coefficient, GC<sub>pi</sub></td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">+0.18 / -0.18</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Zone width, a</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">3 ft</td></tr></table><p style=\"margin-top:.08in;font-size:14pt\">a = the lesser of 10% of the least horizontal dimension or 0.4 h, but not less than 4% of the least horizontal dimension or 3 ft.</p>",
+      "title": "Wind design data",
+      "x": 0,
+      "y": 10.46,
+      "w": 11.16,
+      "h": 6.2
+     },
+     {
+      "html": "<table style=\"border-collapse:collapse;width:100%;font-size:16pt;line-height:1.3\"><tr><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Tributary area, SF</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">(+) zones 1, 2, 3</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">(-) zone 1</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">(-) zone 2</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">(-) zone 3</th></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">10</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">20.0</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-55.7</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-73.6</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-96.5</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">100</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">16.0</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-29.7</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-40.1</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-50.6</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">200</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">16.0</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-22.0</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-30.2</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-50.6</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">300</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">16.0</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-17.4</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-30.2</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-50.6</td></tr></table><p style=\"margin-top:.14in;font-size:14.5pt\">Components and cladding, roof zones 1, 2 and 3 (1 / S0.0). Pressures in psf at the ultimate design wind speed. Positive is downward, negative is uplift. Net pressures, not less than 16 psf. Interpolate between tributary areas or use the higher pressure. Use for the roofing attachment, the roof deck fasteners and the rafter uplift connectors.</p>",
+      "title": "Roof components and cladding",
+      "x": 0,
+      "y": 16.78,
+      "w": 11.16,
+      "h": 5.82
+     },
+     {
+      "html": "<table style=\"border-collapse:collapse;width:100%;font-size:16pt;line-height:1.3\"><tr><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Design loads</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Value</th></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Roof live load</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">20 psf</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Roof dead load</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">10 psf (metal roofing, sheathing and framing)</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Wind</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">ASCE 7-22, see the wind design data</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Soil bearing (assumed)</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">2,000 psf</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Load combinations</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">FBC Chapter 16, allowable stress design</td></tr></table>",
+      "title": "Design loads",
+      "x": 11.28,
+      "y": 0,
+      "w": 9.9,
+      "h": 4.1
+     },
+     {
+      "html": "<ol style=\"margin:0;padding-left:1.5em\"><li style=\"margin-bottom:.07in\">These drawings are for the freestanding patio cover only. Design and construction to the Florida Building Code, 8th Edition (2023), and the standards it references.</li><li style=\"margin-bottom:.07in\">The contractor verifies all dimensions and existing conditions before starting and reports discrepancies to the engineer.</li><li style=\"margin-bottom:.07in\">The structure is designed for its completed condition. The contractor braces the posts and framing until the roof sheathing and all connectors are installed.</li><li style=\"margin-bottom:.07in\">No substitution of members, connectors or fasteners without the engineer's written approval.</li><li style=\"margin-bottom:.07in\">Details shown apply at all similar conditions unless noted otherwise.</li></ol>",
+      "cls": "cn",
+      "size": 17,
+      "title": "General",
+      "x": 11.28,
+      "y": 4.22,
+      "w": 9.9,
+      "h": 7.0
+     },
+     {
+      "html": "<ol style=\"margin:0;padding-left:1.5em\"><li style=\"margin-bottom:.07in\">Footings bear on undisturbed soil or on fill compacted to 95% of the maximum dry density (ASTM D1557). Assumed allowable soil bearing: 2,000 psf.</li><li style=\"margin-bottom:.07in\">Notify the engineer if organic, soft or otherwise unsuitable soil is found at a footing.</li><li style=\"margin-bottom:.07in\">Excavations are free of water and loose material when the concrete is placed.</li><li style=\"margin-bottom:.07in\">Locate buried utilities and pool piping before digging. Call 811.</li></ol>",
+      "cls": "cn",
+      "size": 17,
+      "title": "Foundations",
+      "x": 11.28,
+      "y": 11.34,
+      "w": 9.9,
+      "h": 5.4
+     },
+     {
+      "html": "<ol style=\"margin:0;padding-left:1.5em\"><li style=\"margin-bottom:.07in\">Concrete to ACI 318-19: 3,000 psi at 28 days, normal weight.</li><li style=\"margin-bottom:.07in\">Reinforcing: ASTM A615 grade 60, deformed. Clear cover 3\" where the concrete is cast against earth.</li><li style=\"margin-bottom:.07in\">Embedded posts are set plumb and braced before the concrete is placed. Coat the embedded length with fibered roof coating first.</li></ol>",
+      "cls": "cn",
+      "size": 17,
+      "title": "Concrete and reinforcing",
+      "x": 11.28,
+      "y": 16.86,
+      "w": 9.9,
+      "h": 5.74
+     },
+     {
+      "html": "<ol style=\"margin:0;padding-left:1.5em\"><li style=\"margin-bottom:.07in\">Lumber: Southern Pine No. 2, graded to SPIB rules. Design to the AWC National Design Specification (NDS).</li><li style=\"margin-bottom:.07in\">Posts: pressure treated to AWPA U1, use category UC4B (ground contact). Other members in contact with concrete: pressure treated, UC4A minimum.</li><li style=\"margin-bottom:.07in\">Moisture content at installation: 19% maximum.</li><li style=\"margin-bottom:.07in\">Field-treat the cut ends and holes of treated lumber with a preservative.</li><li style=\"margin-bottom:.07in\">Nails are common wire nails: 10d = 0.148\" x 3\", 16d = 0.162\" x 3 1/2\".</li><li style=\"margin-bottom:.07in\">Bolts: ASTM A307 with standard cut washers under the head and the nut. Bolt holes 1/32\" to 1/16\" larger than the bolt.</li><li style=\"margin-bottom:.07in\">Roof sheathing: APA rated, Exposure 1, face grain perpendicular to the rafters, panel ends staggered (5 / S2.0).</li></ol>",
+      "cls": "cn",
+      "size": 17,
+      "title": "Wood framing",
+      "x": 21.3,
+      "y": 0,
+      "w": 10.5,
+      "h": 9.8
+     },
+     {
+      "html": "<ol style=\"margin:0;padding-left:1.5em\"><li style=\"margin-bottom:.07in\">Connectors: Simpson Strong-Tie, or an approved equal with equal or greater listed capacity.</li><li style=\"margin-bottom:.07in\">Connectors and fasteners in contact with pressure treated lumber: hot-dip galvanized (ZMAX / G185) or stainless steel.</li><li style=\"margin-bottom:.07in\">Install every connector with the number and type of fasteners listed by the manufacturer. Fill all fastener holes.</li></ol>",
+      "cls": "cn",
+      "size": 17,
+      "title": "Connectors and fasteners",
+      "x": 21.3,
+      "y": 9.92,
+      "w": 10.5,
+      "h": 4.8
+     },
+     {
+      "html": "<ol style=\"margin:0;padding-left:1.5em\"><li style=\"margin-bottom:.07in\">Roofing: 26 ga. metal R-panel with a Florida product approval, attached for the components and cladding pressures on this sheet.</li><li style=\"margin-bottom:.07in\">Underlayment, flashing and fastening per the product approval and the manufacturer.</li></ol>",
+      "cls": "cn",
+      "size": 17,
+      "title": "Roofing",
+      "x": 21.3,
+      "y": 14.84,
+      "w": 10.5,
+      "h": 3.5
+     },
+     {
+      "html": "<ol style=\"margin:0;padding-left:1.5em\"><li style=\"margin-bottom:.07in\">Footings: before the concrete is placed.</li><li style=\"margin-bottom:.07in\">Framing and connectors: before the roofing covers them.</li><li style=\"margin-bottom:.07in\">Roofing: in progress and final, as the building official requires.</li><li style=\"margin-bottom:.07in\">Final inspection.</li></ol>",
+      "cls": "cn",
+      "size": 17,
+      "title": "Inspections",
+      "x": 21.3,
+      "y": 18.46,
+      "w": 10.5,
+      "h": 4.14
+     }
+    ]
+   },
+   "S1.0": {
+    "panels": [
+     {
+      "page": "Sfdn_plan",
+      "crop": [
+       0,
+       0,
+       13.423,
+       10.652
+      ],
+      "x": 0,
+      "y": 0,
+      "w": 13.62,
+      "h": 11.65,
+      "num": 1,
+      "title": "Foundation plan",
+      "noOverlay": true,
+      "note": "",
+      "scale": "3/8\" = 1'-0\""
+     },
+     {
+      "page": "Sroof_framing",
+      "crop": [
+       0,
+       0,
+       13.797,
+       10.123
+      ],
+      "x": 13.74,
+      "y": 0,
+      "w": 18.06,
+      "h": 11.12,
+      "num": 2,
+      "title": "Roof framing plan",
+      "noOverlay": true,
+      "note": "",
+      "scale": "3/8\" = 1'-0\""
+     },
+     {
+      "html": "<table style=\"border-collapse:collapse;width:100%;font-size:12pt;line-height:1.3\"><tr><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Member</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Size and spacing</th></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Posts</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">6x6 pressure treated SP No. 2, embedded 2'-6\" in the footing</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Beams</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">(2) 2x12 SP No. 2, one each face of the posts, (2) 1/2\" through bolts at each post</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Rafters</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">2x10 SP No. 2 at 12\" o.c.</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Rafter to beam</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Simpson H10S at each rafter, each beam</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Fascia</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">2x10 SP No. 2, (2) 16d nails at each rafter</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Roof sheathing</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">19/32\" APA rated, 10d at 6\" o.c. at panel edges and 6\" o.c. in the field; no blocking required</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Roofing</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">26 ga. metal R-panel, with a Florida product approval</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Footings</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">18\" diameter x 36\" deep concrete, (2) #4 each way</td></tr></table>",
+      "title": "Framing schedule",
+      "x": 0,
+      "y": 11.77,
+      "w": 18.0,
+      "h": 10.83
+     },
+     {
+      "html": "<ul style=\"margin:0;padding-left:1.2em\"><li style=\"margin-bottom:.07in\">Posts on grids A, B, C at 10'-0\" and on grids 1 and 2 at 16'-0\".</li><li style=\"margin-bottom:.07in\">Roof slopes 1/2 : 12 from grid 1 down to grid 2.</li><li style=\"margin-bottom:.07in\">Sheathing: 4'-0\" x 8'-0\" panels with the face grain perpendicular to the rafters, in a staggered joint pattern.</li><li style=\"margin-bottom:.07in\">Cut and reset the existing pavers at each new footing.</li><li style=\"margin-bottom:.07in\">Concrete: 3,000 psi at 28 days. Reinforcing: ASTM A615 grade 60.</li></ul>",
+      "cls": "cn",
+      "size": 13,
+      "title": "Plan notes",
+      "x": 18.12,
+      "y": 11.77,
+      "w": 13.68,
+      "h": 10.83
+     }
+    ]
+   },
+   "S1.1": {
+    "panels": [
+     {
+      "page": "Selev_front",
+      "crop": [
+       0,
+       0,
+       21.362,
+       9.242
+      ],
+      "x": 0,
+      "y": 0,
+      "w": 21.56,
+      "h": 10.24,
+      "num": 1,
+      "title": "Front elevation",
+      "noOverlay": true,
+      "note": "Looking at grid 2, the low side",
+      "scale": "1/2\" = 1'-0\""
+     },
+     {
+      "page": "Selev_side",
+      "crop": [
+       0,
+       0,
+       20.015,
+       9.913
+      ],
+      "x": 0,
+      "y": 10.36,
+      "w": 20.21,
+      "h": 10.91,
+      "num": 2,
+      "title": "Side elevation",
+      "noOverlay": true,
+      "note": "Grid 2 on the left, grid 1 on the right",
+      "scale": "1/2\" = 1'-0\""
+     },
+     {
+      "html": "<ul style=\"margin:0;padding-left:1.2em\"><li style=\"margin-bottom:.07in\">The cover is open on all sides: no walls, screens or enclosure.</li><li style=\"margin-bottom:.07in\">Underside of the rafters: 9'-0\" above the paver deck at grid 2, rising at 1/2 : 12 to grid 1.</li><li style=\"margin-bottom:.07in\">Beams: (2) 2x12, one each face of the posts, through-bolted (3 / S2.0).</li><li style=\"margin-bottom:.07in\">Rafters bear on top of the beams with a Simpson H10S at each rafter, each beam (4 / S2.0).</li><li style=\"margin-bottom:.07in\">Posts are embedded in the footings (1 / S2.0). A spread footing with a post base is an option (2 / S2.0).</li><li style=\"margin-bottom:.07in\">Heights are above the existing paver deck.</li></ul>",
+      "cls": "cn",
+      "size": 13,
+      "title": "Elevation notes",
+      "x": 21.68,
+      "y": 0,
+      "w": 10.12,
+      "h": 21.27
+     }
+    ]
+   },
+   "S2.0": {
+    "panels": [
+     {
+      "page": "Sdet_footing",
+      "crop": [
+       0,
+       0,
+       12.596,
+       7.775
+      ],
+      "x": 0,
+      "y": 0,
+      "w": 15.84,
+      "h": 8.78,
+      "num": 1,
+      "title": "Post footing",
+      "noOverlay": true,
+      "note": "",
+      "scale": "1 1/2\" = 1'-0\""
+     },
+     {
+      "page": "Sdet_spread",
+      "crop": [
+       0,
+       0,
+       13.069,
+       6.775
+      ],
+      "x": 15.96,
+      "y": 0,
+      "w": 15.84,
+      "h": 8.78,
+      "num": 2,
+      "title": "Post at a spread footing (option)",
+      "noOverlay": true,
+      "note": "",
+      "scale": "1 1/2\" = 1'-0\""
+     },
+     {
+      "page": "Sdet_beam_post",
+      "crop": [
+       0,
+       0,
+       13.283,
+       5.735
+      ],
+      "x": 0,
+      "y": 8.9,
+      "w": 15.84,
+      "h": 7.25,
+      "num": 3,
+      "title": "Beam to post connection",
+      "noOverlay": true,
+      "note": "",
+      "scale": "1 1/2\" = 1'-0\""
+     },
+     {
+      "page": "Sdet_rafter",
+      "crop": [
+       0,
+       0,
+       13.343,
+       6.253
+      ],
+      "x": 15.96,
+      "y": 8.9,
+      "w": 15.84,
+      "h": 7.25,
+      "num": 4,
+      "title": "Roof rafter at the drop beam",
+      "noOverlay": true,
+      "note": "",
+      "scale": "1 1/2\" = 1'-0\""
+     },
+     {
+      "page": "Sdet_diaphragm",
+      "crop": [
+       0,
+       0,
+       11.84,
+       5.361
+      ],
+      "x": 0,
+      "y": 16.27,
+      "w": 12.04,
+      "h": 6.33,
+      "num": 5,
+      "title": "Typical roof diaphragm nailing",
+      "noOverlay": true,
+      "note": "",
+      "nts": true
+     },
+     {
+      "html": "<table style=\"border-collapse:collapse;width:100%;font-size:11pt;line-height:1.3\"><tr><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Wind design</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Value</th></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Ultimate design wind speed</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">120 mph</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Nominal design wind speed</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">93 mph</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Risk category</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">II</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Exposure</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">C</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Mean roof height, h</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">9 ft</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">Zone width, a</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">3 ft</td></tr></table><p style=\"margin-top:.1in;font-size:10pt\">a = the lesser of 10% of the least horizontal dimension or 0.4 h, but not less than 4% of the least horizontal dimension or 3 ft.</p>",
+      "title": "Wind design",
+      "x": 12.16,
+      "y": 16.27,
+      "w": 6.2,
+      "h": 6.33
+     },
+     {
+      "html": "<table style=\"border-collapse:collapse;width:100%;font-size:11.5pt;line-height:1.3\"><tr><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">Tributary area, SF</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">(+) zones 1, 2, 3</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">(-) zone 1</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">(-) zone 2</th><th style=\"text-align:left;padding:0 10pt 3pt 0;border-bottom:1pt solid var(--ink)\">(-) zone 3</th></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">10</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">20.0</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-55.7</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-73.6</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-96.5</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">100</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">16.0</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-29.7</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-40.1</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-50.6</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">200</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">16.0</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-22.0</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-30.2</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-50.6</td></tr><tr><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">300</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">16.0</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-17.4</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-30.2</td><td style=\"padding:2.5pt 10pt 2.5pt 0;border-bottom:.5pt solid var(--rule);vertical-align:top\">-50.6</td></tr></table><p style=\"margin-top:.1in;font-size:10.5pt\">Pressures in psf. Positive is downward, negative is uplift. Pressures are net pressures. Round up to the higher pressure.</p>",
+      "title": "Roof uplift schedule",
+      "x": 18.48,
+      "y": 16.27,
+      "w": 7.6,
+      "h": 6.33
+     },
+     {
+      "html": "<ul style=\"margin:0;padding-left:1.2em\"><li style=\"margin-bottom:.07in\"><b>Load path.</b> Roofing to sheathing; sheathing to rafters; rafters to beams with a Simpson H10S at each rafter; beams to posts with (2) 1/2\" through bolts; posts embedded 2'-6\" in the concrete footings.</li><li style=\"margin-bottom:.07in\">Coat the embedded length of each post with fibered roof coating before the concrete is placed.</li><li style=\"margin-bottom:.07in\">Use the roof uplift schedule for the roofing attachment and for the roof deck fasteners.</li></ul>",
+      "cls": "cn",
+      "size": 11.5,
+      "title": "Detail notes",
+      "x": 26.2,
+      "y": 16.27,
+      "w": 5.6,
+      "h": 6.33
+     }
+    ]
+   }
+  }
+ },
+ "summary": {
+  "headline": "A new freestanding 18' x 20' patio cover on six posts, beside the existing pool.",
+  "text": "Wood posts, beams and rafters with a low-slope metal roof, on new concrete footings. The cover stands on its own: nothing is attached to the house.",
+  "howToRead": "C1.0 for where the cover sits on the lot, S0.0 for the design loads, the wind design and the structural notes, S1.0 for the footings and the roof framing, S1.1 for the elevations, S2.0 for the details and the wind pressures. Blue is new work, grey is existing."
+ },
+ "scope": [
+  {
+   "kind": "n",
+   "item": "Patio cover",
+   "text": "Freestanding, open on all sides, 18'-0\" x 20'-0\" (360 sq ft) between post lines, 22'-0\" x 18'-0\" roof. Six 6x6 posts, (2) 2x12 beams, 2x10 rafters at 12\" o.c., metal R-panel roofing at 1/2 : 12."
+  },
+  {
+   "kind": "n",
+   "item": "Footings",
+   "text": "Six 18\" diameter x 36\" deep concrete footings with the posts embedded. A spread footing with a post base is detailed as an option."
+  },
+  {
+   "kind": "e",
+   "item": "Existing",
+   "text": "The residence, the pool and the paver pool deck stay. Pavers are cut and reset at the new footings."
+  }
+ ],
+ "criteria": [],
+ "notes": [],
+ "facts": [],
+ "steps": [],
+ "openItems": [],
+ "firm": {
+  "name": "Your Company",
+  "wordmark": "Your Company",
+  "lines": [
+   "Street address",
+   "City, State ZIP",
+   "License no.",
+   "Phone",
+   "website"
+  ]
+ },
+ "sheets": [
+  {
+   "no": "A0.0",
+   "type": "cover",
+   "name": "Cover page",
+   "what": "Scope, design criteria, abbreviations, general notes, project information."
+  },
+  {
+   "no": "C1.0",
+   "type": "cad",
+   "name": "Site plan",
+   "what": "The lot, the existing buildings and the new cover."
+  },
+  {
+   "no": "S0.0",
+   "type": "cad",
+   "name": "Structural notes and wind design",
+   "what": "Design loads, wind design data, roof wind zones and pressures, structural notes."
+  },
+  {
+   "no": "S1.0",
+   "type": "cad",
+   "name": "Foundation and roof framing plans",
+   "what": "Footings, posts, beams, rafters and roof sheathing."
+  },
+  {
+   "no": "S1.1",
+   "type": "cad",
+   "name": "Elevations",
+   "what": "Front and side elevations."
+  },
+  {
+   "no": "S2.0",
+   "type": "cad",
+   "name": "Details and wind pressures",
+   "what": "Footing, post, beam, rafter and roof diaphragm details; wind pressure tables."
+  }
+ ],
+ "sheetsHidden": [],
+ "credit": true
+}

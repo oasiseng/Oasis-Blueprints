@@ -79,6 +79,13 @@ ALLOW = {
     ("permit-like number", "FL28814", "examples/sheet-sets/residential-set/source/native.py"),
     ("permit-like number", "FL39780", "examples/sheet-sets/residential-set/source/native.py"),
     ("permit-like number", "FL47000", "examples/sheet-sets/residential-set/source/native.py"),
+    # Reinforcing callouts in the detached patio cover example, "(2) #4 EACH WAY" and "(4) #5 EACH WAY": a bar size
+    # and "each way", read as a house number and a street. Not job data. Scoped to the files that carry them.
+    ("street address", "4 EACH WAY", "examples/sheet-sets/detached-patio-cover/cadset.js"),
+    ("street address", "5 EACH WAY", "examples/sheet-sets/detached-patio-cover/cadset.js"),
+    ("street address", "4 each way", "examples/sheet-sets/detached-patio-cover/project.json"),
+    ("street address", "4 EACH WAY", "examples/sheet-sets/detached-patio-cover/source/pdraw.py"),
+    ("street address", "5 EACH WAY", "examples/sheet-sets/detached-patio-cover/source/pdraw.py"),
     # Florida Product Approval numbers in the product approval schedules of the detached ADU example (windows and doors,
     # roofing and soffit, connectors and lintels). Public product listings, not permits. Scoped to this one file.
     ("permit-like number", "FL10446", "examples/sheet-sets/adu/sheet-set.html"),
