@@ -4,6 +4,9 @@ Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what change
 
 ## Unreleased
 
+- New example, `examples/sheet-sets/detached-patio-cover/`: a finished six-sheet set for a freestanding patio cover
+  (cover, site plan, structural notes and wind design, plans, elevations, details), built with the `cadset` job type
+  from drawings made by script.
 - New job type, `manufactured-home`: a permanent pier foundation, a site plan and freestanding entry decks for a
   multi-section HUD-code manufactured home. It draws three field sheets from one project file, each with its own
   view (`sheets[].view`: `site`, `foundation`, `deck`) and, through `sheetData`, its own summary, facts and
