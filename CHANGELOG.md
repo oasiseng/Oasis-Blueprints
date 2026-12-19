@@ -20,6 +20,22 @@ Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what change
 - Fixed: the `sunroom` section drew the slab, decking and roofing to fixed lengths (152 and 145 in), so a roof
   deeper or shallower than the sample's 144 in showed roofing that stopped short of, or ran past, the rafters.
   They now follow `geometry.roofD`. The sample draws exactly as before.
+- Wind components and cladding kit (`wind-cc-kit/`, engine 1.2.0, drawing 1.1.0, panels 1.1.0). The sample sheet
+  draws exactly as before.
+  - Fixed: a low-slope roof 1.2 h wide or less has no Zone 1, but the sheet printed a Zone 1 "field" row for it,
+    about a quarter less uplift than the Zone 2 value that applies across such a roof. A zone with no area on the
+    roof now gets no row and no legend entry, and the pressures panel says which zones are missing.
+  - Fixed: the low-slope zone drawing cut the Zone 3 corner legs along the long edges to half the roof width (10 ft
+    instead of 18 ft on a 60 x 20 ft roof with h = 30 ft), under a dimension line labelled 0.6h = 18 ft.
+  - Fixed: a spec with no roof pitch, or with the slope typed as text, printed pressures for a flat roof (or for the
+    27 to 45 degree gable figure) with the roof attributed to the engineer. A missing or non-numeric slope is now an
+    open item, as are the roof type above 7 degrees and the ridge height above 10 degrees. A missing `enclosure` is
+    an open item too: it used to be filled in as "enclosed", the class with the smallest internal pressure. A
+    `walls_only` sheet may still leave the slope out, and its wall pressures then take no 10% reduction (they used
+    to take it as if the roof were flat).
+  - Fixed: a case the engine does not cover (a monoslope roof over 3 degrees, a roof over 60 ft) left the three
+    panels empty, or between 3 and 7 degrees printed the low-slope figure without comment. The panels now say what
+    is not covered.
 
 ## 0.4.0 - 2026-11-23
 

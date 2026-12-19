@@ -1,4 +1,4 @@
-/*! cc-wind-diagram.js v1.0.0 · zone drawings for cc-wind.js results · MIT License
+/*! cc-wind-diagram.js v1.1.0 · zone drawings for cc-wind.js results · MIT License
  *  Copyright (c) 2026 Oasis Engineering, LLC
  *
  *  CCWindDiagram.roofPlan(roofResult, { length, width, px })   -> SVG string, roof plan with Zones 1', 1, 2, 3
@@ -7,6 +7,10 @@
  *
  *  Drawings are in proportion to the plan dimensions given, but they are schematics: one rectangle, ridge along
  *  the long side. Zone positions follow the ASCE 7-22 figure named in the result.
+ *
+ *  Every zone measure is held to half of the plan dimension it is laid out along, the length and the width separately,
+ *  so that a measure along the long side is not cut short by a narrow width. The legend lists only the zones that have
+ *  area on the roof (roofResult.zonesPresent).
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -41,36 +45,43 @@
     const lay = r.geometry.layout, id = 'ccz' + (++uid);
     let g = '';
     if (lay === 'lowslope') {
-      const e = Math.min(r.geometry.edge * s, d / 2, w / 2), cd = Math.min(r.geometry.cornerDepth * s, e), i = Math.min(r.geometry.interiorFrom * s, d / 2, w / 2);
+      // Fig. 30.3-2A measures, each held to half of the plan dimension it runs along: x is along the length, y across
+      // the width. (Holding both to the lesser half cut the corner legs along the long edges short on a narrow roof.)
+      const E = r.geometry.edge * s, C = r.geometry.cornerDepth * s, I = r.geometry.interiorFrom * s;
+      const ex = Math.min(E, w / 2), ey = Math.min(E, d / 2);   // Zone 2 strip width, and Zone 3 leg length, along x and along y
+      const cx = Math.min(C, w / 2), cy = Math.min(C, d / 2);   // Zone 3 depth in from a short edge (x) and in from a long edge (y)
+      const ix = Math.min(I, w / 2), iy = Math.min(I, d / 2);   // where Zone 1' begins
       g += rect(x0, y0, w, d, COLOR.z2);
-      g += rect(x0 + e, y0 + e, w - 2 * e, d - 2 * e, COLOR.z1);
-      g += rect(x0 + i, y0 + i, w - 2 * i, d - 2 * i, COLOR.z1p);
-      for (const [cx, cy, sx, sy] of [[x0, y0, 1, 1], [x0 + w, y0, -1, 1], [x0, y0 + d, 1, -1], [x0 + w, y0 + d, -1, -1]]) {
-        g += rect(sx > 0 ? cx : cx - e, sy > 0 ? cy : cy - cd, e, cd, COLOR.z3) + rect(sx > 0 ? cx : cx - cd, sy > 0 ? cy : cy - e, cd, e, COLOR.z3);
+      g += rect(x0 + ex, y0 + ey, w - 2 * ex, d - 2 * ey, COLOR.z1);
+      g += rect(x0 + ix, y0 + iy, w - 2 * ix, d - 2 * iy, COLOR.z1p);
+      for (const [px0, py0, sx, sy] of [[x0, y0, 1, 1], [x0 + w, y0, -1, 1], [x0, y0 + d, 1, -1], [x0 + w, y0 + d, -1, -1]]) {
+        // the leg along the long edge is ex long and cy deep; the leg along the short edge is ey long and cx deep
+        g += rect(sx > 0 ? px0 : px0 - ex, sy > 0 ? py0 : py0 - cy, ex, cy, COLOR.z3) + rect(sx > 0 ? px0 : px0 - cx, sy > 0 ? py0 : py0 - ey, cx, ey, COLOR.z3);
       }
-      g += znum("1'", x0 + w / 2, y0 + d / 2, w - 2 * i, d - 2 * i);
-      g += znum('1', x0 + w / 2, y0 + (e + i) / 2, w - 2 * e, i - e) || znum('1', x0 + w / 2, y0 + d / 2, w - 2 * e, (w - 2 * i > 13 && d - 2 * i > 15) ? 0 : d - 2 * e);
-      g += znum('2', x0 + w / 2, y0 + e / 2, w - 2 * e, e) + znum('2', x0 + e / 2, y0 + d / 2, e, d - 2 * e);
-      g += znum('3', x0 + e / 2, y0 + cd / 2, e, Math.max(cd, 15)) + znum('3', x0 + w - e / 2, y0 + d - cd / 2, e, Math.max(cd, 15));
-      g += dimH(x0, x0 + e, y0 - 9, '0.6h = ' + ft(r.geometry.edge));
-      if (i > e + 1) g += dimH(x0, x0 + i, y0 + d + 22, '1.2h = ' + ft(r.geometry.interiorFrom));
+      g += znum("1'", x0 + w / 2, y0 + d / 2, w - 2 * ix, d - 2 * iy);
+      g += znum('1', x0 + w / 2, y0 + (ey + iy) / 2, w - 2 * ex, iy - ey) || znum('1', x0 + w / 2, y0 + d / 2, w - 2 * ex, (w - 2 * ix > 13 && d - 2 * iy > 15) ? 0 : d - 2 * ey);
+      g += znum('2', x0 + w / 2, y0 + ey / 2, w - 2 * ex, ey) + znum('2', x0 + ex / 2, y0 + d / 2, ex, d - 2 * ey);
+      g += znum('3', x0 + ex / 2, y0 + cy / 2, ex, Math.max(cy, 15)) + znum('3', x0 + w - ex / 2, y0 + d - cy / 2, ex, Math.max(cy, 15));
+      // Dimension lines are drawn to scale or not at all; the legend gives the values in every case.
+      if (E <= w / 2 + 1e-9) g += dimH(x0, x0 + E, y0 - 9, '0.6h = ' + ft(r.geometry.edge));
+      if (I < d / 2 - 0.5 && I < w / 2 - 0.5) g += dimH(x0, x0 + I, y0 + d + 22, '1.2h = ' + ft(r.geometry.interiorFrom));
     } else if (lay === 'gable_le27' || lay === 'gable_gt27') {
-      const a = Math.min(r.a * s, w / 2, d / 2), yr = y0 + d / 2;
+      const A = r.a * s, ax = Math.min(A, w / 2), ay = Math.min(A, d / 2), yr = y0 + d / 2;   // a along the length and across the width
       g += rect(x0, y0, w, d, COLOR.z1);
-      g += rect(x0, y0, a, d, COLOR.z2) + rect(x0 + w - a, y0, a, d, COLOR.z2);
+      g += rect(x0, y0, ax, d, COLOR.z2) + rect(x0 + w - ax, y0, ax, d, COLOR.z2);
       if (lay === 'gable_le27') {
-        g += rect(x0 + a, yr - a, w - 2 * a, 2 * a, COLOR.z2) + rect(x0, yr - a, a, 2 * a, COLOR.z3) + rect(x0 + w - a, yr - a, a, 2 * a, COLOR.z3);
-        g += znum('1', x0 + w / 2, y0 + (d / 2 - a) / 2, w - 2 * a, d / 2 - a) + znum('1', x0 + w / 2, y0 + d - (d / 2 - a) / 2, w - 2 * a, d / 2 - a);
-        g += znum('2', x0 + w / 2, yr + a / 2 + 2, w - 2 * a, 2 * a) + znum('2', x0 + a / 2, y0 + (d / 2 - a) / 2, a, d / 2 - a);
-        g += znum('3', x0 + a / 2, yr + a / 2 + 2, a, 2 * a) + znum('3', x0 + w - a / 2, yr + a / 2 + 2, a, 2 * a);
+        g += rect(x0 + ax, yr - ay, w - 2 * ax, 2 * ay, COLOR.z2) + rect(x0, yr - ay, ax, 2 * ay, COLOR.z3) + rect(x0 + w - ax, yr - ay, ax, 2 * ay, COLOR.z3);
+        g += znum('1', x0 + w / 2, y0 + (d / 2 - ay) / 2, w - 2 * ax, d / 2 - ay) + znum('1', x0 + w / 2, y0 + d - (d / 2 - ay) / 2, w - 2 * ax, d / 2 - ay);
+        g += znum('2', x0 + w / 2, yr + ay / 2 + 2, w - 2 * ax, 2 * ay) + znum('2', x0 + ax / 2, y0 + (d / 2 - ay) / 2, ax, d / 2 - ay);
+        g += znum('3', x0 + ax / 2, yr + ay / 2 + 2, ax, 2 * ay) + znum('3', x0 + w - ax / 2, yr + ay / 2 + 2, ax, 2 * ay);
       } else {
-        for (const [cx, cy] of [[x0, y0], [x0 + w - a, y0], [x0, y0 + d - a], [x0 + w - a, y0 + d - a]]) g += rect(cx, cy, a, a, COLOR.z3);
-        g += znum('1', x0 + w / 2, y0 + d / 4, w - 2 * a, d / 2) + znum('1', x0 + w / 2, y0 + 3 * d / 4, w - 2 * a, d / 2);
-        g += znum('2', x0 + a / 2, y0 + d / 4, a, d - 2 * a) + znum('2', x0 + w - a / 2, y0 + 3 * d / 4, a, d - 2 * a);
-        g += znum('3', x0 + a / 2, y0 + a / 2, a, a) + znum('3', x0 + w - a / 2, y0 + d - a / 2, a, a);
+        for (const [px0, py0] of [[x0, y0], [x0 + w - ax, y0], [x0, y0 + d - ay], [x0 + w - ax, y0 + d - ay]]) g += rect(px0, py0, ax, ay, COLOR.z3);
+        g += znum('1', x0 + w / 2, y0 + d / 4, w - 2 * ax, d / 2) + znum('1', x0 + w / 2, y0 + 3 * d / 4, w - 2 * ax, d / 2);
+        g += znum('2', x0 + ax / 2, y0 + d / 4, ax, d - 2 * ay) + znum('2', x0 + w - ax / 2, y0 + 3 * d / 4, ax, d - 2 * ay);
+        g += znum('3', x0 + ax / 2, y0 + ay / 2, ax, ay) + znum('3', x0 + w - ax / 2, y0 + d - ay / 2, ax, ay);
       }
       g += line(x0, yr, x0 + w, yr, 'hl') + text('RIDGE', x0 + w / 2, yr - 4, 's');
-      g += dimH(x0, x0 + a, y0 - 9, 'a = ' + ft(r.a));
+      if (A <= w / 2 + 1e-9) g += dimH(x0, x0 + A, y0 - 9, 'a = ' + ft(r.a));
     } else {   // hip
       const a = Math.min(r.a * s, w / 2, d / 2), h2 = d / 2, yr = y0 + h2, xa = x0 + h2, xb = x0 + w - h2;
       const hips = 'M' + f(x0) + ' ' + f(y0) + 'L' + f(xa) + ' ' + f(yr) + 'L' + f(x0) + ' ' + f(y0 + d) + 'M' + f(x0 + w) + ' ' + f(y0) + 'L' + f(xb) + ' ' + f(yr) + 'L' + f(x0 + w) + ' ' + f(y0 + d) + 'M' + f(xa) + ' ' + f(yr) + 'L' + f(xb) + ' ' + f(yr);
@@ -82,7 +93,7 @@
       const fy = (h2 - 2 * a) / 2;
       g += znum('1', x0 + w / 2, y0 + a + fy / 2 + 2, xb - xa, fy + 4) + znum('1', x0 + w / 2, y0 + d - a - fy / 2 - 2, xb - xa, fy + 4);
       g += znum('2', x0 + w / 2, yr, xb - xa + a, 2 * a) + znum('3', x0 + w / 2, y0 + a / 2, w, Math.max(a, 15));
-      g += dimH(x0, x0 + a, y0 - 9, 'a = ' + ft(r.a));
+      if (r.a * s <= w / 2 + 1e-9) g += dimH(x0, x0 + r.a * s, y0 - 9, 'a = ' + ft(r.a));
     }
     g += rect(x0, y0, w, d, null, 'ol');
     g += text((shownL < L ? 'L = ' + ft(L) + ' (drawn shortened)' : 'L = ' + ft(L)) + (lay === 'lowslope' ? '' : ', along the ridge'), x0 + w / 2 + (lay === 'lowslope' ? 40 : 0), y0 + d + (lay === 'lowslope' ? 12 : 16), 's');
@@ -111,7 +122,9 @@
         : lay === 'gable_le27' ? { z1: 'Roof field and eave edges', z2: 'Rake edges, width a = ' + a + ', and the ridge band, 2a = ' + a2, z3: 'Ridge ends, 2a x a' }
         : lay === 'gable_gt27' ? { z1: 'Roof field, eave edges and ridge', z2: 'Rake edges, width a = ' + a, z3: 'Corners, a x a' }
         : { z1: 'Roof field', z2: 'Hips and ridge, a = ' + a + ' each side', z3: 'Eave perimeter, width a = ' + a };
-      for (const k of ['z1p', 'z1', 'z2', 'z3']) if (r.zones[k] && !(k === 'z1p' && !g.hasInterior)) out.push({ zone: k === 'z1p' ? "1'" : k[1], key: k, color: COLOR[k], text: T[k] });
+      // only the zones that have area on this roof: a legend entry for a zone that is not there invites its (lower) pressure
+      const present = r.zonesPresent || {};
+      for (const k of ['z1p', 'z1', 'z2', 'z3']) if (r.zones[k] && present[k] !== false && !(k === 'z1p' && !g.hasInterior)) out.push({ zone: k === 'z1p' ? "1'" : k[1], key: k, color: COLOR[k], text: T[k] });
     }
     if (wr) {
       out.push({ zone: '4', key: 'z4', color: COLOR.z4, text: 'Wall field' });

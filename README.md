@@ -238,7 +238,8 @@ The numbers are computed in the page from one block of data, so the table and th
 ![Sample wind sheet](wind-cc-kit/example/wind-sheet.png)
 
 Start at [`wind-cc-kit/README.md`](wind-cc-kit/README.md). It calculates what it is given: the wind speed, exposure and
-enclosure come from the engineer. Every coefficient line is checked against two sources; the README says how.
+enclosure come from the engineer, and so do the roof slope and shape. The README says how each coefficient line was
+checked and which items are still open.
 
 ## What the plugin runs, sends and fetches
 

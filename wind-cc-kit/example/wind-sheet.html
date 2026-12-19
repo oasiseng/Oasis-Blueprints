@@ -48,7 +48,7 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
   }
 }</script>
 <script>
-/*! cc-wind.js v1.1.0 · ASCE 7-22 Components & Cladding wind pressures (Chapter 30) · MIT License
+/*! cc-wind.js v1.2.0 · ASCE 7-22 Components & Cladding wind pressures (Chapter 30) · MIT License
  *  Copyright (c) 2026 Oasis Engineering, LLC · https://github.com/oasiseng/Oasis-Blueprints (wind-cc-kit)
  *
  *  One file, no dependencies. Works as a browser global (CCWind) and as a Node module.
@@ -61,6 +61,10 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
  *  Results are at strength level and at ASD (0.6 W). The Sec. 30.2.2 minimum of 16 psf is applied at
  *  strength level, before the 0.6 factor.
  *
+ *  A roof result carries a pressure for every zone of the governing figure, and zonesPresent says which of those zones
+ *  have any area on this roof. On a narrow roof the edge strips meet and the lower "field" zones do not exist: do not
+ *  use the pressure of a zone whose zonesPresent entry is false.
+ *
  *  This is a calculation aid. The engineer of record verifies every input and result.
  */
 (function (root, factory) {
@@ -69,7 +73,11 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
+
+  // Number(null) and Number('') are 0, and 0 degrees is a valid roof slope, so a slope that was never given would be read
+  // as a flat roof. Here a missing, empty or non-numeric value is NaN, and the callers refuse NaN instead of guessing.
+  const num = v => (v == null || v === '' || typeof v === 'boolean') ? NaN : +v;
 
   // ---------------------------------------------------------------- Chapter 26
   // Table 26.11-1 terrain exposure constants (ASCE 7-22).
@@ -116,9 +124,13 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
 
   // ---------------------------------------------------------------- GCp curves
   // A curve is flat up to A1, log-linear from (A1, v1) to (A2, v2), flat beyond A2.
-  // Every curve below was checked three ways: read against the printed ASCE 7-22 figures (Figs. 30.3-1 and 30.3-2A to 2G,
-  // pp. 317-325), against the equations in the commentary (Tables C30.3-1 to C30.3-8), and by back-calculating the
-  // 2024 IRC Table R301.2.1(1), which is computed from the same figures (see the test file). The zone layouts in
+  // Every curve below was read against the printed ASCE 7-22 figures (Figs. 30.3-1 and 30.3-2A to 2G, pp. 317-325) and
+  // against the equations in the commentary (Tables C30.3-1 to C30.3-9, as corrected by ASCE 7-22 Errata 1 of
+  // 20 September 2024). The gable and hip curves above 7 degrees (Figs. 30.3-2B to 2G) were also checked by
+  // back-calculating the 2024 IRC Table R301.2.1(1) (see the test file); that table covers 10 to 100 sq ft only, so it
+  // says nothing about where a curve ends beyond 100 sq ft. It is NOT a check on Fig. 30.3-2A at all:
+  // its "0 to 7 degrees" block falls to the 500 sq ft values at 100 sq ft, so above 10 sq ft it prints less uplift than
+  // the figure and the commentary equations give. Do not change the low-slope curves to match it. The zone layouts in
   // cc-wind-diagram.js were checked against the plan views in the same figures. The h > 60 ft wall curves (Fig. 30.4-1)
   // carry over unchanged from earlier editions and were not among the pages checked.
   // src stays 'C' (confirmed); mark a curve 'F' if one is ever added without that check, and the tools flag it.
@@ -132,6 +144,9 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
   // Walls. Fig. 30.3-1 (h <= 60 ft): values may be reduced 10% when the roof slope is 10 degrees or less.
   const WALL_LOW = { fig: 'Fig. 30.3-1', pos: c(10, 1.0, 500, 0.7), z4: c(10, -1.1, 500, -0.8), z5: c(10, -1.4, 500, -0.8) };
   // Fig. 30.4-1 (h > 60 ft): no slope reduction.
+  // OPEN, engineer to confirm: ASCE 7-22 Errata 1 (20 September 2024, p. E22) replaces the graph of Fig. 30.4-1. In the
+  // replacement the wall lines leave their flat value at 10 sq ft; the lines below leave it at 20 sq ft, as in earlier
+  // editions. Between 10 and 500 sq ft the values below are therefore the larger ones (by up to 0.14 in GCp for Zone 5).
   const WALL_HIGH = { fig: 'Fig. 30.4-1', pos: c(20, 0.9, 500, 0.6), z4: c(20, -0.9, 500, -0.7), z5: c(20, -1.8, 500, -1.0) };
 
   // Roofs, h <= 60 ft. Zone 1' exists only on the low-slope figure.
@@ -154,7 +169,9 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
 
   // Which figure governs. Slopes of 7 degrees or less use Fig. 30.3-2A whatever the roof shape.
   function roofFigure(roofType, thetaDeg) {
-    if (thetaDeg < 0 || thetaDeg > 45) throw new Error('Roof slope must be between 0 and 45 degrees');
+    thetaDeg = num(thetaDeg);
+    // NaN fails every comparison below, so without this test a missing slope fell through to the steepest gable figure.
+    if (!Number.isFinite(thetaDeg) || thetaDeg < 0 || thetaDeg > 45) throw new Error('Roof slope must be a number between 0 and 45 degrees');
     if (thetaDeg <= 7) return { key: '2A' };
     if (roofType === 'gable') return { key: thetaDeg <= 20 ? '2B' : thetaDeg <= 27 ? '2C' : '2D' };
     if (roofType === 'hip') {
@@ -199,12 +216,15 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
 
   /** Wall pressures, Zones 4 and 5.
    *  input: V, exposure, h, least (least horizontal dimension), theta (roof slope, degrees), A (effective wind area),
-   *         optional Kzt, Ke or elevation, Kd, enclosure, kzMinHeight, z (height of the component, h > 60 ft only). */
+   *         optional Kzt, Ke or elevation, Kd, enclosure, kzMinHeight, z (height of the component, h > 60 ft only).
+   *  theta may be left out: the wall pressures are then computed without the 10% reduction of Fig. 30.3-1, which
+   *  needs a roof slope known to be 10 degrees or less. */
   function walls(input) {
-    const s = site(input), A = +input.A, least = +input.least, theta = input.theta == null ? 0 : +input.theta;
+    const s = site(input), A = +input.A, least = +input.least;
+    const thetaIn = num(input.theta), thetaKnown = Number.isFinite(thetaIn), theta = thetaKnown ? thetaIn : null;
     if (!(A > 0) || !(least > 0)) throw new Error('A and least horizontal dimension must be positive numbers');
     const high = s.h > 60, T = high ? WALL_HIGH : WALL_LOW;
-    const reduced = !high && theta <= 10, r = reduced ? 0.9 : 1;
+    const reduced = !high && thetaKnown && theta <= 10, r = reduced ? 0.9 : 1;
     const gcp = { pos: gcpAt(T.pos, A) * r, z4: gcpAt(T.z4, A) * r, z5: gcpAt(T.z5, A) * r };
     let p, zUsed = null, qzUsed = null;
     if (high) {
@@ -226,36 +246,87 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
 
   const ZONE_KEYS = ['z1p', 'z1', 'z2', 'z3'];
 
+  // Which zones of the figure have any area on this roof. least and long are the plan dimensions (long may be unknown).
+  function zonesPresent(layout, least, long, h, a) {
+    if (layout === 'lowslope') {
+      // Fig. 30.3-2A is laid out from h. The Zone 2 strips are 0.6 h wide, so they meet when the roof is 1.2 h wide or
+      // less and no Zone 1 is left; Zone 1' needs more than 2.4 h. The Zone 3 corner L's (0.6 h along each edge, 0.2 h deep)
+      // cover the whole roof when it is no wider than 0.4 h and no longer than 1.2 h, and then no Zone 2 is left either.
+      return { z1p: least > 2.4 * h, z1: least > 1.2 * h, z2: !(least <= 0.4 * h && long != null && long <= 1.2 * h), z3: true };
+    }
+    // Gables follow the convention of the zone drawing: the ridge runs along the longer plan dimension.
+    // Up to 27 degrees: rake strips a wide and a ridge band a each side. A field is left only on a roof wider than 2a.
+    if (layout === 'gable_le27') return { z1: least > 2 * a, z2: true, z3: true };
+    // Above 27 degrees: rake strips a wide ending in a x a corners. The corners meet across a roof 2a wide or less, which
+    // leaves no Zone 2 between them; the rake strips meet along a roof 2a long or less, which leaves no field.
+    if (layout === 'gable_gt27') return { z1: long == null || long > 2 * a, z2: least > 2 * a, z3: true };
+    // Hip: Zone 3 strip a wide all round and Zone 2 a each side of the hips and ridge. A field needs more than 4a of width.
+    return { z1: least > 4 * a, z2: least > 2 * a, z3: true };
+  }
+
   /** Roof pressures by zone.
    *  input: V, exposure, h, least, roofType ('gable' | 'hip'), theta (degrees), A,
-   *         optional length (the other plan dimension, for the zone drawing), Kzt, Ke or elevation, Kd, enclosure, kzMinHeight. */
+   *         optional length (the other plan dimension, for the zone drawing), Kzt, Ke or elevation, Kd, enclosure, kzMinHeight.
+   *  theta is required and must be a number: a missing slope is refused, not read as a flat roof.
+   *  At 7 degrees or less roofType may be left out or given as 'flat'; 'monoslope' is accepted up to 3 degrees only.
+   *  The result lists a pressure for every zone of the figure. zonesPresent[k] (and zones[k].present) is false for a
+   *  zone with no area on this roof, and zonesAbsent names those zones: their pressures must not be used. */
   function roof(input) {
-    const s = site(input), A = +input.A, least = +input.least, theta = +input.theta;
+    const s = site(input), A = +input.A, least = +input.least, theta = num(input.theta);
     if (!(A > 0) || !(least > 0)) throw new Error('A and least horizontal dimension must be positive numbers');
     if (s.h > 60) throw new Error('Roof zones for h > 60 ft (Fig. 30.4-1) are not in this tool');
-    const roofType = theta <= 7 ? (input.roofType || 'gable') : input.roofType;
+    if (!Number.isFinite(theta) || theta < 0 || theta > 45) throw new Error('Roof slope must be a number between 0 and 45 degrees');
+    // Roof shape: gable and hip are the shapes covered. Anything else is refused rather than run on the nearest figure.
+    let roofType = input.roofType;
+    if (roofType === 'monoslope') {
+      if (theta > 3) throw new Error('Monoslope roofs steeper than 3 degrees use Figs. 30.3-5A and 30.3-5B, which are not in this tool');
+      roofType = 'gable';                       // Fig. 30.3-2A up to 3 degrees
+    } else if (roofType == null || roofType === '' || roofType === 'flat') {
+      if (theta > 7) throw new Error("roofType must be 'gable' or 'hip' (a flat or low-slope roof is either, at 7 degrees or less)");
+      roofType = 'gable';
+    } else if (roofType !== 'gable' && roofType !== 'hip') {
+      throw new Error("roofType must be 'gable' or 'hip' (a flat or low-slope roof is either, at 7 degrees or less)");
+    }
     const f = roofFigure(roofType, theta), F = ROOF[f.key], G = f.key2 ? ROOF[f.key2] : null;
+    const a = zoneWidthA(least, s.h, theta);
+    const lengthIn = num(input.length), length = Number.isFinite(lengthIn) && lengthIn > 0 ? lengthIn : null;
+    const present = zonesPresent(F.layout, length == null ? least : Math.min(least, length), length == null ? null : Math.max(least, length), s.h, a);
     const value = k => G ? gcpAt(F[k], A) + (gcpAt(G[k], A) - gcpAt(F[k], A)) * f.t : gcpAt(F[k], A);
     const gcp = { pos: value('pos') }, out = {}, unconfirmed = [];
     for (const k of ZONE_KEYS) {
       if (!F[k]) continue;
       gcp[k] = value(k);
       out[k] = finish(s.qh * s.Kd * (gcp[k] - s.GCpi));
+      out[k].present = present[k];
       if (F[k].src === 'F' || (G && G[k].src === 'F')) unconfirmed.push(k);
     }
-    const a = zoneWidthA(least, s.h, theta);
     const geometry = F.layout === 'lowslope'
       // Fig. 30.3-2A is drawn from h, not a: Zone 2 is the edge strip 0.6 h wide; Zone 3 is an L at each corner,
       // 0.6 h along each edge and 0.2 h deep; Zone 1 runs from 0.6 h to 1.2 h from the edge; Zone 1' is beyond 1.2 h.
       ? { layout: 'lowslope', edge: 0.6 * s.h, cornerLeg: 0.6 * s.h, cornerDepth: 0.2 * s.h, interiorFrom: 1.2 * s.h,
-          hasInterior: least > 2.4 * s.h }
+          hasInterior: present.z1p, hasField: present.z1 }
       : { layout: F.layout, a };
     return {
       fig: G ? 'Figs. 30.3-2F and 30.3-2G (Note 6 interpolation)' : F.fig, figKey: f.key, range: G ? '27° < θ < 45°' : F.range,
       interpolated: !!G, roofType: F.layout === 'lowslope' ? 'lowslope' : roofType, equation: 'Eq. 30.3-1',
-      site: s, A, a, theta, least, length: input.length == null ? null : +input.length,
+      site: s, A, a, theta, least, length,
       gcp, pos: finish(s.qh * s.Kd * (gcp.pos + s.GCpi)), zones: out, geometry, unconfirmed,
+      zonesPresent: present, zonesAbsent: Object.keys(out).filter(k => !present[k]),
     };
+  }
+
+  // Why a zone of the figure is missing from this roof, in words, for the flags under a pressure table.
+  function absentNote(r) {
+    const g = r.geometry, ab = r.zonesAbsent || [], n = v => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1)), out = [];
+    if (g.layout === 'lowslope') {
+      if (ab.includes('z2')) out.push('This roof is no wider than 0.4 h and no longer than 1.2 h, so the Zone 3 corners cover all of it: there is no Zone 1\', 1 or 2. Use Zone 3 everywhere.');
+      else if (ab.includes('z1')) out.push('This roof is ' + n(r.least) + ' ft wide, which is not more than 1.2 h = ' + n(g.interiorFrom) + ' ft, so the Zone 2 edge strips meet and there is no Zone 1 or 1\' on it. The least uplift anywhere on this roof is the Zone 2 value.');
+      else if (ab.includes('z1p')) out.push('This roof is ' + n(r.least) + ' ft wide, which is not more than 2.4 h = ' + n(2 * g.interiorFrom) + ' ft, so there is no Zone 1\' on it.');
+    } else if (ab.includes('z1') || ab.includes('z2')) {
+      const names = ab.map(k => 'Zone ' + k[1]).join(' or ');
+      out.push('This roof is ' + n(r.least) + ' ft wide with a = ' + n(r.a) + ' ft, so the edge and ridge strips meet and there is no ' + names + ' on it.');
+    }
+    return out;
   }
 
   // Where each zone is, in words, for the governing figure.
@@ -267,10 +338,10 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
   }
 
   return { VERSION, EXPOSURE, KD, MIN_PRESSURE, ASD_FACTOR, GCPI, WALL_LOW, WALL_HIGH, ROOF,
-    kz, ke, qz, meanRoofHeight, slopeToDeg, zoneWidthA, gcpAt, roofFigure, site, walls, roof, zoneNames };
+    kz, ke, qz, meanRoofHeight, slopeToDeg, zoneWidthA, gcpAt, roofFigure, site, walls, roof, zoneNames, zonesPresent, absentNote };
 });
 
-/*! cc-wind-diagram.js v1.0.0 · zone drawings for cc-wind.js results · MIT License
+/*! cc-wind-diagram.js v1.1.0 · zone drawings for cc-wind.js results · MIT License
  *  Copyright (c) 2026 Oasis Engineering, LLC
  *
  *  CCWindDiagram.roofPlan(roofResult, { length, width, px })   -> SVG string, roof plan with Zones 1', 1, 2, 3
@@ -279,6 +350,10 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
  *
  *  Drawings are in proportion to the plan dimensions given, but they are schematics: one rectangle, ridge along
  *  the long side. Zone positions follow the ASCE 7-22 figure named in the result.
+ *
+ *  Every zone measure is held to half of the plan dimension it is laid out along, the length and the width separately,
+ *  so that a measure along the long side is not cut short by a narrow width. The legend lists only the zones that have
+ *  area on the roof (roofResult.zonesPresent).
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -313,36 +388,43 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
     const lay = r.geometry.layout, id = 'ccz' + (++uid);
     let g = '';
     if (lay === 'lowslope') {
-      const e = Math.min(r.geometry.edge * s, d / 2, w / 2), cd = Math.min(r.geometry.cornerDepth * s, e), i = Math.min(r.geometry.interiorFrom * s, d / 2, w / 2);
+      // Fig. 30.3-2A measures, each held to half of the plan dimension it runs along: x is along the length, y across
+      // the width. (Holding both to the lesser half cut the corner legs along the long edges short on a narrow roof.)
+      const E = r.geometry.edge * s, C = r.geometry.cornerDepth * s, I = r.geometry.interiorFrom * s;
+      const ex = Math.min(E, w / 2), ey = Math.min(E, d / 2);   // Zone 2 strip width, and Zone 3 leg length, along x and along y
+      const cx = Math.min(C, w / 2), cy = Math.min(C, d / 2);   // Zone 3 depth in from a short edge (x) and in from a long edge (y)
+      const ix = Math.min(I, w / 2), iy = Math.min(I, d / 2);   // where Zone 1' begins
       g += rect(x0, y0, w, d, COLOR.z2);
-      g += rect(x0 + e, y0 + e, w - 2 * e, d - 2 * e, COLOR.z1);
-      g += rect(x0 + i, y0 + i, w - 2 * i, d - 2 * i, COLOR.z1p);
-      for (const [cx, cy, sx, sy] of [[x0, y0, 1, 1], [x0 + w, y0, -1, 1], [x0, y0 + d, 1, -1], [x0 + w, y0 + d, -1, -1]]) {
-        g += rect(sx > 0 ? cx : cx - e, sy > 0 ? cy : cy - cd, e, cd, COLOR.z3) + rect(sx > 0 ? cx : cx - cd, sy > 0 ? cy : cy - e, cd, e, COLOR.z3);
+      g += rect(x0 + ex, y0 + ey, w - 2 * ex, d - 2 * ey, COLOR.z1);
+      g += rect(x0 + ix, y0 + iy, w - 2 * ix, d - 2 * iy, COLOR.z1p);
+      for (const [px0, py0, sx, sy] of [[x0, y0, 1, 1], [x0 + w, y0, -1, 1], [x0, y0 + d, 1, -1], [x0 + w, y0 + d, -1, -1]]) {
+        // the leg along the long edge is ex long and cy deep; the leg along the short edge is ey long and cx deep
+        g += rect(sx > 0 ? px0 : px0 - ex, sy > 0 ? py0 : py0 - cy, ex, cy, COLOR.z3) + rect(sx > 0 ? px0 : px0 - cx, sy > 0 ? py0 : py0 - ey, cx, ey, COLOR.z3);
       }
-      g += znum("1'", x0 + w / 2, y0 + d / 2, w - 2 * i, d - 2 * i);
-      g += znum('1', x0 + w / 2, y0 + (e + i) / 2, w - 2 * e, i - e) || znum('1', x0 + w / 2, y0 + d / 2, w - 2 * e, (w - 2 * i > 13 && d - 2 * i > 15) ? 0 : d - 2 * e);
-      g += znum('2', x0 + w / 2, y0 + e / 2, w - 2 * e, e) + znum('2', x0 + e / 2, y0 + d / 2, e, d - 2 * e);
-      g += znum('3', x0 + e / 2, y0 + cd / 2, e, Math.max(cd, 15)) + znum('3', x0 + w - e / 2, y0 + d - cd / 2, e, Math.max(cd, 15));
-      g += dimH(x0, x0 + e, y0 - 9, '0.6h = ' + ft(r.geometry.edge));
-      if (i > e + 1) g += dimH(x0, x0 + i, y0 + d + 22, '1.2h = ' + ft(r.geometry.interiorFrom));
+      g += znum("1'", x0 + w / 2, y0 + d / 2, w - 2 * ix, d - 2 * iy);
+      g += znum('1', x0 + w / 2, y0 + (ey + iy) / 2, w - 2 * ex, iy - ey) || znum('1', x0 + w / 2, y0 + d / 2, w - 2 * ex, (w - 2 * ix > 13 && d - 2 * iy > 15) ? 0 : d - 2 * ey);
+      g += znum('2', x0 + w / 2, y0 + ey / 2, w - 2 * ex, ey) + znum('2', x0 + ex / 2, y0 + d / 2, ex, d - 2 * ey);
+      g += znum('3', x0 + ex / 2, y0 + cy / 2, ex, Math.max(cy, 15)) + znum('3', x0 + w - ex / 2, y0 + d - cy / 2, ex, Math.max(cy, 15));
+      // Dimension lines are drawn to scale or not at all; the legend gives the values in every case.
+      if (E <= w / 2 + 1e-9) g += dimH(x0, x0 + E, y0 - 9, '0.6h = ' + ft(r.geometry.edge));
+      if (I < d / 2 - 0.5 && I < w / 2 - 0.5) g += dimH(x0, x0 + I, y0 + d + 22, '1.2h = ' + ft(r.geometry.interiorFrom));
     } else if (lay === 'gable_le27' || lay === 'gable_gt27') {
-      const a = Math.min(r.a * s, w / 2, d / 2), yr = y0 + d / 2;
+      const A = r.a * s, ax = Math.min(A, w / 2), ay = Math.min(A, d / 2), yr = y0 + d / 2;   // a along the length and across the width
       g += rect(x0, y0, w, d, COLOR.z1);
-      g += rect(x0, y0, a, d, COLOR.z2) + rect(x0 + w - a, y0, a, d, COLOR.z2);
+      g += rect(x0, y0, ax, d, COLOR.z2) + rect(x0 + w - ax, y0, ax, d, COLOR.z2);
       if (lay === 'gable_le27') {
-        g += rect(x0 + a, yr - a, w - 2 * a, 2 * a, COLOR.z2) + rect(x0, yr - a, a, 2 * a, COLOR.z3) + rect(x0 + w - a, yr - a, a, 2 * a, COLOR.z3);
-        g += znum('1', x0 + w / 2, y0 + (d / 2 - a) / 2, w - 2 * a, d / 2 - a) + znum('1', x0 + w / 2, y0 + d - (d / 2 - a) / 2, w - 2 * a, d / 2 - a);
-        g += znum('2', x0 + w / 2, yr + a / 2 + 2, w - 2 * a, 2 * a) + znum('2', x0 + a / 2, y0 + (d / 2 - a) / 2, a, d / 2 - a);
-        g += znum('3', x0 + a / 2, yr + a / 2 + 2, a, 2 * a) + znum('3', x0 + w - a / 2, yr + a / 2 + 2, a, 2 * a);
+        g += rect(x0 + ax, yr - ay, w - 2 * ax, 2 * ay, COLOR.z2) + rect(x0, yr - ay, ax, 2 * ay, COLOR.z3) + rect(x0 + w - ax, yr - ay, ax, 2 * ay, COLOR.z3);
+        g += znum('1', x0 + w / 2, y0 + (d / 2 - ay) / 2, w - 2 * ax, d / 2 - ay) + znum('1', x0 + w / 2, y0 + d - (d / 2 - ay) / 2, w - 2 * ax, d / 2 - ay);
+        g += znum('2', x0 + w / 2, yr + ay / 2 + 2, w - 2 * ax, 2 * ay) + znum('2', x0 + ax / 2, y0 + (d / 2 - ay) / 2, ax, d / 2 - ay);
+        g += znum('3', x0 + ax / 2, yr + ay / 2 + 2, ax, 2 * ay) + znum('3', x0 + w - ax / 2, yr + ay / 2 + 2, ax, 2 * ay);
       } else {
-        for (const [cx, cy] of [[x0, y0], [x0 + w - a, y0], [x0, y0 + d - a], [x0 + w - a, y0 + d - a]]) g += rect(cx, cy, a, a, COLOR.z3);
-        g += znum('1', x0 + w / 2, y0 + d / 4, w - 2 * a, d / 2) + znum('1', x0 + w / 2, y0 + 3 * d / 4, w - 2 * a, d / 2);
-        g += znum('2', x0 + a / 2, y0 + d / 4, a, d - 2 * a) + znum('2', x0 + w - a / 2, y0 + 3 * d / 4, a, d - 2 * a);
-        g += znum('3', x0 + a / 2, y0 + a / 2, a, a) + znum('3', x0 + w - a / 2, y0 + d - a / 2, a, a);
+        for (const [px0, py0] of [[x0, y0], [x0 + w - ax, y0], [x0, y0 + d - ay], [x0 + w - ax, y0 + d - ay]]) g += rect(px0, py0, ax, ay, COLOR.z3);
+        g += znum('1', x0 + w / 2, y0 + d / 4, w - 2 * ax, d / 2) + znum('1', x0 + w / 2, y0 + 3 * d / 4, w - 2 * ax, d / 2);
+        g += znum('2', x0 + ax / 2, y0 + d / 4, ax, d - 2 * ay) + znum('2', x0 + w - ax / 2, y0 + 3 * d / 4, ax, d - 2 * ay);
+        g += znum('3', x0 + ax / 2, y0 + ay / 2, ax, ay) + znum('3', x0 + w - ax / 2, y0 + d - ay / 2, ax, ay);
       }
       g += line(x0, yr, x0 + w, yr, 'hl') + text('RIDGE', x0 + w / 2, yr - 4, 's');
-      g += dimH(x0, x0 + a, y0 - 9, 'a = ' + ft(r.a));
+      if (A <= w / 2 + 1e-9) g += dimH(x0, x0 + A, y0 - 9, 'a = ' + ft(r.a));
     } else {   // hip
       const a = Math.min(r.a * s, w / 2, d / 2), h2 = d / 2, yr = y0 + h2, xa = x0 + h2, xb = x0 + w - h2;
       const hips = 'M' + f(x0) + ' ' + f(y0) + 'L' + f(xa) + ' ' + f(yr) + 'L' + f(x0) + ' ' + f(y0 + d) + 'M' + f(x0 + w) + ' ' + f(y0) + 'L' + f(xb) + ' ' + f(yr) + 'L' + f(x0 + w) + ' ' + f(y0 + d) + 'M' + f(xa) + ' ' + f(yr) + 'L' + f(xb) + ' ' + f(yr);
@@ -354,7 +436,7 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
       const fy = (h2 - 2 * a) / 2;
       g += znum('1', x0 + w / 2, y0 + a + fy / 2 + 2, xb - xa, fy + 4) + znum('1', x0 + w / 2, y0 + d - a - fy / 2 - 2, xb - xa, fy + 4);
       g += znum('2', x0 + w / 2, yr, xb - xa + a, 2 * a) + znum('3', x0 + w / 2, y0 + a / 2, w, Math.max(a, 15));
-      g += dimH(x0, x0 + a, y0 - 9, 'a = ' + ft(r.a));
+      if (r.a * s <= w / 2 + 1e-9) g += dimH(x0, x0 + r.a * s, y0 - 9, 'a = ' + ft(r.a));
     }
     g += rect(x0, y0, w, d, null, 'ol');
     g += text((shownL < L ? 'L = ' + ft(L) + ' (drawn shortened)' : 'L = ' + ft(L)) + (lay === 'lowslope' ? '' : ', along the ridge'), x0 + w / 2 + (lay === 'lowslope' ? 40 : 0), y0 + d + (lay === 'lowslope' ? 12 : 16), 's');
@@ -383,7 +465,9 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
         : lay === 'gable_le27' ? { z1: 'Roof field and eave edges', z2: 'Rake edges, width a = ' + a + ', and the ridge band, 2a = ' + a2, z3: 'Ridge ends, 2a x a' }
         : lay === 'gable_gt27' ? { z1: 'Roof field, eave edges and ridge', z2: 'Rake edges, width a = ' + a, z3: 'Corners, a x a' }
         : { z1: 'Roof field', z2: 'Hips and ridge, a = ' + a + ' each side', z3: 'Eave perimeter, width a = ' + a };
-      for (const k of ['z1p', 'z1', 'z2', 'z3']) if (r.zones[k] && !(k === 'z1p' && !g.hasInterior)) out.push({ zone: k === 'z1p' ? "1'" : k[1], key: k, color: COLOR[k], text: T[k] });
+      // only the zones that have area on this roof: a legend entry for a zone that is not there invites its (lower) pressure
+      const present = r.zonesPresent || {};
+      for (const k of ['z1p', 'z1', 'z2', 'z3']) if (r.zones[k] && present[k] !== false && !(k === 'z1p' && !g.hasInterior)) out.push({ zone: k === 'z1p' ? "1'" : k[1], key: k, color: COLOR[k], text: T[k] });
     }
     if (wr) {
       out.push({ zone: '4', key: 'z4', color: COLOR.z4, text: 'Wall field' });
@@ -395,7 +479,7 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
   return { COLOR, roofPlan, wallElevation, legend };
 });
 
-/*! cc-wind-panels.js v1.0.0 · sheet panels for components and cladding wind pressures · MIT License
+/*! cc-wind-panels.js v1.1.0 · sheet panels for components and cladding wind pressures · MIT License
  *  Copyright (c) 2026 Oasis Engineering, LLC
  *
  *  Needs cc-wind.js (CCWind) and cc-wind-diagram.js (CCWindDiagram) loaded first.
@@ -406,6 +490,12 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
  *
  *  The spec is plain data (see example/sample_wind.json). Every number on the panels is computed here from the spec;
  *  nothing is typed in by hand, so the table, the drawing and the basis line cannot disagree.
+ *
+ *  Wind speed, exposure, enclosure, plan, height, roof slope and (above 7 degrees) roof shape must be in the spec; a
+ *  missing or non-numeric one is a red open item and no pressures are printed. Kzt, Ke and Kd keep their usual
+ *  defaults (1.0, 1.0, 0.85) when left out, and the basis line under the table prints the values used. A case the
+ *  engine does not cover (a monoslope roof over 3 degrees, a roof over 60 ft, a slope over 45 degrees) prints why, in
+ *  red, instead of leaving the panels empty. Roof zones with no area on the roof get no row and no legend entry.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./cc-wind.js'), require('./cc-wind-diagram.js'));
@@ -431,29 +521,64 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
     '.ccw .lg span{display:block;margin-bottom:.09in;font-size:.87em}.ccw .lg i{display:inline-block;width:.16in;height:.16in;border:.5pt solid #56637a;margin-right:.07in;vertical-align:-2pt}' +
     '</style>';
 
+  // Number(null) and Number('') are 0, and 0 is a valid roof slope, so "+value" would turn a slope that was never given
+  // into a flat roof. A missing, empty or non-numeric spec value is NaN here and becomes an open item.
+  const given = v => v != null && v !== '';
+  const numOf = v => (!given(v) || typeof v === 'boolean') ? NaN : +v;
+
   function compute(spec) {
     const roof = spec.roof || {}, plan = spec.plan || {};
-    const theta = roof.theta != null ? +roof.theta : W.slopeToDeg(+roof.pitch || 0);
-    const h = spec.h != null ? +spec.h : W.meanRoofHeight(+spec.eaveHeight, spec.ridgeHeight != null ? +spec.ridgeHeight : +spec.eaveHeight, theta);
+    // Roof slope: roof.theta (degrees) or roof.pitch (rise in 12). It is never assumed.
+    const theta = given(roof.theta) ? numOf(roof.theta) : given(roof.pitch) ? W.slopeToDeg(numOf(roof.pitch)) : NaN;
+    const thetaOk = Number.isFinite(theta);
+    // Mean roof height: h if given; else the eave height up to 10 degrees, and above that the mean of eave and ridge,
+    // which needs the ridge height. (The eave height alone is not the mean roof height of a steeper roof.) Without a
+    // slope h cannot be taken from the eave and ridge heights, so it waits for the slope; a walls-only sheet, which
+    // may go without a slope, takes the mean of the two, the higher of the two readings.
+    const eave = numOf(spec.eaveHeight), ridge = numOf(spec.ridgeHeight);
+    let h = NaN, needRidge = false, hWaitsForSlope = false;
+    if (given(spec.h)) h = numOf(spec.h);
+    else if (eave > 0) {
+      if (thetaOk && theta <= 10) h = eave;
+      else if (!thetaOk && !spec.walls_only) hWaitsForSlope = true;
+      else if (Number.isFinite(ridge)) h = (eave + ridge) / 2;
+      else needRidge = true;
+    }
     const least = Math.min(+plan.width, +plan.length), length = Math.max(+plan.width, +plan.length);
     const areas = spec.areas && spec.areas.length ? spec.areas : [10, 20, 50];
-    const base = { V: spec.V, exposure: spec.exposure, h, least, length, theta, enclosure: spec.enclosure || 'enclosed',
-      Kzt: spec.Kzt, Ke: spec.Ke, elevation: spec.elevation, Kd: spec.Kd, kzMinHeight: spec.kzMinHeight, roofType: roof.type || 'gable' };
     const open = [];
-    for (const k of ['V', 'exposure']) if (spec[k] == null || spec[k] === '') open.push(k);
+    // The enclosure sets the internal pressure. "Enclosed" is the smallest of the three, so it is not filled in either.
+    for (const k of ['V', 'exposure', 'enclosure']) if (!given(spec[k])) open.push(k);
     if (!(least > 0)) open.push('plan dimensions');
-    if (!(h > 0)) open.push('eave height or mean roof height');
-    if (open.length) return { spec, open, theta, h };
-    const walls = areas.map(A => W.walls(Object.assign({}, base, { A })));
-    const roofs = spec.walls_only ? [] : areas.map(A => W.roof(Object.assign({}, base, { A })));
-    return { spec, open, theta, h, least, length, areas, walls, roofs, site: walls[0].site };
+    // A walls-only sheet can go without the slope: the walls are then computed without the 10% reduction of Fig. 30.3-1.
+    if (!thetaOk && !spec.walls_only) open.push('roof slope (roof.pitch or roof.theta, as a number)');
+    if (!(h > 0) && !hWaitsForSlope) open.push(!needRidge ? 'eave height or mean roof height' : thetaOk ? 'ridge height or mean roof height (the slope is over 10°)' : 'mean roof height (h)');
+    // Above 7 degrees gable and hip roofs use different figures, so the shape is needed too.
+    if (thetaOk && theta > 7 && !given(roof.type) && !spec.walls_only) open.push('roof type (gable or hip)');
+    if (open.length) return { spec, open, unsupported: [], theta, h };
+    const base = { V: spec.V, exposure: spec.exposure, h, least, length, theta: thetaOk ? theta : undefined, enclosure: spec.enclosure,
+      Kzt: spec.Kzt, Ke: spec.Ke, elevation: spec.elevation, Kd: spec.Kd, kzMinHeight: spec.kzMinHeight, roofType: roof.type };
+    let walls, roofs;
+    try {
+      walls = areas.map(A => W.walls(Object.assign({}, base, { A })));
+      roofs = spec.walls_only ? [] : areas.map(A => W.roof(Object.assign({}, base, { A })));
+    } catch (e) {
+      // The engine refuses what it does not cover. Say so on the sheet; an exception here would leave three empty panels.
+      return { spec, open, unsupported: [e.message], theta, h };
+    }
+    return { spec, open, unsupported: [], theta, h, least, length, areas, walls, roofs, site: walls[0].site };
   }
 
-  const openMsg = c => '<p class="open">Open item: ' + esc(c.open.join(', ')) + ' not set. Pressures are not shown until the engineer provides ' + (c.open.length > 1 ? 'them' : 'it') + '.</p>';
+  const stopped = c => c.open.length > 0 || (c.unsupported && c.unsupported.length > 0);
+  const openMsg = c => (c.open.length ? '<p class="open">Open item: ' + esc(c.open.join(', ')) + ' not set. Pressures are not shown until the engineer provides ' + (c.open.length > 1 ? 'them' : 'it') + '.</p>' : '') +
+    (c.unsupported && c.unsupported.length ? '<p class="open">Not covered by this kit: ' + esc(c.unsupported.join('; ')) + '. Pressures are not shown.</p>' : '');
 
   function parameters(c) {
     const s = c.spec, src = s.sources || {}, roof = s.roof || {}, plan = s.plan || {}, st = c.site;
-    const slope = roof.pitch != null ? num(roof.pitch) + ':12 (' + c.theta.toFixed(1) + '°)' : c.theta.toFixed(1) + '°';
+    const thetaOk = Number.isFinite(c.theta);
+    const slope = !thetaOk ? null : given(roof.pitch) && !given(roof.theta) ? num(roof.pitch) + ':12 (' + c.theta.toFixed(1) + '°)' : c.theta.toFixed(1) + '°';
+    // The roof row is "Not set" until both the slope and, above 7 degrees, the shape are known.
+    const kind = !thetaOk ? null : roof.type === 'hip' ? 'Hip' : c.theta <= 7 ? 'Low slope' : roof.type === 'gable' ? 'Gable' : null;
     const rows = [
       ['Standard', s.standard || 'ASCE 7-22', src.standard],
       ['Building code', s.code, src.code],
@@ -461,10 +586,12 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
       ['Ultimate wind speed', s.V != null ? 'V = ' + s.V + ' mph' : null, src.V],
       ['Exposure', s.exposure, src.exposure],
       ['Opening protection', s.openingProtection, src.openingProtection],
-      ['Enclosure', st ? ENCL[st.enclosure] + ', GC<sub>pi</sub> = ±' + st.GCpi.toFixed(2) : null, src.enclosure],
-      ['K<sub>d</sub>', st ? st.Kd.toFixed(2) : null, src.Kd],
+      // With an open item nothing is computed (no st). "Not set" is kept for what the spec does not give: an enclosure
+      // that is in the spec is still shown, and Kd, which has a default, is left out instead of being marked as missing.
+      ['Enclosure', st ? ENCL[st.enclosure] + ', GC<sub>pi</sub> = ±' + st.GCpi.toFixed(2) : (ENCL[s.enclosure] || null), src.enclosure],
+      ['K<sub>d</sub>', st ? st.Kd.toFixed(2) : undefined, src.Kd],
       ['K<sub>zt</sub>', st && st.Kzt !== 1 ? st.Kzt.toFixed(2) : undefined, src.Kzt],
-      ['Roof', (roof.type === 'hip' ? 'Hip' : c.theta <= 7 ? 'Low slope' : 'Gable') + ', ' + slope, src.roof],
+      ['Roof', kind == null ? (s.walls_only && !thetaOk ? undefined : null) : kind + ', ' + slope, src.roof],
       ['Eave height', s.eaveHeight != null ? num(s.eaveHeight) + ' ft' : undefined, src.eaveHeight],
       ['Mean roof height', c.h > 0 ? 'h = ' + num(c.h) + ' ft' : null, src.h],
       ['Plan dimensions', plan.width && plan.length ? num(plan.width) + ' ft x ' + num(plan.length) + ' ft' + (plan.note ? ', ' + esc(plan.note) : '') : null, src.plan],
@@ -474,7 +601,7 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
   }
 
   function zones(c) {
-    if (c.open.length) return '<div class="ccw">' + openMsg(c) + '</div>';
+    if (stopped(c)) return '<div class="ccw">' + openMsg(c) + '</div>';
     const r = c.roofs[0], w = c.walls[0];
     const lg = D.legend(r, w).map(l => '<span><i style="background:' + l.color + '"></i><b>Zone ' + l.zone + '</b> ' + esc(l.text) + '</span>').join('');
     return '<div class="ccw"><div class="zw"><div>' + (r ? D.roofPlan(r, { length: c.length, px: 520 }) : '') + '<p class="sub" style="margin:.04in 0">' + (r ? 'Roof plan above · wall elevation below' : 'Wall elevation') + '</p>' +
@@ -484,7 +611,7 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
   }
 
   function pressures(c) {
-    if (c.open.length) return '<div class="ccw">' + openMsg(c) + '</div>';
+    if (stopped(c)) return '<div class="ccw">' + openMsg(c) + '</div>';
     const st = c.site, w0 = c.walls[0], r0 = c.roofs[0], s = c.spec, E = W.EXPOSURE[st.exposure];
     const head = t => '<tr><th>' + t + '</th>' + c.areas.map(a => '<th>' + a + ' SF</th>').join('') + '</tr>';
     const row = (t, vals) => '<tr><td>' + t + '</td>' + vals.map(v => '<td>' + sgn(v.asd) + (v.minGoverns ? '*' : '') + '</td>').join('') + '</tr>';
@@ -495,12 +622,15 @@ body{margin:0;background:#e9ecf1;font-family:"Barlow Semi Condensed","Segoe UI",
     if (r0) {
       const names = W.zoneNames(r0.geometry.layout), kind = r0.roofType === 'lowslope' ? 'Low-slope roof' : r0.roofType === 'hip' ? 'Hip roof' : 'Gable roof';
       h += '<table class="pt"><tbody>' + head(kind + ', ' + r0.range + ' (' + (r0.interpolated ? 'Figs. 30.3-2F, 2G' : r0.fig) + ')') + row('All zones, downward', c.roofs.map(x => x.pos));
-      for (const k of Object.keys(r0.zones)) {
-        if (k === 'z1p' && !r0.geometry.hasInterior) continue;
-        h += row(ZLABEL[k] + ', ' + names[k].split(',')[0] + ', uplift', c.roofs.map(x => x.zones[k]));
-      }
+      // A row only for a zone that has area on this roof. On a narrow roof the edge strips meet and the figure's lower
+      // "field" zones are not there; printing their pressures would offer less uplift than applies anywhere on the roof.
+      const shown = Object.keys(r0.zones).filter(k => r0.zonesPresent[k]);
+      for (const k of shown) h += row(ZLABEL[k] + ', ' + names[k].split(',')[0] + ', uplift', c.roofs.map(x => x.zones[k]));
       h += '</tbody></table>';
-      anyMin = anyMin || c.roofs.some(x => x.pos.minGoverns || Object.values(x.zones).some(z => z.minGoverns));
+      const absent = W.absentNote(r0);
+      if (absent.length) h += '<p><b>Zones on this roof:</b> ' + esc(absent.join(' ')) + '</p>';
+      if (r0.geometry.layout === 'lowslope' && c.theta > 3) h += '<p class="sub">Fig. 30.3-2A is for gable and hip roofs at this slope. A monoslope roof steeper than 3° uses Fig. 30.3-5A, which is not in this kit.</p>';
+      anyMin = anyMin || c.roofs.some(x => x.pos.minGoverns || shown.some(k => x.zones[k].minGoverns));
     }
     if (anyMin) h += '<p class="sub">* The 16 psf minimum of Sec. 30.2.2 governs (9.6 psf at ASD).</p>';
     h += '<p><b>Zone width a = ' + w0.a.toFixed(1) + ' ft</b>: ' + (w0.method === 'allHeights' ? '10% of the least horizontal dimension (' + num(c.least) + ' ft), not less than 3 ft (h &gt; 60 ft).'

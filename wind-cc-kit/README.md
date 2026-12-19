@@ -19,7 +19,8 @@ agree, and changing an input updates all three.
 | `cc-wind-panels.js` | The three sheet panels (`CCWindKit.render(spec)`, `CCWindKit.mount(spec, elements)`). |
 | `example/sample_wind.json` | A sample building, placeholders only |
 | `example/build_example.py` | Builds `example/wind-sheet.html` from the sample |
-| `test/cc-wind.test.js` | 163 verification values. `node test/cc-wind.test.js` |
+| `test/cc-wind.test.js` | 293 verification checks. `node test/cc-wind.test.js` |
+| `test/cc-wind-diagram.test.js` | 48 checks that read the zone drawing back from its SVG and compare it with the plan of the figure. `node test/cc-wind-diagram.test.js` |
 
 ## Run the example
 
@@ -46,17 +47,28 @@ This writes `example/wind-sheet.html`, one self-contained file. Open it in a bro
 }
 ```
 
-- **Roof:** `type` is `gable` or `hip`; give `pitch` (rise in 12) or `theta` (degrees). At 7° or less the low-slope
-  figure is used whatever the type.
-- **Height:** give `eaveHeight` and `ridgeHeight`, or `h` directly. With a slope of 10° or less, h is the eave height.
+- **Roof:** `type` is `gable` or `hip`; give `pitch` (rise in 12) or `theta` (degrees), as a number. At 7° or less the
+  low-slope figure is used for both, so `type` may be left out there; above 7° it is needed.
+- **Height:** give `eaveHeight` and `ridgeHeight`, or `h` directly. With a slope of 10° or less, h is the eave height;
+  above 10° it is the mean of the two, so the ridge height (or `h`) is needed.
 - **Optional:** `Kzt`, `elevation` (ft, sets K<sub>e</sub>) or `Ke`, `Kd`, `openingProtection`, `zoneNote`,
   `walls_only`, and `plan.note`. `sources` fills the right-hand column of the parameters table; anything not listed
   reads "Engineer".
 - **`kzMinHeight`:** K<sub>h</sub> is taken at z = 15 ft for anything lower, in every exposure, as Table 26.10-1 says.
   An engineer who wants the older, more conservative 30 ft floor in Exposure B can set `"kzMinHeight": 30`; the basis
   line then says so.
-- **Missing wind speed, exposure, height or plan:** the panels print a red open item and no pressures. The kit does
-  not fill in a wind speed.
+- **Missing wind speed, exposure, enclosure, height, plan or roof slope** (and, above 7°, roof type; above 10°, ridge
+  height or `h`): the panels print a red open item and no pressures. The kit does not fill in a wind speed, it does
+  not read a missing or non-numeric slope as a flat roof, and it does not take a building to be enclosed because the
+  spec is silent. `Kzt`, `Ke` and `Kd` do keep their usual defaults (1.0, 1.0, 0.85); the basis line prints them.
+  A `walls_only` sheet may leave the roof slope out: its wall pressures are then computed without the 10% reduction
+  for a roof slope of 10° or less.
+- **A case the engine does not cover** (a monoslope roof over 3°, a roof type other than gable or hip, a slope over
+  45°, roof zones above 60 ft without `walls_only`): the panels print "Not covered by this kit" and the reason, and no
+  pressures.
+- **Narrow roofs:** a roof zone gets a row and a legend entry only if it has area on the roof. A low-slope roof 1.2 h
+  wide or less has no Zone 1, because the 0.6 h edge strips meet; the pressures panel says so. `CCWind.roof()` still
+  returns a pressure for every zone of the figure, with `zonesPresent` saying which of them exist on the roof.
 
 ## Use it in a page
 
@@ -83,11 +95,13 @@ zone, zone widths, the figure used, and whether the 16 psf minimum governed.
 
 ## How the numbers were checked
 
-Every GC<sub>p</sub> line was checked three ways: against the printed ASCE 7-22 figures (Figs. 30.3-1 and 30.3-2A to 2G), against the equations in the commentary (Tables C30.3-1 to C30.3-8), and by back-calculating the 2024 IRC Table R301.2.1(1), which is computed from the same figures. The test file reproduces 55 printed IRC values to within 0.1 psf across every gable and hip figure.
+Every GC<sub>p</sub> line was checked against the printed ASCE 7-22 figures (Figs. 30.3-1 and 30.3-2A to 2G) and against the equations in the commentary (Tables C30.3-1 to C30.3-9, as corrected by ASCE 7-22 Errata 1 of 20 September 2024). The gable and hip lines above 7° (Figs. 30.3-2B to 2G) were also checked by back-calculating the 2024 IRC Table R301.2.1(1); the test file reproduces 67 printed IRC values to within 0.1 psf across those figures. That table covers 10 to 100 sq ft only, so it does not confirm where a line ends beyond 100 sq ft.
+
+The 2024 IRC table is **not** a check on Fig. 30.3-2A. Its "Gable roof 0 to 7 degrees" block reaches the figure's 500 sq ft values at 100 sq ft, so above 10 sq ft it prints less uplift than Fig. 30.3-2A and Table C30.3-2 give (Zone 3 at 100 sq ft and 180 mph: −46.8 psf printed, −68.7 psf from the figure). The kit follows the figure, and a test fails if the low-slope lines are changed to match the IRC block.
 
 The zone layouts were checked against the plan views in the same figures: the low-slope layout set by h; the gable layout up to 27° (rake strips and a 2a ridge band in Zone 2, Zone 3 at the ridge ends); the gable layout above 27° (rake strips in Zone 2, a x a corners in Zone 3, ridge in Zone 1); and the single hip layout (Zone 3 along the eaves, Zone 2 a each side of the hips and ridge).
 
-One figure was not among the pages checked: Fig. 30.4-1, walls of buildings over 60 ft. Its values are the long-standing ones (+0.9 to +0.6, Zone 4 −0.9 to −0.7, Zone 5 −1.8 to −1.0, 20 to 500 sq ft).
+One figure was not among the pages checked: Fig. 30.4-1, walls of buildings over 60 ft. Its values are the long-standing ones (+0.9 to +0.6, Zone 4 −0.9 to −0.7, Zone 5 −1.8 to −1.0, 20 to 500 sq ft). **Open:** ASCE 7-22 Errata 1 replaces the graph of Fig. 30.4-1, and in the replacement these wall lines leave their flat value at 10 sq ft, not 20. The kit's values are the larger ones between 10 and 500 sq ft. The engineer should confirm the figure before a sheet for a building over 60 ft is issued.
 
 ## Notes
 
