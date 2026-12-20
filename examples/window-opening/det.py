@@ -1,4 +1,4 @@
-"""Small drawing kit for details in the office sheet style, the look of the 7617 Rohuna Dr set: new work in blue (tinted
+"""Small drawing kit for details in the office sheet style, the look of the office reference set: new work in blue (tinted
 lumber with grain, blue outlines, bold blue callouts on dot leaders), concrete and masonry in grey tones, hardware in ink, what the
 engineer still confirms in red.
 A detail is drawn in model inches (x right, y up) at a scale den (model inches per paper inch); text sizes are paper inches.
@@ -51,7 +51,7 @@ class D:
         for i, l in enumerate(lines): s._tx(at[0], at[1] - i * sz * 1.22 * s.d, l, sz=sz, a='start' if side == 'r' else 'end', c=c, b=600)
         sx = tx_ - .05 if side == 'r' else tx_ + .05; ex = sx - .16 if side == 'r' else sx + .16; yy = ty_ - sz * .32
         a = math.atan2(gy - yy, gx - ex); h = .075; t = .022
-        lc = INK if c == BLU else c                                                                                            # leader line and dot in ink, as on the Rohuna details (red stays red)
+        lc = INK if c == BLU else c                                                                                            # leader line and dot in ink, as on the office reference details (red stays red)
         s.o.append('<path d="M%.3f %.3fL%.3f %.3fL%.3f %.3f" fill="none" stroke="%s" stroke-width=".007" stroke-linejoin="round"/>' % (sx, yy, ex, yy, gx, gy, lc))
         s.o.append('<circle cx="%.3f" cy="%.3f" r=".017" fill="%s" stroke="none"/>' % (gx, gy, lc))                              # dot at the thing called out
         s._b(gx, gy)

@@ -1,7 +1,7 @@
 WHAT I WANT (sample homeowner notes, fictional project)
 
 House: one story, concrete block with stucco, built about 1985, hip roof about 4:12, in Tampa, FL.
-Whole house is about 50 ft x 34 ft. Lot is about 75 ft x 125 ft. House sits about 30 ft back from the street.
+Whole house is about 50 ft x 34 ft. Lot is about 75 ft x 125 ft. House sits about 30 ft back from the front lot line.
 
 1. Living room, front wall: widen the window from 72" to 96". Same height (48"). Sill stays at 32".
 2. Kitchen, back wall: widen the window from 48" to 72". Same height (36"). Sill stays at 44".
