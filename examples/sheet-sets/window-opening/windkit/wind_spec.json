@@ -1,0 +1,16 @@
+{
+  "standard": "ASCE 7-22",
+  "code": "Florida Building Code, 8th Edition (2023)",
+  "riskCategory": "II",
+  "V": 141,
+  "exposure": "C",
+  "enclosure": "enclosed",
+  "openingProtection": "Required (wind-borne debris region): impact-rated windows",
+  "roof": { "type": "hip", "pitch": 4 },
+  "eaveHeight": 9.0,
+  "ridgeHeight": 14.7,
+  "plan": { "width": 34, "length": 50, "note": "whole house" },
+  "areas": [10, 20, 50, 100],
+  "zoneNote": "The three openings are checked with the wall corner zone (zone 5).",
+  "sources": { "standard": "FBC 2023", "code": "Building department", "riskCategory": "Single-family house", "V": "ASCE Hazard Tool", "exposure": "Owner, to confirm", "Kd": "ASCE 7-22", "roof": "Measured", "eaveHeight": "Measured", "h": "Computed", "plan": "Measured", "enclosure": "House", "openingProtection": "FBC-R R301.2.1.2" }
+}

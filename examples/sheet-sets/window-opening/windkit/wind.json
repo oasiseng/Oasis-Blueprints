@@ -1,0 +1,91 @@
+{
+ "css": "<style>.ccw{font-family:\"Barlow Semi Condensed\",\"Segoe UI\",Arial,sans-serif;color:#16213a;font-size:15pt;line-height:1.3;font-variant-numeric:tabular-nums}.ccw table{border-collapse:collapse;width:100%}.ccw sub{font-size:.7em}.ccw .kv th{text-align:left;font-weight:700;padding:3pt 10pt 3pt 0;white-space:nowrap;vertical-align:top}.ccw .kv td{padding:3pt 10pt 3pt 0;vertical-align:top}.ccw .kv td.s{color:#56637a;text-align:right;padding-right:0;white-space:nowrap}.ccw .kv tr{border-bottom:.5pt solid #d5dbe6}.ccw .pt{margin:.04in 0 .16in}.ccw .pt th{text-align:right;font-weight:700;padding:3pt 0 3pt 8pt;border-bottom:1pt solid #16213a}.ccw .pt th:first-child,.ccw .pt td:first-child{text-align:left;padding:3pt 8pt 3pt 0}.ccw .pt td{text-align:right;padding:3pt 0 3pt 8pt;border-bottom:.5pt solid #d5dbe6}.ccw p{margin:0 0 .06in}.ccw .open{color:#c62828;font-weight:700}.ccw .sub{color:#56637a;font-size:.8em}.ccw .zw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.16in;align-items:center}.ccw .zw svg{width:100%;height:auto;display:block}.ccw .lg span{display:block;margin-bottom:.09in;font-size:.87em}.ccw .lg i{display:inline-block;width:.16in;height:.16in;border:.5pt solid #56637a;margin-right:.07in;vertical-align:-2pt}</style>",
+ "parameters": "<div class=\"ccw\"><table class=\"kv\"><tbody><tr><th>Standard</th><td>ASCE 7-22</td><td class=\"s\">FBC 2023</td></tr><tr><th>Building code</th><td>Florida Building Code, 8th Edition (2023)</td><td class=\"s\">Building department</td></tr><tr><th>Risk category</th><td>II</td><td class=\"s\">Single-family house</td></tr><tr><th>Ultimate wind speed</th><td>V = 141 mph</td><td class=\"s\">ASCE Hazard Tool</td></tr><tr><th>Exposure</th><td>C</td><td class=\"s\">Owner, to confirm</td></tr><tr><th>Opening protection</th><td>Required (wind-borne debris region): impact-rated windows</td><td class=\"s\">FBC-R R301.2.1.2</td></tr><tr><th>Enclosure</th><td>Enclosed, GC<sub>pi</sub> = ±0.18</td><td class=\"s\">House</td></tr><tr><th>K<sub>d</sub></th><td>0.85</td><td class=\"s\">ASCE 7-22</td></tr><tr><th>Roof</th><td>Hip, 4:12 (18.4°)</td><td class=\"s\">Measured</td></tr><tr><th>Eave height</th><td>9 ft</td><td class=\"s\">Measured</td></tr><tr><th>Mean roof height</th><td>h = 11.8 ft</td><td class=\"s\">Computed</td></tr><tr><th>Plan dimensions</th><td>34 ft x 50 ft, whole house</td><td class=\"s\">Measured</td></tr></tbody></table></div>",
+ "zones": "<div class=\"ccw\"><div class=\"zw\"><div><svg class=\"ccz\" viewBox=\"0 0 520 382.3\" width=\"520\" height=\"382.3\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Roof plan with components and cladding zones\"><style>.ccz .ol{fill:none;stroke:#16213a;stroke-width:1.4}.ccz .hl{stroke:#16213a;stroke-width:.8;stroke-dasharray:5 3;fill:none}.ccz .dm{stroke:#56637a;stroke-width:.8;fill:none}.ccz text{font:600 11px \"Barlow Semi Condensed\",\"Segoe UI\",Arial,sans-serif;fill:#16213a;text-anchor:middle}.ccz text.z{font-size:17px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-opacity:.55;stroke-width:3px}.ccz text.s{fill:#56637a;font-weight:500}</style><clipPath id=\"ccz1\"><rect x=\"34.0\" y=\"30.0\" width=\"474.0\" height=\"322.3\"/></clipPath><rect x=\"34.0\" y=\"30.0\" width=\"474.0\" height=\"322.3\" fill=\"#cfe8df\"/><path d=\"M34.0 30.0L195.2 191.2L34.0 352.3M508.0 30.0L346.8 191.2L508.0 352.3M195.2 191.2L346.8 191.2\" fill=\"none\" stroke=\"#f4d9a6\" stroke-width=\"64.5\" stroke-linejoin=\"round\" clip-path=\"url(#ccz1)\"/><path fill-rule=\"evenodd\" fill=\"#f1b0a3\" d=\"M34.0 30.0h474.0v322.3h-474.0zM66.2 62.2v257.9h409.5v-257.9z\"/><path d=\"M34.0 30.0L195.2 191.2L34.0 352.3M508.0 30.0L346.8 191.2L508.0 352.3M195.2 191.2L346.8 191.2\" class=\"hl\"/><text x=\"271.0\" y=\"94.4\" class=\"z\">1</text><text x=\"271.0\" y=\"299.9\" class=\"z\">1</text><text x=\"271.0\" y=\"197.2\" class=\"z\">2</text><text x=\"271.0\" y=\"52.1\" class=\"z\">3</text><line x1=\"34.0\" y1=\"21.0\" x2=\"66.2\" y2=\"21.0\" class=\"dm\"/><line x1=\"34.0\" y1=\"18.0\" x2=\"34.0\" y2=\"24.0\" class=\"dm\"/><line x1=\"66.2\" y1=\"18.0\" x2=\"66.2\" y2=\"24.0\" class=\"dm\"/><text x=\"50.1\" y=\"16.0\" class=\"s\">a = 3.4 ft</text><rect x=\"34.0\" y=\"30.0\" width=\"474.0\" height=\"322.3\" class=\"ol\"/><text x=\"271.0\" y=\"368.3\" class=\"s\">L = 50 ft, along the ridge</text><text transform=\"translate(24.0 191.2) rotate(-90)\" class=\"s\">W = 34 ft</text></svg><p class=\"sub\" style=\"margin:.04in 0\">Roof plan above · wall elevation below</p><svg class=\"ccz\" viewBox=\"0 0 520 128.8\" width=\"520\" height=\"128.8\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Wall elevation with components and cladding zones\"><style>.ccz .ol{fill:none;stroke:#16213a;stroke-width:1.4}.ccz .hl{stroke:#16213a;stroke-width:.8;stroke-dasharray:5 3;fill:none}.ccz .dm{stroke:#56637a;stroke-width:.8;fill:none}.ccz text{font:600 11px \"Barlow Semi Condensed\",\"Segoe UI\",Arial,sans-serif;fill:#16213a;text-anchor:middle}.ccz text.z{font-size:17px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-opacity:.55;stroke-width:3px}.ccz text.s{fill:#56637a;font-weight:500}</style><rect x=\"34.0\" y=\"26.0\" width=\"474.0\" height=\"94.8\" fill=\"#cfe8df\"/><rect x=\"34.0\" y=\"26.0\" width=\"32.2\" height=\"94.8\" fill=\"#f1b0a3\"/><rect x=\"475.8\" y=\"26.0\" width=\"32.2\" height=\"94.8\" fill=\"#f1b0a3\"/><rect x=\"34.0\" y=\"26.0\" width=\"474.0\" height=\"94.8\" class=\"ol\"/><text x=\"271.0\" y=\"79.4\" class=\"z\">4</text><text x=\"50.1\" y=\"79.4\" class=\"z\">5</text><text x=\"491.9\" y=\"79.4\" class=\"z\">5</text><line x1=\"34.0\" y1=\"17.0\" x2=\"66.2\" y2=\"17.0\" class=\"dm\"/><line x1=\"34.0\" y1=\"14.0\" x2=\"34.0\" y2=\"20.0\" class=\"dm\"/><line x1=\"66.2\" y1=\"14.0\" x2=\"66.2\" y2=\"20.0\" class=\"dm\"/><text x=\"50.1\" y=\"12.0\" class=\"s\">a = 3.4 ft</text><text transform=\"translate(24.0 73.4) rotate(-90)\" class=\"s\">h = 11.8 ft</text></svg></div><div class=\"lg\"><span><i style=\"background:#cfe8df\"></i><b>Zone 1</b> Roof field</span><span><i style=\"background:#f4d9a6\"></i><b>Zone 2</b> Hips and ridge, a = 3.4 ft each side</span><span><i style=\"background:#f1b0a3\"></i><b>Zone 3</b> Eave perimeter, width a = 3.4 ft</span><span><i style=\"background:#cfe8df\"></i><b>Zone 4</b> Wall field</span><span><i style=\"background:#f1b0a3\"></i><b>Zone 5</b> Wall corners, a = 3.4 ft each way from the corner</span></div></div><p class=\"sub\" style=\"margin-top:.08in\">Schematic, ASCE 7-22 Fig. 30.3-2E (roof) and Fig. 30.3-1 (walls). Drawn in proportion to the plan dimensions as one rectangle; see the roof plan for the real shape. The three openings are checked with the wall corner zone (zone 5).</p></div>",
+ "pressures": "<div class=\"ccw\"><p style=\"margin-bottom:.08in\"><b>ASD pressures in psf (0.6 x strength level), by effective wind area.</b> Positive acts toward the surface, negative away from it.</p><table class=\"pt\"><tbody><tr><th>Walls (Fig. 30.3-1)</th><th>10 SF</th><th>20 SF</th><th>50 SF</th><th>100 SF</th></tr><tr><td>Zones 4 and 5, positive</td><td>+26.1</td><td>+24.9</td><td>+23.3</td><td>+22.2</td></tr><tr><td>Zone 4, wall interior, negative</td><td>−28.3</td><td>−27.1</td><td>−25.6</td><td>−24.4</td></tr><tr><td>Zone 5, wall corners, negative</td><td>−34.9</td><td>−32.6</td><td>−29.5</td><td>−27.1</td></tr></tbody></table><table class=\"pt\"><tbody><tr><th>Hip roof, 7° < θ ≤ 20° (Fig. 30.3-2E)</th><th>10 SF</th><th>20 SF</th><th>50 SF</th><th>100 SF</th></tr><tr><td>All zones, downward</td><td>+19.4</td><td>+16.8</td><td>+13.3</td><td>+10.6</td></tr><tr><td>Zone 1, field, uplift</td><td>−43.7</td><td>−38.6</td><td>−31.9</td><td>−26.8</td></tr><tr><td>Zone 2, hips and ridge, uplift</td><td>−57.0</td><td>−51.4</td><td>−43.9</td><td>−38.3</td></tr><tr><td>Zone 3, eave perimeter, uplift</td><td>−61.4</td><td>−55.3</td><td>−47.2</td><td>−41.0</td></tr></tbody></table><p><b>Zone width a = 3.4 ft</b>: the lesser of 10% of the least horizontal dimension (34 ft) and 0.4 h, but not less than 4% of that dimension or 3 ft. Zones as drawn.</p><p><b>Basis:</b> Florida Building Code, 8th Edition (2023); ASCE 7-22 Chapter 30 Part 1 (h ≤ 60 ft). V = 141 mph, Risk Category II, Exposure C, enclosed (GC<sub>pi</sub> = ±0.18), h = 11.8 ft, K<sub>zt</sub> = 1.00, K<sub>e</sub> = 1.0, K<sub>d</sub> = 0.85.</p><p>K<sub>h</sub> = 2.41 (15 / 2460)<sup>2/9.8</sup> = 0.851 (z taken as 15 ft, the least height in Table 26.10-1). q<sub>h</sub> = 0.00256 x 0.851 x 1.00 x 1.0 x 141² = 43.32 psf, strength level. p = q<sub>h</sub> K<sub>d</sub> (GC<sub>p</sub> − GC<sub>pi</sub>), Eq. 30.3-1.</p><p class=\"sub\">Roof overhangs, parapets and rooftop equipment are not included.</p></div>",
+ "nums": {
+  "h": 11.85,
+  "theta": 18.43494882292201,
+  "site": {
+   "V": 141,
+   "exposure": "C",
+   "h": 11.85,
+   "Kzt": 1,
+   "Ke": 1,
+   "Kd": 0.85,
+   "enclosure": "enclosed",
+   "kzMinHeight": 15,
+   "GCpi": 0.18,
+   "Kh": 0.8511539011027995,
+   "zEff": 15,
+   "qh": 43.31978421203138
+  },
+  "areas": [
+   10,
+   20,
+   50,
+   100
+  ],
+  "a": 3.4000000000000004,
+  "walls": [
+   {
+    "A": 10,
+    "pos": 26.069846138800482,
+    "z4": -28.279155133614086,
+    "z5": -34.90708211805488
+   },
+   {
+    "A": 20,
+    "pos": 24.895484716117714,
+    "z4": -27.104793710931315,
+    "z5": -32.558359272689344
+   },
+   {
+    "A": 50,
+    "pos": 23.34306335792147,
+    "z4": -25.552372352735073,
+    "z5": -29.453516556296847
+   },
+   {
+    "A": 100,
+    "pos": 22.1687019352387,
+    "z4": -24.3780109300523,
+    "z5": -27.104793710931315
+   }
+  ],
+  "roofs": [
+   {
+    "A": 10,
+    "pos": 19.441919154359677,
+    "z1": -43.74431809730928,
+    "z2": -57.00017206619089,
+    "z3": -61.41879005581809,
+    "fig": "Fig. 30.3-2E"
+   },
+   {
+    "A": 20,
+    "pos": 16.78164604584315,
+    "z1": -38.63245842193174,
+    "z2": -51.3771264232756,
+    "z3": -55.284558445365036,
+    "fig": "Fig. 30.3-2E"
+   },
+   {
+    "A": 50,
+    "pos": 13.264956283621812,
+    "z1": -31.87494749992837,
+    "z2": -43.943864409071885,
+    "z3": -47.175545338960994,
+    "fig": "Fig. 30.3-2E"
+   },
+   {
+    "A": 100,
+    "pos": 10.604683175105281,
+    "z1": -26.76308782455083,
+    "z2": -38.320818766156584,
+    "z3": -41.04131372850794,
+    "fig": "Fig. 30.3-2E"
+   }
+  ]
+ }
+}
