@@ -20,7 +20,7 @@ real owner, firm, permit or survey in this example.
 
 The wind speed is a real look-up, to show how an owner gets it: ASCE Hazard Tool
 (https://ascehazardtool.org), ASCE/SEI 7-22, Risk Category II, at a public address in Tampa
-(315 E Kennedy Blvd, Tampa, FL 33602): **141 mph**. Exposure C is the owner's choice. Both are
+(Tampa City Hall): **141 mph**. Exposure C is the owner's choice. Both are
 red on the set: the engineer confirms them.
 
 ## What is red (for the engineer)

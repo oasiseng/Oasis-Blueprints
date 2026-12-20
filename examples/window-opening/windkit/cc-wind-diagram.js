@@ -115,7 +115,7 @@
     }
     if (wr) {
       out.push({ zone: '4', key: 'z4', color: COLOR.z4, text: 'Wall field' });
-      out.push({ zone: '5', key: 'z5', color: COLOR.z5, text: 'Wall corners, a = ' + ft(wr.a) + ' each way from the corner' });
+      out.push({ zone: '5', key: 'z5', color: COLOR.z5, text: 'Wall corners, a = ' + ft(wr.a) + ' in each direction from the corner' });
     }
     return out;
   }
