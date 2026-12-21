@@ -144,7 +144,7 @@ def main():
     # the committed preview pictures of each example, used by the hand-written guides
     for png in sorted((ROOT / "examples").glob("**/preview-*.png")):
         copy_public(png.relative_to(ROOT).as_posix())
-    # what the homeowner guide (get-started/homeowner-draft) offers for download: the sample files and the starter prompt
+    # what the homeowner guide (guides/homeowner-window) offers for download: the sample files and the starter prompt
     for f in sorted((ROOT / "examples" / "window-opening" / "sample-homeowner-files").glob("*")) + [ROOT / "examples" / "window-opening" / "STARTER_PROMPT.md"]:
         copy_public(f.relative_to(ROOT).as_posix())
 
