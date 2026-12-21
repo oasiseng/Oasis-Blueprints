@@ -1,4 +1,12 @@
-# Starter prompt
+# Window openings with ChatGPT
+
+1. [Open the starter](https://docs.oasisengineering.com/ref/examples/window-opening/starter.html) and select **Copy prompt**.
+   The [plain text version](starter/prompt.txt) has the same fields.
+2. Paste that prompt into ChatGPT with your measurements, sketch and quote. Check the table.
+3. Copy the JSON back to the starter and select **Draw three sheets**.
+4. Review each sheet, save the measurements and HTML, then open the HTML and print to PDF.
+
+## For an assistant with a repository checkout
 
 Paste this into a new chat, attach your sketch, your notes and your window quote, and fill in the blanks.
 
@@ -6,9 +14,13 @@ Paste this into a new chat, attach your sketch, your notes and your window quote
 I am a homeowner, not an engineer. I want to prepare a draft set of plans that I can take to a
 local engineer.
 
-Use the Oasis Blueprints sheet framework: <REPO URL>
+Use the Oasis Blueprints sheet framework: https://github.com/oasiseng/Oasis-Blueprints
 Start from its example "examples/window-opening" (a homeowner draft for widening window openings
 in a concrete block house) and follow that example's README.
+Read starter/prompt.txt. Use the measured JSON workflow in build_starter.js.
+Keep the original sheet renderer, fonts, title block, audit and concept details.
+If you cannot run the builder, give me the checked JSON for the browser starter
+and the starter link. Do not substitute another renderer or invent missing data.
 
 My project: <one or two sentences: which openings, how wide now, how wide I want them>.
 Attached: my sketch with measurements, my notes, and the window quote.

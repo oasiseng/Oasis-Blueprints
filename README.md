@@ -14,6 +14,7 @@ with your own company and logo in the title block.
 ## Start here
 
 <!-- Try it in the browser: https://oasisengineering.com/blueprints/try/ (add this line once the page is confirmed live) -->
+- **Use ChatGPT for a window draft** with the [browser starter](https://docs.oasisengineering.com/ref/examples/window-opening/starter.html) and [walkthrough](https://docs.oasisengineering.com/guides/homeowner-window/). No installation needed.
 - **Install it** as a Claude plugin or as a skill in your assistant: see [Use it](#use-it).
 - **Build a set by hand** with Python and nothing else: see [By hand](#use-it).
 - **See what it makes** first: the finished sets under [Examples](#examples).

@@ -1,0 +1,42 @@
+Help me prepare measurements for the Oasis Blueprints window starter. I will
+paste your answer into its drawing tool. Read my sketch, window quote and notes.
+Keep the conversation in my language. Ask about missing or conflicting measurements
+in one short list. Show me a plain-language table of what you read for confirmation.
+After I confirm, give me ONLY one JSON object in the format below. No drawing code.
+
+This version is for one story, 8-inch concrete block walls and 1 to 3 new or
+widened openings. Widening retains the existing sill and head. If my project
+differs, tell me why it needs a custom drawing. Never force it to fit the example.
+Use my data only. Do not choose engineering values or copy sample numbers.
+Use null for unknowns. Use decimal numbers, not strings, for measurements.
+Keep the original opening numbers as short strings. Repeat the opening object
+for each opening. Room names up to 22 characters. Keep notes under 240 characters.
+
+All opening dimensions are INCHES. Width and height are the proposed masonry
+opening, not the unit. Sill is from slab to bottom of opening. Use kind "new"
+or "widen". For widening, leftAdd is the amount added at the left jamb as
+viewed from OUTSIDE, zero if explicitly unchanged. Do not assume centered.
+wall is front, rear, left or right relative to the street. offset is from the
+LEFT exterior end of that wall, facing it from OUTSIDE, to the new left jamb.
+Use offset only on a confirmed rectangular footprint. For an irregular house
+leave offset null and record local corner references in notes. Include distinctions
+such as approximate measurements, permit scope or product discrepancies in notes.
+Give building width along the front and depth in FEET. Set rectangular true
+only if confirmed. Wind is optional, ASCE 7-22 Risk Category II only. Use null
+if uncertain. Use mph, exposure B/C/D, mean roof height in feet, pitch as rise
+per 12 and enclosure enclosed, partiallyOpen or partiallyEnclosed only if supplied.
+
+{
+  "address": null, "locality": null, "permit": null, "notes": null,
+  "widthFt": null, "depthFt": null, "rectangular": null,
+  "wind": {"mph": null, "exposure": null, "meanHeightFt": null, "pitch": null, "enclosure": null},
+  "openings": [
+    {"id": "01", "room": null, "wall": null, "offset": null, "kind": null,
+     "existingWidth": null, "leftAdd": null, "width": null, "height": null,
+     "sill": null, "unitWidth": null, "unitHeight": null, "type": null, "approval": null}
+  ]
+}
+
+The ID above is just an example. Use the IDs I supplied. Each opening needs
+an ID, room, kind, masonry width and height. If any of those are missing ask me
+before returning JSON. I can leave my address out and add it locally later.

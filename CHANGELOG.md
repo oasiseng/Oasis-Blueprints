@@ -4,6 +4,10 @@ Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what change
 
 ## Unreleased
 
+- Window openings now have a browser starter and matching Node command. ChatGPT or another assistant
+  can prepare measurements for the same three-sheet template, with a layout check before download.
+  The example also rebuilds from its own public HTML without rewriting the tracked wind results.
+
 - New example, `examples/sheet-sets/detached-patio-cover/`: a finished six-sheet set for a freestanding patio cover
   (cover, site plan, structural notes and wind design, plans, elevations, details), built with the `cadset` job type
   from drawings made by script.
