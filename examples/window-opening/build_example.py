@@ -1,19 +1,30 @@
 """Example sheet set: window opening modifications in an existing 8" concrete block house, as a HOMEOWNER DRAFT for the engineer.
-python3 build_example.py <template set .html> <out .html>
+python3 build_example.py [template.html] out.html
 Three sheets: S0.0 scope, wind pressures (wind-cc-kit) and structural notes; A1.0 floor plan, elevations, window installation; S1.0 opening details.
 Drawings: bdraw_ex.py. The layout, the dimensions and the details are drawn; everything the engineer decides or confirms is red and listed as an open item.
 No real address, owner, firm, permit or survey: the house and the lot are made up. The wind speed is a real look-up for a public address in Tampa (see README)."""
 import sys, json, re, io, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bdraw_ex as T
-src, out = sys.argv[1], sys.argv[2]
+if len(sys.argv) not in (2, 3):
+    sys.exit("usage: python build_example.py [template.html] out.html")
+src = sys.argv[1] if len(sys.argv) == 3 else os.path.join(HERE, 'window-opening-homeowner-draft.html')
+out = sys.argv[-1]
+if os.path.realpath(src) == os.path.realpath(out):
+    sys.exit("Choose an output different from the input template.")
 H = io.open(src, encoding='utf-8').read()
 key = 'const DWG_SHEETS = '; i = H.index(key) + len(key); DW, end = json.JSONDecoder().raw_decode(H[i:])
 m = re.search(r'<script type="application/json" id="project">(.*?)</script>', H, re.S); R = json.loads(m.group(1))
-kinds = {p.get('kind'): p for p in R['geometry']['sheets']['A0.0']['panels'] if p.get('kind')}
+# Both the public S0.0 example and the older A0.0 template use the job panel.
+sheets = R['geometry']['sheets']
+kinds = {p['kind']: p for name in ('A0.0', 'S0.0')
+         for p in sheets.get(name, {}).get('panels', []) if p.get('kind')}
+if 'job' not in kinds:
+    sys.exit("No job panel in template. Omit the template path to use the bundled window set.")
 # ---------- wind (wind-cc-kit): the owner's inputs are in windkit/wind_spec.json ----------
-subprocess.run(['node', os.path.join(HERE, 'windkit', 'gen_wind.js')], check=True, capture_output=True)
-WND = json.load(io.open(os.path.join(HERE, 'windkit', 'wind.json'), encoding='utf-8')); WN_ = WND['nums']; SPEC = json.load(io.open(os.path.join(HERE, 'windkit', 'wind_spec.json'), encoding='utf-8'))
+# Keep the checkout read-only and independent builds isolated.
+wind = subprocess.check_output(['node', os.path.join(HERE, 'windkit', 'gen_wind.js'), '--stdout'])
+WND = json.loads(wind); WN_ = WND['nums']; SPEC = json.load(io.open(os.path.join(HERE, 'windkit', 'wind_spec.json'), encoding='utf-8'))
 def _ccw(h):
     parts = re.split(r'(<svg.*?</svg>)', h, flags=re.S)
     for i_ in range(0, len(parts), 2): parts[i_] = re.sub(r'class="([^"]*)"', lambda m_: 'class="%s"' % ' '.join(t if t == 'ccw' else 'ccw-' + t for t in m_.group(1).split()), parts[i_])
@@ -138,8 +149,11 @@ for no, g in G.items():
 H = H[:i] + json.dumps(PAGES, ensure_ascii=False, separators=(',', ':')) + H[i + end:]
 m = re.search(r'<script type="application/json" id="project">(.*?)</script>', H, re.S)
 H = H[:m.start(1)] + json.dumps(P, ensure_ascii=False).replace('</', '<\\/') + H[m.end(1):]
-a = H.index('<div class="tb-qr">'); b = H.index('<div class="tb-proj">', a); H = H[:a] + H[b:]            # an example set: no project QR
-assert H.count('<b>IRC edition as adopted: TBD</b>') == 1
+if '<div class="tb-qr">' in H:
+    a = H.index('<div class="tb-qr">')
+    H = H[:a] + H[H.index('<div class="tb-proj">', a):]
+if not any(code in H for code in ('<b>IRC edition as adopted: TBD</b>', '<b>Florida Building Code, 8th Edition (2023)</b>')):
+    sys.exit("Unexpected code block. Use the bundled window set as template.")
 H = H.replace('<b>IRC edition as adopted: TBD</b>', '<b>Florida Building Code, 8th Edition (2023)</b>')
 H = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Example sheet set: window opening modifications, homeowner draft. S0.0, A1.0, S1.0">', H, count=1)
 H = re.sub(r'<meta name="(author|copyright|generator)" content="[^"]*">', '', H)

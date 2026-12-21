@@ -1,0 +1,66 @@
+{
+  "address": "123 Example St",
+  "locality": "Anytown, FL 00000",
+  "permit": null,
+  "notes": "Fictional practice data. Confirm all dimensions and product approvals.",
+  "widthFt": 50,
+  "depthFt": 34,
+  "rectangular": true,
+  "wind": {
+    "mph": 141,
+    "exposure": "C",
+    "meanHeightFt": 11.85,
+    "pitch": 4,
+    "enclosure": "enclosed"
+  },
+  "openings": [
+    {
+      "id": "01",
+      "room": "Living room",
+      "wall": "front",
+      "offset": 216,
+      "kind": "widen",
+      "existingWidth": 72,
+      "leftAdd": 24,
+      "width": 96,
+      "height": 48,
+      "sill": 32,
+      "unitWidth": 95.5,
+      "unitHeight": 47.5,
+      "type": "Horizontal roller",
+      "approval": null
+    },
+    {
+      "id": "02",
+      "room": "Kitchen",
+      "wall": "rear",
+      "offset": 72,
+      "kind": "widen",
+      "existingWidth": 48,
+      "leftAdd": 0,
+      "width": 72,
+      "height": 36,
+      "sill": 44,
+      "unitWidth": 71.5,
+      "unitHeight": 35.5,
+      "type": "Horizontal roller",
+      "approval": null
+    },
+    {
+      "id": "03",
+      "room": "Bath",
+      "wall": "left",
+      "offset": 324,
+      "kind": "new",
+      "existingWidth": null,
+      "leftAdd": null,
+      "width": 36,
+      "height": 18,
+      "sill": 62,
+      "unitWidth": 35.5,
+      "unitHeight": 17.5,
+      "type": "Fixed",
+      "approval": null
+    }
+  ]
+}

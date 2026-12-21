@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Window openings · Oasis Blueprints</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; font:16px/1.5 system-ui,sans-serif; color:#16213a; background:#f3f6fb }
+main { max-width:1120px; padding:1.4rem; margin:auto }
+header { border-top:5px solid #1f63d6; padding:1rem 0 }
+small { color:#405677; font-weight:650; letter-spacing:.06em }
+h1 { margin:.25rem 0; font-size:clamp(1.65rem,4vw,2.6rem); line-height:1.15 }
+h2 { font-size:1.15rem; margin:0 }
+p { margin:.45rem 0 1rem }
+section { background:white; border:1px solid #cfdaeb; padding:1.2rem; margin:.8rem 0; border-radius:8px }
+button, a { display:inline-block; padding:.62rem .9rem; font:inherit; font-weight:600; cursor:pointer; border:1px solid #aec2df; border-radius:6px; color:#154493; background:white; text-decoration:none }
+button:hover,a:hover { background:#e7f0ff }
+.primary { color:white; background:#1758bc; border-color:#1758bc }
+.primary:hover { background:#12458e }
+button:focus-visible,a:focus-visible,textarea:focus-visible { outline:3px solid #e67d16 }
+.row { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem }
+textarea { display:block; width:100%; padding:.9rem; font: .95rem/1.45 ui-monospace,monospace; margin:.7rem 0; border:1px solid #98aece; border-radius:5px }
+#result { font-weight:600; overflow-wrap:anywhere }
+.error { color:#b11c25 }
+iframe { width:100%; height:72vh; border:1px solid #cfdaeb }
+[hidden] { display:none }
+@media(max-width:520px){main,section{padding:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<header><small>OASIS BLUEPRINTS &nbsp; / &nbsp; HOMEOWNER DRAFT</small>
+<h1>Draw your window openings</h1>
+<p>For one to three new or widened openings in a one-story, 8-inch block house. Widening keeps the existing head and sill. For engineering review only.</p>
+</header>
+<section>
+<h2>1. Ask ChatGPT to read your sketch</h2>
+<p>Copy the prompt into a chat with your measurements, notes and quote. Check the table it gives you before you ask for the final data. You can leave out your address and add it in the drawing editor.</p>
+<div class="row"><button id="copy" class="primary">Copy prompt</button><button id="show">Show prompt</button><span id="message" role="status"></span></div>
+<textarea id="prompt" rows="12" readonly hidden aria-label="Starter prompt"></textarea>
+</section>
+<section>
+<h2>2. Paste the measurements</h2>
+<p>Paste the JSON block from the chat, or try the fictional example first. This page builds the drawings in your browser without sending the form to a server.</p>
+<textarea id="data" aria-label="Measurement JSON" spellcheck="false" rows="7" placeholder="Paste the complete answer here, starting with { and ending with }"></textarea>
+<div class="row"><button id="build" class="primary">Draw three sheets</button><button id="sample">Try example</button><button id="clear">Clear</button></div>
+<p id="result" role="status"></p>
+</section>
+<section id="preview" hidden>
+<h2>3. Check each sheet</h2>
+<p>Compare the dimensions with your sketch. Check red items on S0.0, locations on A1.0 and details on S1.0. To revise, update the measurements above and draw again.</p>
+<div class="row"><a id="download" class="primary" download="window-draft.html" hidden>Save HTML</a><a id="save" download="measurements.json">Save measurements</a></div>
+<p>Open the saved HTML in a browser. Use <b>Print / Save as PDF</b> at 100% on 36 × 24 inch paper. Layout checks cover presentation only. Have a licensed engineer complete and review the draft before any work.</p>
+<div id="canvas"></div>
+</section>
+</main>
+<script>
+/* LIBRARIES */
+</script>
+<script>
+'use strict';
+const bundle = /* BUNDLE */;
+const $ = id => document.getElementById(id);
+$('prompt').value = bundle.prompt;
+$('show').onclick = () => {
+  $('prompt').hidden = !$('prompt').hidden;
+  $('show').textContent = $('prompt').hidden ? 'Show prompt' : 'Hide prompt';
+};
+$('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(bundle.prompt);
+    $('message').textContent = 'Prompt copied';
+  } catch {
+    $('prompt').hidden = false;
+    $('show').textContent = 'Hide prompt';
+    $('prompt').select();
+    $('message').textContent = 'Copy the selected prompt.';
+  }
+};
+function reset() {
+  $('preview').hidden = $('download').hidden = true;
+  $('canvas').replaceChildren();
+  for (const id of ['download','save']) {
+    if ($(id).hasAttribute('href')) URL.revokeObjectURL($(id).href);
+    $(id).removeAttribute('href');
+  }
+  $('result').textContent = $('result').className = '';
+}
+function error(message) {
+  $('result').className = 'error';
+  $('result').textContent = message;
+}
+function draw() {
+  reset();
+  try {
+    const text = $('data').value.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+    const input = JSON.parse(text);
+    const html = makeDraft(bundle, input, window.CCWindKit);
+    $('preview').hidden = false;
+    $('result').textContent = 'Checking the layout…';
+    $('save').href = URL.createObjectURL(new Blob([JSON.stringify(input,null,2)], {type:'application/json'}));
+    const frame = document.createElement('iframe');
+    frame.title = 'Three draft sheets';
+    frame.onload = async () => {
+      const win = frame.contentWindow;
+      if (!win) return;
+      await win.document.fonts.ready;
+      if (!frame.isConnected) return;
+      const findings = [...(win.__errors || []), ...(win.__audit || [])];
+      if (!win.__ready || findings.length || win.document.querySelectorAll('.sheet').length !== 3)
+        return error('Please check this layout. ' + (findings.join(' / ') || 'The drawing did not load.'));
+      $('download').href = URL.createObjectURL(new Blob([html], {type:'text/html'}));
+      $('download').hidden = false;
+      $('result').textContent = 'Three sheets ready. Layout OK. Engineering review required.';
+      // The preview is read-only. Edit the downloaded copy in its own window.
+      win.document.querySelectorAll('[data-a="edit"],[data-a="print"]').forEach(b => b.hidden = true);
+    };
+    frame.srcdoc = html;
+    $('canvas').append(frame);
+  } catch(e) {
+    error(e instanceof SyntaxError ? 'Paste just the complete JSON block. ' + e.message : e.message);
+  }
+}
+$('data').oninput = reset;
+$('build').onclick = draw;
+$('clear').onclick = () => { reset(); $('data').value = ''; $('data').focus(); };
+$('sample').onclick = () => {
+  if ($('data').value.trim() && !confirm('Replace the current measurements with fictional practice data?')) return;
+  $('data').value = bundle.sample;
+  draw();
+};
+</script>
+</body>
+</html>

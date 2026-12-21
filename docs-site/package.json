@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prebuild": "python ../scripts/docs_prebuild.py",
+    "prebuild": "python ../scripts/docs_prebuild.py && node ../examples/window-opening/build_starter.js public/ref/examples/window-opening/starter.html",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"

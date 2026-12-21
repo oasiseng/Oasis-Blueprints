@@ -49,54 +49,42 @@ II**, and write down the wind speed in mph. The example uses 141 mph.
 You will also be asked for an **exposure**, B, C or D, which depends on what surrounds your house. If you are not
 sure, say so: the draft marks it red and the engineer decides.
 
-## 4. Add Oasis-Blueprints to your assistant
+## 4. Open the window starter
 
-Oasis-Blueprints is a free add-on, called a skill, that teaches the assistant how to draw plan sheets.
+[Open the window starter in your browser](/ref/examples/window-opening/starter.html).
+Select **Try example** to see all three sheets. The practice data is fictional. Clear it before
+using your measurements. No installation or GitHub account is needed.
 
-1. Download `oasis-blueprints.zip` from the
-   [latest release](https://github.com/oasiseng/Oasis-Blueprints/releases/latest). It is a single file; you do not
-   need to open it.
-2. Upload it where your assistant manages skills.
+The starter supports one to three new openings or widenings in a one-story, 8-inch block house.
+The existing head and sill stay in place for a widening. Ask for a custom drawing if your project
+differs. Use a survey for lot geometry. Separate wall fragments appear when a rectangular footprint
+is not confirmed.
 
-The [install page](/get-started/install/#as-a-skill-in-claude-or-chatgpt) has the details for each assistant.
+## 5. Use ChatGPT to read your documents
 
-## 5. Paste the starter prompt
+1. Select **Copy prompt** in the starter. Paste it in ChatGPT or another assistant with your
+   sketch, notes and quote. Share only what you intend to give that service.
+2. Check the assistant's table. Verify which sizes refer to the masonry and which refer to the
+   units. Confirm left and right as viewed from outside. Leave unknown measurements blank.
+3. After you confirm the table, copy the entire JSON block, including the opening and closing
+   braces. It is a short list of your measurements in a format the drawing tool can read.
+4. Return to the starter, paste the block and select **Draw three sheets**. If you see a
+   measurement error, give the message to the assistant and check the corrected values.
 
-Open a new chat, attach your three files, and paste the text below. Fill in the parts in `<angle brackets>`: what you
-want to change, your wind speed and your exposure.
+The drawing step runs in your browser. The browser uses the same template whichever assistant
+read the measurements. The wind kit leaves pressures open when required information is missing.
 
-```text
-I am a homeowner, not an engineer. I want to prepare a draft set of plans that I can take to a
-local engineer.
+## 6. Check each sheet and save the draft
 
-Use the Oasis Blueprints sheet framework: https://github.com/oasiseng/Oasis-Blueprints
-Start from its example "examples/window-opening" (a homeowner draft for widening window openings
-in a concrete block house) and follow that example's README.
+Check the schedule on S0.0, the elevations and locations on A1.0 and the review details on S1.0.
+A clean layout check only covers presentation. To make a change, revise the measurements and
+draw again. Save the measurements for your next session.
 
-My project: <one or two sentences: which openings, how wide now, how wide I want them>.
-Attached: my sketch with measurements, my notes, and the window quote.
+Choose **Save HTML**. Open the saved file in your browser and use **Print / Save as PDF** at
+100% on 36 × 24 inch paper. If you left the address out of chat, use **Edit** to add it and
+download the edited HTML before printing.
 
-Rules for this draft:
-1. Draw only what I measured or told you. Do not invent dimensions. Ask me for any that are missing.
-2. Do not choose any structural size or product (rebar, embedment, grout, epoxy, lintel). Show the
-   detail from the framework's library and mark those items in red as "by the engineer".
-3. Wind: use V = <___> mph, from the ASCE Hazard Tool (ASCE/SEI 7-22, Risk Category II), and
-   Exposure <___>. Run the framework's wind kit for the pressure table and mark it
-   "engineer to confirm".
-4. List every red item as an open item on the first sheet.
-5. Title block: my address, and "Homeowner draft: not engineered, not for permit". No engineer's
-   name and no seal.
-6. Give me the set as HTML and PDF. Then show me each sheet and ask me what to fix.
-```
-
-The same text is in [STARTER_PROMPT.md](/ref/examples/window-opening/STARTER_PROMPT.md) if you prefer to download it.
-
-## 6. Answer the questions and check each sheet
-
-The assistant will ask for any measurement it is missing. It does not guess them, so answer with what you measured.
-
-When it shows you the sheets, check them against your house: the room names, the wall each window is on, the widths
-and heights. Ask for changes in plain words, for example "the kitchen window is on the back wall, not the side".
+For assistants with code tools, see the [repository instructions](/ref/examples/window-opening/STARTER_PROMPT.md).
 
 ## 7. Take the draft to a licensed engineer
 
