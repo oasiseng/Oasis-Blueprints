@@ -9,6 +9,8 @@ const SITE = JSON.parse(readFileSync(new URL('./site.json', import.meta.url), 'u
 
 export default defineConfig({
 	site: SITE.url,
+	// pages that moved: the old address forwards to the new one
+	redirects: { '/get-started/homeowner-draft/': '/guides/homeowner-window/' },
 	integrations: [
 		starlight({
 			title: 'Oasis-Blueprints',
@@ -22,7 +24,6 @@ export default defineConfig({
 				{
 					label: 'Get started',
 					items: [
-						{ label: 'Start here: a draft for your house', slug: 'get-started/homeowner-draft' },
 						{ label: 'What it is', slug: 'get-started/what-it-is' },
 						{ label: 'Install (Claude, ChatGPT, Codex, OpenClaw)', slug: 'get-started/install' },
 						{ label: 'Your first sheet set', slug: 'get-started/first-sheet-set' },
@@ -45,6 +46,7 @@ export default defineConfig({
 					items: [
 						{ slug: 'guides/site-plan' },
 						{ slug: 'guides/deck-set' },
+						{ slug: 'guides/homeowner-window' },
 						{ slug: 'guides/company-block' },
 						{ slug: 'guides/revise' },
 						{ slug: 'guides/print-and-audit' },

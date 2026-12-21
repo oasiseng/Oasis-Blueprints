@@ -1,5 +1,5 @@
 ---
-title: "Start here: a draft for your own house"
+title: "Homeowner draft: widen a window opening"
 description: For homeowners and DIY builders, no programming. Turn your measurements into a draft set of plans to take to a licensed engineer, step by step, using the window example.
 ---
 

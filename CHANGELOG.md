@@ -36,8 +36,8 @@ Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what change
   - Fixed: a case the engine does not cover (a monoslope roof over 3 degrees, a roof over 60 ft) left the three
     panels empty, or between 3 and 7 degrees printed the low-slope figure without comment. The panels now say what
     is not covered.
-- Documentation site: a "Start here" guide for homeowners and DIY builders, step by step with the window opening
-  example and its sample files; the window example is in the gallery. The gallery also publishes an example folder
+- Documentation site: a guide for homeowners and DIY builders, "Homeowner draft: widen a window opening", step by
+  step with the window opening example and its sample files; the window example is in the gallery. The gallery also publishes an example folder
   outside `examples/sheet-sets/` whose `example.json` names a set it ships already built.
 
 ## 0.4.0 - 2026-11-23
