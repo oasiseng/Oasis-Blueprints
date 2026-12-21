@@ -7,7 +7,7 @@ function windowProject(input, layout, kit) {
     for (const k of Object.keys(v)) if (!fields.split(' ').includes(k)) fail('Unknown ' + key + ' field: ' + k);
   };
   const label = (v, key, max, required = false) => {
-    if (v == null && !required) return '';
+    if ((v == null || (typeof v === 'string' && !v.trim())) && !required) return '';   // assistants also write "" for unknown
     if (typeof v !== 'string' || !v.trim() || v.length > max)
       fail(`${key} needs text up to ${max} characters.`);
     return v.trim();
@@ -75,6 +75,12 @@ function windowProject(input, layout, kit) {
     plan: {width: W, length: D}
   };
   const wind = kit.render(spec);
+  // The kit's short class names (pt, s, open) are also title-block styles in the template: prefix them, as build_example.py
+  // does, or the pressure table prints at title size. The zone drawing's own SVG classes stay as they are.
+  wind.css = wind.css.replace(/\.ccw \.(\w+)/g, '.ccw .ccw-$1').replaceAll('td.s{', 'td.ccw-s{');
+  for (const key of ['parameters', 'zones', 'pressures'])
+    wind[key] = wind[key].split(/(<svg[\s\S]*?<\/svg>)/).map((part, i) => i % 2 ? part :
+      part.replace(/class="([^"]*)"/g, (_, names) => 'class="' + names.split(/\s+/).map(n => n === 'ccw' ? n : 'ccw-' + n).join(' ') + '"')).join('');
   const stop = [...wind.result.open, ...wind.result.unsupported];
   const fit = openings.filter(o => (o.unitWidth != null && o.unitWidth >= o.width) ||
     (o.unitHeight != null && o.unitHeight >= o.height)).map(o => o.id);
@@ -120,7 +126,7 @@ function windowProject(input, layout, kit) {
   basis.html = '<p>Owner data from the project worksheet. Dimensions in inches unless marked otherwise. TBC means to be confirmed.</p><p>' +
     red('No work authorized. Have a licensed engineer check all three sheets before permitting or construction.') + '</p>';
   index.html = table(['Sheet', 'Contents'], P.sheets.map(s => [s.no, s.name]));
-  params.html = wind.css + '<style>.nat .ccw{font-size:11.5pt}.nat .ccw .pt td{color:var(--eor)}</style>' + wind.parameters +
+  params.html = wind.css + '<style>.nat .ccw{font-size:11.5pt}.nat .ccw .ccw-pt td{color:var(--eor)}</style>' + wind.parameters +
     '<p>' + red('Owner inputs and kit assumptions for review. Pitch ' +
       (spec.roof.pitch == null ? 'unknown (no slope reduction)' : spec.roof.pitch + ' in 12') + '.') + '</p>';
   site.title = 'Site information';
@@ -145,6 +151,7 @@ function windowProject(input, layout, kit) {
   notesPanel.h = 6;
   notesPanel.title = 'Structural review and field checks';
   notesPanel.columns = 3;
+  notesPanel.fill = 'balance';
   notesPanel.size = 12;
   notesPanel.html = [
     ['01 / Verify the record', 'Compare the measured openings with the original construction and any later work. Check for utilities, nearby corners and other openings before defining the limits of work.', 'The drawings show only the openings in the worksheet. Hatching inside an opening identifies widening only where the split is known. No wall is assumed to be unreinforced or nonbearing.'],

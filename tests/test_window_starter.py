@@ -91,16 +91,24 @@ class WindowStarter(unittest.TestCase):
             data["address"] = None
             data["notes"] = "</script><script>throw Error('unsafe')</script> $&"
             data["wind"]["exposure"] = None
+            data["permit"] = ""
+            data["openings"][0]["leftAdd"] = None
             self.assertIn("Layout OK", build(data))
             with page.expect_download() as dl:
                 page.click("#download")
             changed = dl.value.path().read_text(encoding="utf-8")
-            for stale in ("123 Example St", "Living room", 'NEW 2\\" MIN.', "4\\" WIDE ACCESS", "<script>throw"):
+            for stale in ("123 Example St", "Living room", 'NEW 2\\" MIN.', '4\\" WIDE ACCESS', "<script>throw"):
                 self.assertNotIn(stale, changed)
             cover = project(changed)["geometry"]["sheets"]["S0.0"]["panels"]
             self.assertIn("No nominal clearance at 06", cover[7]["html"])
             self.assertIn("exposure", cover[8]["html"])
             self.assertNotIn("<table", cover[8]["html"])
+            frame = page.frame_locator("#canvas iframe")
+            self.assertEqual(frame.get_by_text("Position TBC", exact=True).count(), 1)
+            page.fill("#data", "Here is the JSON:\n```json\n" + SAMPLE.read_text(encoding="utf-8") + "\n```\nPaste it in the starter.")
+            page.click("#build")
+            page.wait_for_function("document.querySelector('#result').textContent.includes('ready') || document.querySelector('.error')")
+            self.assertIn("Layout OK", page.inner_text("#result"))
             data = {"openings": [{"kind": "new", "id": "X", "room": "Study", "width": 36, "height": 16}]}
             self.assertIn("Layout OK", build(data))
 
@@ -112,6 +120,10 @@ class WindowStarter(unittest.TestCase):
             self.assertEqual(page.evaluate("window.__audit"), [])
             self.assertEqual(page.locator(".sheet").evaluate_all("s => s.map(x => x.dataset.sheet)"),
                              ["S0.0", "A1.0", "S1.0"])
+            # The audit cannot see this: the wind tables must stay note-sized, not take the title block's styles.
+            sizes = page.locator(".ccw th, .ccw td").evaluate_all("c => c.map(x => parseFloat(getComputedStyle(x).fontSize) * .75)")
+            self.assertGreater(len(sizes), 20)
+            self.assertLess(max(sizes), 13)
             self.assertEqual(page.locator("svg.sk").count(), 10)
             self.assertEqual(page.locator("svg.cadv").count(), 4)
             self.assertEqual(page.locator(".tb-open b").all_text_contents(), ["9"] * 3)

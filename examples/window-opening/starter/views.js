@@ -89,5 +89,7 @@ function windowPanel(P, slot) {
     v.note('JAMBS AND CONNECTIONS\nBY THE ENGINEER',o.width,bottom+o.height/2,ex,top/2,{kind:'R'});
     v.note('HEIGHT ' + inch(o.height) + '\nSILL ' + inch(o.sill),o.width,bottom,ex,Math.min(-v.pt(4),top/2-v.pt(32)),{kind:o.sill == null ? 'R' : ''});
   }
-  return draw(v, o.sill == null ? 'Sill TBC' : '');
+  // With no leftAdd the existing opening is drawn at the left only because it has to go somewhere: say so on the view.
+  const unknown = [o.sill == null ? 'sill' : '', existing && o.kind === 'widen' && o.leftAdd == null ? 'position' : ''].filter(Boolean).join(', ');
+  return draw(v, unknown && unknown[0].toUpperCase() + unknown.slice(1) + ' TBC');
 }
