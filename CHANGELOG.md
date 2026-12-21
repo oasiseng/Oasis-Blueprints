@@ -43,6 +43,9 @@ Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what change
 - Documentation site: a guide for homeowners and DIY builders, "Homeowner draft: widen a window opening", step by
   step with the window opening example and its sample files; the window example is in the gallery. The gallery also publishes an example folder
   outside `examples/sheet-sets/` whose `example.json` names a set it ships already built.
+- Window starter: the wind pressure table prints at note size (it took the title block's size), an existing opening
+  whose position is unknown is marked "Position TBC", and an answer with blank text fields or a sentence around the
+  JSON is accepted.
 
 ## 0.4.0 - 2026-11-23
 

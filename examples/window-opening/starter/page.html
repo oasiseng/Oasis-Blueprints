@@ -95,7 +95,8 @@ function error(message) {
 function draw() {
   reset();
   try {
-    const text = $('data').value.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+    // Take the JSON object out of the answer: assistants often add a sentence or a code fence around it.
+    const answer = $('data').value, text = answer.slice(Math.max(0, answer.indexOf('{')), answer.lastIndexOf('}') + 1) || answer;
     const input = JSON.parse(text);
     const html = makeDraft(bundle, input, window.CCWindKit);
     $('preview').hidden = false;
