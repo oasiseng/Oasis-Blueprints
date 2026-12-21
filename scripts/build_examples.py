@@ -3,7 +3,8 @@
 
     python scripts/build_examples.py [--jobs 3]
 
-For every folder in examples/sheet-sets/ that holds a project.json (the folder name is its slug):
+For every folder in examples/sheet-sets/ that holds a project.json (the folder name is its slug), and every other
+folder in examples/ whose example.json names a set it ships already built ("set"):
 
 1. builds the sheet set with the skill's own scripts/build.py into
    docs-site/public/examples/<slug>/<liveSetFolder>/index.html;
@@ -73,6 +74,25 @@ def predrawn(folder):
     return not (folder / "project.json").is_file() and (folder / "sheet-set.html").is_file()
 
 
+def meta(folder):
+    f = folder / "example.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+
+
+def built(folder):
+    """An example outside examples/sheet-sets/ that ships a set already built by its own script: example.json names
+    the built HTML as "set". It is published as it is, printed and audited like any other set."""
+    name = meta(folder).get("set")
+    return folder / name if name and (folder / name).is_file() else None
+
+
+def project_of(folder):
+    if built(folder):
+        html = built(folder).read_text(encoding="utf-8")
+        return json.loads(re.search(r'<script type="application/json" id="project">(.*?)</script>', html, re.S).group(1))
+    return json.loads((folder / "project.json").read_text(encoding="utf-8"))
+
+
 def build_one(folder, tmp):
     """Build and print one example. Returns (folder, problems, full-size preview paths)."""
     slug = folder.name
@@ -83,9 +103,12 @@ def build_one(folder, tmp):
     if predrawn(folder):   # published as it is; printed and checked in finish(), which has the browser
         shutil.copyfile(folder / "sheet-set.html", html)
         return folder, [], []
-    code, log = run([sys.executable, str(SKILL / "scripts" / "build.py"), str(folder / "project.json"), str(html)])
-    if code:
-        return folder, ["build.py failed:\n" + log], []
+    if built(folder):
+        shutil.copyfile(built(folder), html)
+    else:
+        code, log = run([sys.executable, str(SKILL / "scripts" / "build.py"), str(folder / "project.json"), str(html)])
+        if code:
+            return folder, ["build.py failed:\n" + log], []
     prefix = Path(tmp) / slug / "sheet-"
     prefix.parent.mkdir(parents=True)
     code, log = run([sys.executable, str(SKILL / "scripts" / "print.py"), str(html), str(dest / "sheet-set.pdf"), "--png", str(prefix)])
@@ -160,11 +183,13 @@ def finish(results, sync_playwright, tmp):
             facts = page.evaluate("""() => ({
                 sheets: document.querySelectorAll('.sheet').length,
                 open: typeof openItems === 'function' ? openItems(PROJECT).length : null,
-                types: (PROJECT.sheets || []).map(s => s.type)})""")
+                types: (PROJECT.sheets || []).map(s => s.type), numbers: (PROJECT.sheets || []).map(s => s.no)})""")
             page.close()
             if len(shots) != facts["sheets"]:
                 sys.exit("%s: %d sheets but %d preview pictures" % (slug, facts["sheets"], len(shots)))
             field = facts["types"].index("field") if "field" in facts["types"] else 0
+            if meta(folder).get("thumbSheet") in facts["numbers"]:
+                field = facts["numbers"].index(meta(folder)["thumbSheet"])
             for i, shot in enumerate(shots):
                 resize(browser, shot, OUT / slug / ("preview-%d.png" % i), PREVIEW_WIDTH)
             resize(browser, shots[field], OUT / slug / "thumb.png", THUMB_WIDTH)
@@ -307,7 +332,9 @@ def main():
     except ImportError:
         sys.exit("The gallery build needs Playwright and Chromium: python -m pip install playwright, then python -m playwright install chromium")
 
-    folders = sorted((f for f in SETS.iterdir() if (f / "project.json").is_file() or predrawn(f)), key=lambda f: (added(f), f.name))
+    folders = [f for f in SETS.iterdir() if (f / "project.json").is_file() or predrawn(f)]
+    folders += [f for f in (ROOT / "examples").iterdir() if f.is_dir() and f != SETS and built(f)]
+    folders = sorted(folders, key=lambda f: (added(f), f.name))
     if not folders:
         sys.exit("No examples found in %s" % SETS)
     shutil.rmtree(OUT, ignore_errors=True)
@@ -361,11 +388,11 @@ def main():
             cards.append('<a class="oasis-card" href="/examples/%s/"><img src="/examples/%s/thumb.png" alt="" loading="lazy" width="1200"><strong>%s</strong>%s<br><small>%s · %d sheets · pre-drawn copy</small></a>'
                          % (slug, slug, esc(entry["title"]), esc(entry["headline"]), esc(entry["statusLabel"]), entry["sheets"]))
             continue
-        P = json.loads((folder / "project.json").read_text(encoding="utf-8"))
+        P = project_of(folder)
         proj, summ, status = P.get("project") or {}, P.get("summary") or {}, P.get("status") or "draft"
         job = P.get("jobType") or "sunroom"
         here = "%sexamples/%s/" % (BASE, slug)
-        rel = "examples/sheet-sets/%s" % slug
+        rel = folder.relative_to(ROOT).as_posix()
         entry = {
             "slug": slug,
             "title": proj.get("title") or slug,
@@ -385,6 +412,26 @@ def main():
         examples.append(entry)
 
         own = sorted(p.name for p in folder.glob("*.js"))
+        if built(folder):
+            m = meta(folder)
+            gh = lambda f: "%s/blob/%s/%s/%s" % (SITE["repo"], SITE["branch"], rel, f)
+            lines = [front(entry["title"], entry["headline"] or entry["title"], "%s/edit/%s/%s/README.md" % (SITE["repo"], SITE["branch"], rel), n),
+                     "**%s**" % esc(entry["headline"]) if entry["headline"] else "", "",
+                     ("[%s](%s)" % (m.get("guideTitle") or "Make one like it, step by step", m["guide"])) if m.get("guide") else "", "",
+                     "| | |", "|---|---|",
+                     "| Status | %s |" % entry["statusLabel"],
+                     "| Sheets | %d |" % entry["sheets"],
+                     "| Open items | %d |" % entry["openItems"], "",
+                     "[Open the set](/examples/%s/%s/) · [PDF](/examples/%s/sheet-set.pdf) · [About this example on GitHub](%s) · Built by [`build_example.py`](%s)"
+                     % (slug, LIVE, slug, gh("README.md"), gh("build_example.py")), ""]
+            sheet_names = [s_.get("name") or s_.get("no") or "" for s_ in P.get("sheets") or []]
+            for i in range(entry["sheets"]):
+                name = sheet_names[i] if i < len(sheet_names) else "Sheet %d" % (i + 1)
+                lines += ["### %s" % esc(name), "", '<a href="/examples/%s/preview-%d.png"><img src="/examples/%s/preview-%d.png" alt="%s" loading="lazy" width="2400"></a>' % (slug, i, slug, i, esc(name)), ""]
+            (PAGES / (slug + ".md")).write_text("\n".join(lines), encoding="utf-8")
+            cards.append('<a class="oasis-card" href="/examples/%s/"><img src="/examples/%s/thumb.png" alt="" loading="lazy" width="1200"><strong>%s</strong>%s<br><small>%s · %d sheet%s · built by its own script</small></a>'
+                         % (slug, slug, esc(entry["title"]), esc(entry["headline"]), esc(entry["statusLabel"]), entry["sheets"], "" if entry["sheets"] == 1 else "s"))
+            continue
         code = ["[`%s`](%s/blob/%s/%s/%s)" % (js, SITE["repo"], SITE["branch"], rel, js) for js in own] or \
                ["[`%s.js`](%s/blob/%s/skills/oasis-blueprints/assets/views/%s.js) (ships with the kit)" % (job, SITE["repo"], SITE["branch"], job)]
         sheet_names = [s.get("name") or s.get("no") or "" for s in P.get("sheets") or []]
@@ -414,7 +461,8 @@ def main():
              "numbers in the examples are placeholders. Oldest first." % (SITE["repo"], SITE["branch"]), "",
              "Each card says how the set was made: a **kit job type** is drawn by the skill as it ships, from a described job; "
              "**job-specific code** means the kit plus drawing code written for that job, kept beside its project file; a "
-             "**pre-drawn copy** is a finished set published as it is, view-only.", "",
+             "**pre-drawn copy** is a finished set published as it is, view-only; **built by its own script** means the folder "
+             "holds the script that drew the set.", "",
              '<div class="oasis-grid">', *cards, "</div>", "",
              "## Kits", "",
              "Separate kits beside the skill, with their own sample sheet.", "",
