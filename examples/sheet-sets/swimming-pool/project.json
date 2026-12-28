@@ -1,0 +1,1825 @@
+{
+ "schema": "oasis-blueprints/0.2",
+ "jobType": "pool",
+ "status": "draft",
+ "credit": true,
+ "firm": {
+  "name": "Your Company",
+  "wordmark": "Your Company",
+  "lines": [
+   "Street address",
+   "City, State ZIP",
+   "License no.",
+   "Phone",
+   "website"
+  ]
+ },
+ "project": {
+  "number": "EX-008",
+  "title": "Backyard Pool",
+  "subtitle": "New in-ground pool, deck, child barrier and equipment",
+  "address": "123 Example St",
+  "locality": "Anytown, FL 00000",
+  "permit": "",
+  "relatedPermit": "",
+  "use": "One-family house. In-ground shotcrete pool for the household. No diving."
+ },
+ "people": {
+  "drawnBy": "Drafter",
+  "checkedBy": "Engineer",
+  "engineer": ""
+ },
+ "issue": {
+  "date": "2026-12-27",
+  "rev": "0",
+  "revisions": []
+ },
+ "summary": {
+  "headline": "A 25 × 10 ft pool with a tanning ledge, 5 ft from the house.",
+  "text": "New in-ground shotcrete pool, 3'-6\" to 4'-0\" deep, with a 10 × 4 ft ledge, steps, a seat, a concrete deck, an equipment pad and a removable child fence across the patio. The screen enclosure is by others, under its own permit.",
+  "howToRead": "Start with the site plan to see where the pool sits, then the shell sheet for sizes and steel. The barrier sheet is the one to go over with the family. Blue is new work. Grey is the house and anything else that stays.",
+  "sequenceNote": "The sequence is for orientation only. Means, methods, shoring and site safety are the contractor's responsibility. Hold points are in addition to the building department's inspections.",
+  "coverTop": 17.5,
+  "generalNotesTitle": "General notes",
+  "generalNotesColumns": 4,
+  "generalNotesSize": 14.5,
+  "notesSize": 16.5
+ },
+ "facts": [],
+ "steps": [],
+ "scope": [
+  {
+   "kind": "n",
+   "item": "Pool shell",
+   "text": "Shotcrete, 25'-0\" × 10'-0\", 3'-6\" to 4'-0\" of water, with a 10'-0\" × 4'-0\" tanning ledge, two steps and a seat. Coping on a 12 in. bond beam."
+  },
+  {
+   "kind": "n",
+   "item": "Deck and pad",
+   "text": "4 in. concrete deck, and a 3 × 10 ft equipment pad."
+  },
+  {
+   "kind": "n",
+   "item": "Child fence",
+   "text": "Removable mesh fence across the open side of the patio, column to column, with a gate."
+  },
+  {
+   "kind": "n",
+   "item": "Piping and equipment",
+   "text": "Main drain, skimmer, vacuum, four returns, two deck jets, one bubbler and an automatic filler. Pump, filter, heater, salt chlorinator and controls, makes and models on {equipment}."
+  },
+  {
+   "kind": "n",
+   "item": "Electrical",
+   "text": "60 A sub-panel at the pad, 12 V lights, bonding of the pool, deck and metal parts."
+  },
+  {
+   "kind": "e",
+   "item": "House and patio",
+   "text": "Stay as they are. The covered patio, its slab and its columns are not changed."
+  },
+  {
+   "kind": "o",
+   "tag": "By others",
+   "item": "Screen enclosure",
+   "text": "Structure, footings, screen and doors, on a separate permit. Shown to fix its line and its job as a barrier."
+  },
+  {
+   "kind": "o",
+   "tag": "By others",
+   "item": "Gas line",
+   "text": "From the meter to the heater, by a licensed gas contractor."
+  }
+ ],
+ "notes": [
+  {
+   "title": "Before you dig",
+   "start": 1,
+   "items": [
+    "Check dimensions, grades, lot lines, easements and setbacks. The pool is parallel to the rear wall of the house, 5'-0\" from the wall to the coping.",
+    "Call 811 before you dig. [HOLD]",
+    "Find the house footing by hand: how deep it is and how far it sticks out. The drawings assume 24 in. below the deck and 8 in. out. If it is different, or the sand is loose, stop and call the engineer. [HOLD]",
+    "Read the groundwater in two test holes after a day."
+   ]
+  },
+  {
+   "title": "The shell",
+   "start": 5,
+   "items": [
+    "Shotcrete: 5,000 psi minimum at 28 days. Reinforcing: ASTM A615 Grade 60. Clear cover: 3 in. to the soil.",
+    "Do not change the shell, the concrete or the steel without the engineer's approval.",
+    "Do not empty the pool, or leave the bare shell empty, while groundwater is above the floor. Read the level in the standpipe first. [HOLD]"
+   ]
+  },
+  {
+   "title": "Child safety",
+   "start": 8,
+   "items": [
+    "The barrier on {barrier} is complete and inspected before any water goes in (R4501.17). [HOLD]",
+    "Keep chairs, planters and the pump away from the fence. A child can climb them."
+   ]
+  },
+  {
+   "title": "The lot",
+   "start": 10,
+   "items": [
+    "Protect the house, the patio and their footings during the dig. Do not undermine them.",
+    "Keep the side yard swales open. Do not change how the lot drains."
+   ]
+  }
+ ],
+ "criteria": [
+  {
+   "k": "Building code",
+   "v": "FBC 9th Edition (2026), Residential, Ch. 45"
+  },
+  {
+   "k": "Electrical code",
+   "v": "NFPA 70-2023, Article 680"
+  },
+  {
+   "k": "Pool type",
+   "v": "Residential, in-ground, shotcrete"
+  },
+  {
+   "k": "Shotcrete",
+   "v": "5,000 psi at 28 days"
+  },
+  {
+   "k": "Reinforcing",
+   "v": "ASTM A615 Grade 60"
+  },
+  {
+   "k": "Soil bearing",
+   "v": "2,000 psf, assumed"
+  },
+  {
+   "k": "Groundwater",
+   "v": "Measure on site"
+  },
+  {
+   "k": "Pump duty",
+   "v": "50.9 gpm at 35 ft of head"
+  }
+ ],
+ "openItems": [
+  {
+   "key": "soil",
+   "title": "Soil and groundwater",
+   "text": "The drawings assume clean sand that carries 2,000 psf. Dig two test holes, confirm the soil, and read the groundwater after a day. The empty shell can float if the water is high.",
+   "who": "Engineer",
+   "answer": ""
+  },
+  {
+   "key": "footing",
+   "title": "House footing",
+   "text": "How deep is the existing footing along the rear wall, and how far does it stick out? The drawings assume 24 in. below the deck and 8 in. out. The dig then stays clear of a 1½ to 1 line from it. Hand dig to confirm.",
+   "who": "Engineer, with contractor",
+   "answer": ""
+  },
+  {
+   "key": "setback",
+   "title": "Setbacks and lot coverage",
+   "text": "The setback line is drawn 5 ft inside the side and rear lot lines. Confirm the distances for the pool, the deck and the enclosure, and the most hard surface the lot may have.",
+   "who": "Drafter, with the zoning office",
+   "answer": ""
+  },
+  {
+   "key": "drainage",
+   "title": "Deck drainage",
+   "text": "Where does the water from the deck go, and at what elevation does the deck sit against the patio slab?",
+   "who": "Engineer",
+   "answer": ""
+  },
+  {
+   "key": "openings",
+   "title": "Doors and windows on the pool side",
+   "text": "The bedroom window and the kitchen door open on the pool side of the child fence. Pick exit alarms, self-closing doors or a pool alarm.",
+   "who": "Owner and engineer",
+   "answer": ""
+  },
+  {
+   "key": "fence",
+   "title": "Child fence product",
+   "text": "Manufacturer and model, with its ASTM F2286 report and install sheet.",
+   "who": "Owner, with supplier",
+   "answer": ""
+  },
+  {
+   "key": "drain",
+   "title": "Main drain",
+   "text": "The drain is a Jandy channel type, rated 237 gpm on the floor. Give its model and its listing to ANSI/APSP/ICC 16, or use two drains 3 ft apart.",
+   "who": "Pool contractor",
+   "answer": ""
+  },
+  {
+   "key": "pad",
+   "title": "Equipment pad",
+   "text": "How thick is the pad, and what steel goes in it? It has to hold the anchors, and keep the heater and the panels in place in the design wind.",
+   "who": "Engineer",
+   "answer": ""
+  },
+  {
+   "key": "heater",
+   "title": "Gas line",
+   "text": "Is there gas on the lot? Meter, line size for 260,000 Btu/h plus the house, and the route to the pad.",
+   "who": "Gas contractor",
+   "answer": ""
+  },
+  {
+   "key": "power",
+   "title": "Electrical service",
+   "text": "Does the existing panel have room for a 60 A feeder? Route of the feeder to the pad.",
+   "who": "Electrician",
+   "answer": ""
+  }
+ ],
+ "geometry": {
+  "units": "in",
+  "source": "Invented lot and house. x runs east and y north from the west end of the rear wall of the house, z up from the top of the deck. Change pool.clear to move the pool away from the house on every sheet.",
+  "setback": 60,
+  "lot": {
+   "west": -144,
+   "east": 816,
+   "rear": 420,
+   "front": -720
+  },
+  "house": {
+   "width": 672,
+   "depth": 480,
+   "wall": 8,
+   "recept": 500,
+   "patio": {
+    "x0": 204,
+    "x1": 468,
+    "depth": 120,
+    "columns": [
+     276,
+     384
+    ],
+    "col": 12
+   },
+   "openings": [
+    {
+     "id": 1,
+     "kind": "window",
+     "x0": 140,
+     "x1": 188,
+     "name": "Bedroom window"
+    },
+    {
+     "id": 2,
+     "kind": "door",
+     "x0": 522,
+     "x1": 558,
+     "name": "Kitchen door"
+    }
+   ],
+   "slider": {
+    "id": 3,
+    "x0": 240,
+    "x1": 432,
+    "name": "Patio sliding doors",
+    "behind": true
+   }
+  },
+  "drive": {
+   "x0": 48,
+   "x1": 288
+  },
+  "pool": {
+   "clear": 60,
+   "x0": 186,
+   "length": 300,
+   "width": 120,
+   "coping": 12,
+   "water": 6,
+   "shallow": 42,
+   "deep": 48,
+   "shallowLen": 120,
+   "slopeLen": 120,
+   "ledge": {
+    "length": 120,
+    "width": 48,
+    "water": 9
+   },
+   "seat": 12,
+   "seatWater": 12,
+   "step": {
+    "width": 36,
+    "tread": 12,
+    "riser": 11
+   },
+   "shell": 8,
+   "gravel": 3,
+   "beam": 12,
+   "radius": 12
+  },
+  "steel": {
+   "vertical": "#3 @ 4\"",
+   "horizontal": "#3 @ 6\"",
+   "beam": "(4) #3 or (3) #4, continuous",
+   "hook": "6\" min.",
+   "endHook": "24\" or more",
+   "cover": 3,
+   "bearing": "2,000 PSF MIN",
+   "laps": [
+    [
+     "#3",
+     "17\""
+    ],
+    [
+     "#4",
+     "23\""
+    ],
+    [
+     "#5",
+     "28\""
+    ]
+   ]
+  },
+  "deck": {
+   "west": 114,
+   "east": 606,
+   "north": 288,
+   "thick": 4
+  },
+  "pad": {
+   "x0": 546,
+   "y0": 72,
+   "width": 36,
+   "length": 120,
+   "heater": {
+    "s": 8,
+    "t": 11,
+    "width": 23,
+    "depth": 22,
+    "height": 26.5,
+    "port": 10
+   },
+   "filter": {
+    "s": 84,
+    "t": 23.5,
+    "dia": 20,
+    "height": 32.5,
+    "outlet": 3.25,
+    "inlet": 18.5
+   },
+   "pump": {
+    "s": 108,
+    "t": 8.5,
+    "width": 9,
+    "length": 27.5,
+    "height": 15,
+    "port": 7.5
+   },
+   "cell": {
+    "s": 50,
+    "length": 14
+   }
+  },
+  "fence": {
+   "height": 48,
+   "gate": 36
+  },
+  "fittings": {
+   "inlet": 18,
+   "light": 18,
+   "vacuum": 6,
+   "filler": 18
+  }
+ },
+ "permits": [
+  [
+   "Pool",
+   "Shell, deck, piping, equipment, electrical, bonding, barrier and child fence",
+   "This permit"
+  ],
+  [
+   "Pool screen enclosure",
+   "Structure, footings, screen, doors and how it ties to the house",
+   "By others, separate permit"
+  ],
+  [
+   "Gas line",
+   "From the meter to the pool heater",
+   "Licensed gas contractor, separate permit"
+  ]
+ ],
+ "fixtures": [
+  [
+   "MD-1",
+   "Main drain, unblockable channel type, with a hydrostatic relief valve"
+  ],
+  [
+   "SK-1",
+   "Skimmer"
+  ],
+  [
+   "V-1",
+   "Vacuum fitting, 6 to 12 in. below the water, with a self-closing, self-latching cover"
+  ],
+  [
+   "WI-1 to WI-4",
+   "Wall inlets"
+  ],
+  [
+   "L-1, L-2",
+   "Pool lights, 12 V, on the house side so they do not shine at the windows"
+  ],
+  [
+   "DJ-1, DJ-2",
+   "Deck jets"
+  ],
+  [
+   "WB-1",
+   "Bubbler with a light, on the ledge"
+  ],
+  [
+   "AF-1",
+   "Automatic filler, with an overflow"
+  ]
+ ],
+ "pipes": [
+  {
+   "key": "drain",
+   "line": "Main drain",
+   "size": "2½ in.",
+   "gpm": 58
+  },
+  {
+   "key": "skimmer",
+   "line": "Skimmer",
+   "size": "2 in.",
+   "gpm": 29
+  },
+  {
+   "key": "vacuum",
+   "line": "Vacuum fitting",
+   "size": "1½ in.",
+   "gpm": 29
+  },
+  {
+   "key": "return",
+   "line": "Pool return",
+   "size": "2 in.",
+   "note": "1½ in. at the inlets",
+   "gpm": 29
+  },
+  {
+   "key": "jets",
+   "line": "Deck jets",
+   "size": "2 in.",
+   "note": "1½ in. at the second jet",
+   "gpm": 10
+  },
+  {
+   "key": "bubbler",
+   "line": "Bubbler",
+   "size": "1½ in.",
+   "gpm": 20
+  },
+  {
+   "key": "fill",
+   "line": "Fill and overflow",
+   "size": "¾ in.",
+   "gpm": ""
+  }
+ ],
+ "hydraulics": [
+  [
+   "Filter flow",
+   "20.9 gpm"
+  ],
+  [
+   "Bubbler",
+   "20 gpm"
+  ],
+  [
+   "Deck jets",
+   "10 gpm"
+  ],
+  [
+   "Design flow, all on",
+   "50.9 gpm"
+  ],
+  [
+   "Fastest water in a pipe",
+   "4.9 ft/s in the 2 in. pipe at 51 gpm. Limit 8 ft/s (R4501.6.3)"
+  ]
+ ],
+ "equipment": {
+  "pump": "2.7 HP, variable speed",
+  "filter": "Cartridge, 150 sq ft",
+  "heater": "Natural gas, 260,000 Btu/h",
+  "salt": "Makes the chlorine",
+  "flow": "50.9 GPM",
+  "filterGpm": 20.9
+ },
+ "circuits": [
+  [
+   "2P-20A",
+   "(2) #12 + G",
+   "Variable speed pump, 2.7 HP, 230 V, 10.5 A",
+   "GFCI (680.21)"
+  ],
+  [
+   "2P-20A",
+   "(2) #12 + G",
+   "Gas heater",
+   "GFCI, and an on-off switch at the heater"
+  ],
+  [
+   "1P-15A",
+   "(2) #12 + G",
+   "12 V light transformer, 100 W",
+   "Listed for pools (680.23)"
+  ],
+  [
+   "1P-15A",
+   "(2) #12 + G",
+   "Salt chlorinator",
+   ""
+  ],
+  [
+   "1P-15A",
+   "(2) #12 + G",
+   "GFCI receptacle at the pad",
+   "6 ft or more from the water"
+  ]
+ ],
+ "distances": [
+  [
+   "Switch, breaker, panel, time clock",
+   "5 ft or more (680.22(C))"
+  ],
+  [
+   "Pump and heater disconnect",
+   "5 ft or more, in sight of the equipment (680.13)"
+  ],
+  [
+   "Heater",
+   "5 ft or more. 4 ft or more from any door or window"
+  ],
+  [
+   "One receptacle for general use",
+   "6 to 20 ft, no higher than 6'-6\" above the deck (680.22(A))"
+  ],
+  [
+   "Every receptacle within 20 ft",
+   "GFCI, and none closer than 6 ft"
+  ],
+  [
+   "Metal parts",
+   "Bond them within 5 ft of the water (680.26(B))"
+  ]
+ ],
+ "bonded": [
+  [
+   "Shell steel",
+   "Four points or more, spread evenly around the pool"
+  ],
+  [
+   "Perimeter",
+   "One #8 AWG bare solid copper wire that follows the pool (680.26(B)(2))"
+  ],
+  [
+   "Deck steel",
+   "#3 at 12 in. in both directions, clamped to the wire"
+  ],
+  [
+   "Enclosure posts, rails, metal fence posts",
+   "Where they are within 5 ft of the water"
+  ],
+  [
+   "Pump, heater, transformer, controls",
+   "#8 solid copper to each one"
+  ],
+  [
+   "The water itself",
+   "9 sq in. or more of metal touching it (680.26(C))"
+  ],
+  [
+   "Clamps",
+   "Brass, copper or bronze, listed for soil and for concrete"
+  ]
+ ],
+ "lights": [
+  [
+   "Lights",
+   "12 V, under the 15 V AC limit (R4501.16.1)"
+  ],
+  [
+   "Top of the lens",
+   "18 in. below the water, unless listed for less"
+  ],
+  [
+   "Conduit to each light",
+   "1 in., with (3) #12 THHN"
+  ],
+  [
+   "Junction boxes",
+   "Per 680.24"
+  ],
+  [
+   "Bonding",
+   "#8 AWG solid copper to every box, light and motor"
+  ],
+  [
+   "Transformer",
+   "100 W, 12 V, listed for pools, at the pad"
+  ]
+ ],
+ "sheets": [
+  {
+   "no": "P0.0",
+   "type": "cover",
+   "name": "Cover, scope and notes",
+   "what": "Scope, notes, criteria and open items."
+  },
+  {
+   "no": "P1.0",
+   "type": "field",
+   "view": "site",
+   "name": "Site plan",
+   "what": "Where the pool sits, the setting out, and how the deck meets the pool."
+  },
+  {
+   "no": "P2.0",
+   "type": "field",
+   "view": "shell",
+   "name": "Pool plan, sections and steel",
+   "what": "Sizes, depths, the shell and its reinforcing."
+  },
+  {
+   "no": "P3.0",
+   "type": "field",
+   "view": "barrier",
+   "name": "Child barrier",
+   "what": "What keeps a child out of the water, and where."
+  },
+  {
+   "no": "P4.0",
+   "type": "field",
+   "view": "piping",
+   "name": "Piping",
+   "what": "Where every line runs, its size, and how the water moves."
+  },
+  {
+   "no": "P5.0",
+   "type": "field",
+   "view": "equipment",
+   "name": "Equipment and pump",
+   "what": "The pad, the valves, the pump curve and the makes and models."
+  },
+  {
+   "no": "P6.0",
+   "type": "field",
+   "view": "fittings",
+   "name": "Pool fittings",
+   "what": "Skimmer, inlets, lights, bubbler and filler, with their depths."
+  },
+  {
+   "no": "P7.0",
+   "type": "field",
+   "view": "electric",
+   "name": "Electrical and bonding",
+   "what": "Circuits, bonding wire and distances from the water."
+  }
+ ],
+ "sheetData": {
+  "site": {
+   "pictureTitle": "Where the pool goes",
+   "summary": {
+    "headline": "The coping sits 5 ft off the house.",
+    "text": "The pool is centered on the covered patio and parallel to the rear wall. That leaves room to walk, keeps the dig off the house footing, and leaves 11 ft from the enclosure to the rear lot line."
+   },
+   "facts": [
+    {
+     "k": "House to coping",
+     "tag": "N",
+     "v": "5'-0\"",
+     "s": "6'-0\" to the water"
+    },
+    {
+     "k": "Enclosure to rear line",
+     "tag": "",
+     "v": "11'-0\"",
+     "s": "Enclosure by others"
+    },
+    {
+     "k": "Pool",
+     "tag": "N",
+     "v": "25' × 10'",
+     "s": "Plus a 10' × 4' ledge"
+    },
+    {
+     "k": "Deck",
+     "tag": "N",
+     "v": "582 sq ft",
+     "s": "4 in. concrete, not counting the pad"
+    },
+    {
+     "k": "Lot",
+     "tag": "E",
+     "v": "80' × 95'",
+     "s": "7,600 sq ft, invented for this sample"
+    },
+    {
+     "k": "Side yards",
+     "tag": "E",
+     "v": "12'-0\"",
+     "s": "Each side. The machine comes in here"
+    }
+   ],
+   "steps": [
+    {
+     "pic": "mark",
+     "title": "Find the lines",
+     "text": "Stake the lot corners. Call 811 and mark what is underground. String the coping line 5'-0\" off the rear wall and make both diagonals match.",
+     "hold": "Setbacks: {setback}",
+     "ref": "Views {plan} and {side}"
+    },
+    {
+     "pic": "dig",
+     "title": "Dig",
+     "text": "Bring the machine in through a side yard and keep the swales open. Pile the soil away from the edge of the dig.",
+     "hold": "Find the house footing by hand first: {footing}",
+     "ref": "View {section}"
+    },
+    {
+     "pic": "build",
+     "title": "Build the shell",
+     "text": "Steel, pipes, fittings, bonding and shotcrete, in that order. See sheets {shell}, {piping}, {fittings} and {electric}.",
+     "ref": "Sheet {shell}"
+    },
+    {
+     "pic": "deck",
+     "title": "Pour the deck",
+     "text": "Test the pipes and backfill first. Slope the deck away from the house. Deck water: {drainage}",
+     "hold": "The enclosure company marks its anchors before the pour.",
+     "ref": "Detail {d1}"
+    }
+   ]
+  },
+  "shell": {
+   "pictureTitle": "What you are building",
+   "summary": {
+    "headline": "An 8 in. shotcrete shell with one curtain of steel.",
+    "text": "Flat for 10 ft at the shallow end, a gentle slope for 10 ft, then 5 ft at 4'-0\" deep with a seat across the end. The ledge and the steps are on the house side."
+   },
+   "facts": [
+    {
+     "k": "Size",
+     "tag": "N",
+     "v": "25' × 10'",
+     "s": "Water to water"
+    },
+    {
+     "k": "Depth",
+     "tag": "N",
+     "v": "3'-6\" to 4'-0\"",
+     "s": "Water is 6 in. below the deck"
+    },
+    {
+     "k": "Ledge",
+     "tag": "N",
+     "v": "10' × 4'",
+     "s": "9 in. of water"
+    },
+    {
+     "k": "Shell",
+     "tag": "N",
+     "v": "8\" shotcrete",
+     "s": "5,000 psi at 28 days"
+    },
+    {
+     "k": "Vertical bars",
+     "tag": "N",
+     "v": "#3 @ 4\"",
+     "s": "And the short way in the floor"
+    },
+    {
+     "k": "Horizontal bars",
+     "tag": "N",
+     "v": "#3 @ 6\"",
+     "s": "And the long way in the floor"
+    }
+   ],
+   "steps": [
+    {
+     "pic": "dig",
+     "title": "Dig and lay gravel",
+     "text": "Dig 11 in. below the finished floor: 8 in. of shell and 3 in. of gravel. Set the standpipe in the gravel at the deep end.",
+     "hold": "Soil and groundwater: {soil}",
+     "ref": "View {section}"
+    },
+    {
+     "pic": "steel",
+     "title": "Tie the steel",
+     "text": "#3 at 4 in. across the floor, turned up into both long walls as one bar. #3 at 6 in. along the pool. Keep 3 in. clear to the soil.",
+     "hold": "Steel and bonding inspection before shotcrete.",
+     "ref": "Details {d1}, {d2} and {d4}"
+    },
+    {
+     "pic": "shoot",
+     "title": "Shoot the shell",
+     "text": "Shoot the floor, walls, ledge, steps and seat together, then keep the shell wet while it cures.",
+     "hold": "Do not leave it empty with groundwater above the floor.",
+     "ref": "View {side}, detail {d3}"
+    },
+    {
+     "pic": "finish",
+     "title": "Coping, deck, finish",
+     "text": "Test the pipes, backfill in thin lifts, set the coping and pour the deck. Waterproof, tile and finish. Fill after the barrier passes.",
+     "ref": "Sheets {site} and {barrier}"
+    }
+   ]
+  },
+  "barrier": {
+   "pictureTitle": "What keeps a child out",
+   "summary": {
+    "headline": "Three layers between a child and the water.",
+    "text": "The enclosure closes off the yard. The removable fence closes off the patio. Alarms or self-closing hardware cover the door and the window that open straight to the pool."
+   },
+   "facts": [
+    {
+     "k": "Enclosure",
+     "tag": "By others",
+     "v": "4'-0\" min.",
+     "s": "As a barrier, on a separate permit"
+    },
+    {
+     "k": "Child fence",
+     "tag": "N",
+     "v": "4'-0\" min.",
+     "s": "20'-0\" in three runs, with a gate"
+    },
+    {
+     "k": "Fence to water",
+     "tag": "N",
+     "v": "6'-6\"",
+     "s": "Code minimum is 20 in. (R4501.17.1.13)"
+    },
+    {
+     "k": "Latch release",
+     "tag": "",
+     "v": "54\" min.",
+     "s": "Or on the pool side, out of reach"
+    },
+    {
+     "k": "Openings to protect",
+     "tag": "E",
+     "v": "2",
+     "s": "Bedroom window and kitchen door"
+    },
+    {
+     "k": "Water goes in",
+     "tag": "",
+     "v": "Last",
+     "s": "Only after the barrier passes"
+    }
+   ],
+   "steps": [
+    {
+     "pic": "yard",
+     "title": "Close off the yard",
+     "text": "The enclosure, by others, goes up around the deck. Its doors close and latch by themselves and open away from the pool. One of them leads away from the house.",
+     "ref": "Detail {d1}"
+    },
+    {
+     "pic": "patio",
+     "title": "Close off the patio",
+     "text": "Set the removable fence from wall to column, column to column and column to wall. Keep it up whenever the pool is not in use.",
+     "hold": "Product and test report: {fence}",
+     "ref": "View {section}, detail {d2}"
+    },
+    {
+     "pic": "doors",
+     "title": "Protect the openings",
+     "text": "The bedroom window and the kitchen door open on the pool side of the fence. Each one needs an alarm or self-closing hardware, or the pool needs an alarm.",
+     "hold": "{openings}",
+     "ref": "View {side}, detail {d3}"
+    },
+    {
+     "pic": "water",
+     "title": "Inspect, then fill",
+     "text": "Walk the barrier with the inspector, with every door and window shut and then open.",
+     "hold": "No water in the pool until the barrier passes.",
+     "ref": "Sheet {barrier}"
+    }
+   ]
+  },
+  "piping": {
+   "pictureTitle": "Where the pipes run",
+   "summary": {
+    "headline": "Two suction lines, a return loop and two water features.",
+    "text": "All the lines meet beside the equipment pad on the deep end side. The runs to the ledge pass between the coping and the house, where the 5 ft of clearance leaves room for a trench."
+   },
+   "facts": [
+    {
+     "k": "Pool volume",
+     "tag": "N",
+     "v": "6,700 gal",
+     "s": "Rounded, from the drawn shape"
+    },
+    {
+     "k": "Filter flow",
+     "tag": "N",
+     "v": "20.9 gpm",
+     "s": "One turnover in about 5 hours"
+    },
+    {
+     "k": "Design flow",
+     "tag": "N",
+     "v": "50.9 gpm",
+     "s": "With the bubbler and the jets on"
+    },
+    {
+     "k": "Main drain",
+     "tag": "N",
+     "v": "2½ in.",
+     "s": "Unblockable: {drain}"
+    },
+    {
+     "k": "Test",
+     "tag": "",
+     "v": "25 psi, water",
+     "s": "Before anything is covered"
+    },
+    {
+     "k": "Head",
+     "tag": "N",
+     "v": "29.0 ft",
+     "s": "Pump picked for 35 ft, see {equipment}"
+    }
+   ],
+   "steps": [
+    {
+     "pic": "under",
+     "title": "Main drain first",
+     "text": "Set the drain, its relief valve and the 2½ in. line before the floor steel is closed over them.",
+     "hold": "Drain model: {drain}",
+     "ref": "Detail {d1}"
+    },
+    {
+     "pic": "around",
+     "title": "Run the lines",
+     "text": "Skimmer, vacuum, returns, jets and bubbler, then the light conduits. Cap every end until the deck is in.",
+     "hold": "Water test at 25 psi before backfill.",
+     "ref": "View {plan}, detail {d2}"
+    },
+    {
+     "pic": "pad",
+     "title": "Bring them to the pad",
+     "text": "The lines cross beside the pad, each at its own depth, and come up at the valves. Tag every end as it goes in.",
+     "hold": "Gas: {heater}",
+     "ref": "View {section}, and sheet {equipment}"
+    },
+    {
+     "pic": "start",
+     "title": "Fill",
+     "text": "Fill without stopping. Run every line, look for leaks at the pad, and balance the water.",
+     "ref": "Detail {d3}"
+    }
+   ]
+  },
+  "electric": {
+   "pictureTitle": "What gets bonded",
+   "summary": {
+    "headline": "One copper wire around the pool ties all the metal together.",
+    "text": "Bonding keeps the water, the deck and every metal part at the same voltage. GFCI protection shuts a circuit off when current leaks."
+   },
+   "facts": [
+    {
+     "k": "Feeder",
+     "tag": "N",
+     "v": "60 A",
+     "s": "Room on the service: {power}"
+    },
+    {
+     "k": "Bonding wire",
+     "tag": "N",
+     "v": "#8 solid",
+     "s": "Bare copper, all around the pool"
+    },
+    {
+     "k": "Bonded surface",
+     "tag": "N",
+     "v": "3'-0\"",
+     "s": "Out from the water, deck or no deck"
+    },
+    {
+     "k": "Panels, switches",
+     "tag": "",
+     "v": "5'-0\" min.",
+     "s": "From the water"
+    },
+    {
+     "k": "Receptacles",
+     "tag": "",
+     "v": "6'-0\" min.",
+     "s": "GFCI on all within 20 ft"
+    },
+    {
+     "k": "Lights",
+     "tag": "N",
+     "v": "12 V",
+     "s": "Two, plus the bubbler light"
+    }
+   ],
+   "steps": [
+    {
+     "pic": "steel",
+     "title": "Bond the steel",
+     "text": "Clamp #8 solid copper to the shell steel at four points or more, spread around the pool.",
+     "hold": "Bonding inspection before shotcrete.",
+     "ref": "Detail {d1}"
+    },
+    {
+     "pic": "wire",
+     "title": "Run the wire",
+     "text": "One bare #8 wire goes around the pool, 18 to 24 in. from the water and 4 to 6 in. below the subgrade. Clamp the deck steel and the enclosure posts to it.",
+     "hold": "Leave it open until it is inspected.",
+     "ref": "View {plan}, detail {d2}"
+    },
+    {
+     "pic": "set",
+     "title": "Panel and equipment",
+     "text": "Sub-panel, transformer and controls go 5 ft or more from the water. Keep neutral and ground separate.",
+     "hold": "Existing service: {power}",
+     "ref": "Views {section} and {side}"
+    },
+    {
+     "pic": "test",
+     "title": "Test",
+     "text": "Trip every GFCI, then check the lights and the bond to the water.",
+     "ref": "Detail {d3}"
+    }
+   ]
+  },
+  "equipment": {
+   "pictureTitle": "What goes on the pad",
+   "summary": {
+    "headline": "One pump moves all the water. Seven valves say where it goes.",
+    "text": "Water comes from the pool to the pump, goes through the filter, the heater and the salt cell, and returns to the pool. A valve has the same letter on every view."
+   },
+   "facts": [
+    {
+     "k": "Pump duty",
+     "tag": "N",
+     "v": "50.9 gpm",
+     "s": "At 35 ft of head"
+    },
+    {
+     "k": "Pump speed",
+     "tag": "N",
+     "v": "2,400 rpm",
+     "s": "With everything on"
+    },
+    {
+     "k": "Least flow",
+     "tag": "",
+     "v": "30 gpm",
+     "s": "For the heater and the salt cell"
+    },
+    {
+     "k": "Filter",
+     "tag": "N",
+     "v": "150 sq ft",
+     "s": "Cartridge, 125 gpm at most"
+    },
+    {
+     "k": "Heater",
+     "tag": "N",
+     "v": "260,000 Btu/h",
+     "s": "Natural gas: {heater}"
+    },
+    {
+     "k": "Pad",
+     "tag": "N",
+     "v": "3 × 10 ft",
+     "s": "Thickness and steel: {pad}"
+    }
+   ],
+   "steps": [
+    {
+     "pic": "pour",
+     "title": "Pour the pad",
+     "text": "Compact the soil and pour it level. Its pool side edge is 5 ft from the water.",
+     "hold": "Thickness and steel: {pad}",
+     "ref": "View {plan}"
+    },
+    {
+     "pic": "set",
+     "title": "Set and anchor",
+     "text": "Put each unit where the plan shows it and keep the clear space around it. Four ½ × 3 in. anchors at the pump, and four at the filter.",
+     "ref": "View {section}, detail {d4}"
+    },
+    {
+     "pic": "pipe",
+     "title": "Connect",
+     "text": "Suction first, then the way back to the pool. A union at every port, and a letter tag on every valve.",
+     "hold": "Water test at 25 psi before the deck covers the lines.",
+     "ref": "View {plan}, detail {d2}"
+    },
+    {
+     "pic": "run",
+     "title": "Set the speed",
+     "text": "Fill the pump basket with water and start it. Then set the speed with a flow meter: 50.9 gpm with everything on.",
+     "hold": "Under 30 gpm the heater and the salt cell stay off.",
+     "ref": "View {side}, detail {d3}"
+    }
+   ]
+  },
+  "fittings": {
+   "pictureTitle": "Where the fittings go",
+   "summary": {
+    "headline": "Every fitting is set before the shotcrete goes on.",
+    "text": "A fitting that is too high, too deep or crooked stays that way. Tie each one to the steel at the depth shown, plug it, and test the lines before the shell is shot."
+   },
+   "facts": [
+    {
+     "k": "Wall inlets",
+     "tag": "N",
+     "v": "Four",
+     "s": "18 in. below the water"
+    },
+    {
+     "k": "Lights",
+     "tag": "N",
+     "v": "Two, 12 V",
+     "s": "Top of the lens 18 in. below the water"
+    },
+    {
+     "k": "Vacuum",
+     "tag": "N",
+     "v": "6 in. down",
+     "s": "Cover closes and latches by itself"
+    },
+    {
+     "k": "Skimmer",
+     "tag": "N",
+     "v": "One, 2 in.",
+     "s": "Mouth at the water line"
+    },
+    {
+     "k": "Bubbler",
+     "tag": "N",
+     "v": "20 gpm",
+     "s": "On the ledge, with a color LED"
+    },
+    {
+     "k": "Main drain",
+     "tag": "N",
+     "v": "237 gpm",
+     "s": "Rating on the floor. Model: {drain}"
+    }
+   ],
+   "steps": [
+    {
+     "pic": "set",
+     "title": "Tie them in place",
+     "text": "Set each body to its depth from a string line at the top of the coping. Keep its face square to the wall.",
+     "ref": "View {plan}, detail {d3}"
+    },
+    {
+     "pic": "test",
+     "title": "Plug and test",
+     "text": "Glue a collar on every pipe that goes through the shell. Plug the fittings and fill the lines.",
+     "hold": "Water test at 25 psi. Keep the pressure on while the shell is shot.",
+     "ref": "View {section}"
+    },
+    {
+     "pic": "shoot",
+     "title": "Shoot around them",
+     "text": "Pack the shotcrete behind and under every fitting by hand. Keep the openings covered.",
+     "ref": "Views {section} and {side}"
+    },
+    {
+     "pic": "trim",
+     "title": "Trim out",
+     "text": "After the finish is on, screw in the inlets, the lights and the covers.",
+     "hold": "No one swims with a suction cover missing or broken.",
+     "ref": "Details {d1} and {d2}"
+    }
+   ]
+  }
+ },
+ "feeder": {
+  "amps": 60,
+  "breaker": "2P-60A",
+  "run": "60 A feeder, 1\" min. conduit",
+  "wire": "(2) #4 + (2) #8 copper",
+  "panel": "2P-60A main"
+ },
+ "generalNotes": [
+  {
+   "title": "Codes",
+   "bullets": [
+    "Florida Building Code, 9th Edition (2026): Building, Residential, Plumbing, Mechanical, Fuel Gas, Energy Conservation.",
+    "National Electrical Code, NFPA 70-2023.",
+    "Residential Swimming Pool Safety Act, Florida Statutes Chapter 515.",
+    "ANSI/APSP/ICC 5-2025, ANSI/PHTA/ICC 7-2020 and ANSI/APSP/ICC 16-2017.",
+    "All work is subject to inspection by the building department."
+   ]
+  },
+  {
+   "title": "Shotcrete and steel",
+   "items": [
+    "Place shotcrete per the applicable ACI standards. Support the bars and hold them in place while it goes on.",
+    "Vertical bars cross the floor and turn up into both long walls as one bar. At the two end walls they turn into the floor 24 in. or more.",
+    "Horizontal bars turn every corner and lap past it. The corners carry the most load.",
+    "Keep a sealed joint between the coping and any deck or structure next to it.",
+    "The contractor is responsible for shoring, bracing and excavation safety."
+   ]
+  },
+  {
+   "title": "Screen enclosure, by others",
+   "items": [
+    "On a separate permit. Its structure, footings and anchors are not part of this set.",
+    "As a barrier: 48 in. minimum high, 2 in. maximum gap at the bottom, no opening that passes a 4 in. ball (R4501.17.1.1, .2 and .11).",
+    "Screen doors close and latch by themselves and open away from the pool. Release 54 in. minimum above the bottom, or on the pool side and out of a child's reach (R4501.17.1.8).",
+    "At least one screen door leads away from the house. The bedroom window is an escape opening into the enclosure (R310.1, exception 2)."
+   ]
+  },
+  {
+   "title": "Child fence",
+   "items": [
+    "Mesh safety barrier to ASTM F2286, installed per its manufacturer (R4501.17.1.15). 48 in. minimum high.",
+    "One end of each removable run needs a tool to take off (R4501.17.1.2 and .11).",
+    "20 in. minimum from the water (R4501.17.1.13). It is 6'-6\" on this job.",
+    "The gate closes and latches by itself and swings toward the patio.",
+    "Use non-metal sleeves. Bond metal posts within 5 ft of the water (NEC 680.26)."
+   ]
+  },
+  {
+   "title": "Piping",
+   "items": [
+    "Test all pool piping with water at 25 psi before it is covered. An air test is not accepted (R4501.12.1).",
+    "Suction outlets are listed for pools and set so nobody can be trapped (R4501.6.6). Use one listed unblockable drain, or two outlets 3 ft apart or more.",
+    "Support and bed the pipes per the plumbing code and the manufacturers.",
+    "Do not cut or undermine a patio column pad for a pipe.",
+    "Protect the fill line with a backflow preventer or an air gap."
+   ]
+  },
+  {
+   "title": "Equipment",
+   "items": [
+    "Install and anchor the pump, filter, heater, chlorinator and controls per their manufacturers.",
+    "Heater: 5 ft or more from the water, and 4 ft or more from any window or door.",
+    "The heater and the salt cell need 30 gpm. Keep the pump at or above it whenever one of them is on.",
+    "A heated pool needs a vapor-retardant cover, a time switch on the pump and heater, and an on-off switch at the heater (FBC Energy Conservation R403.10)."
+   ]
+  },
+  {
+   "title": "Electrical",
+   "items": [
+    "Follow NFPA 70-2023 Article 680 and R4501.16. The electrician checks the capacity of the service and the load before connecting.",
+    "GFCI on the pump and heater circuits, with a disconnect in sight of the equipment (680.13, 680.21).",
+    "Neutral and ground are separate in the sub-panel.",
+    "Bond the pool, the deck, the water and every metal part within 5 ft of the water, as {electric} shows.",
+    "Keep 36 in. clear in front of the panels (110.26)."
+   ]
+  }
+ ],
+ "pump": {
+  "source": "Curves read from the maker's published chart for this model at 230 V, to about 1 ft. Pick a pump from the maker's own chart.",
+  "duty": {
+   "gpm": 50.9,
+   "head": 29.0,
+   "select": 35,
+   "rpm": 2400,
+   "gives": 39
+  },
+  "minFlow": 30,
+  "loss": [
+   [
+    "Straight pipe",
+    "2.0 ft"
+   ],
+   [
+    "Fittings and valves",
+    "19.0 ft"
+   ],
+   [
+    "Equipment",
+    "8.0 ft"
+   ],
+   [
+    "Total head at 50.9 gpm",
+    "29.0 ft"
+   ],
+   [
+    "Pump picked for",
+    "50.9 gpm at 35 ft"
+   ]
+  ],
+  "modes": [
+   [
+    "Everything on",
+    "50.9 gpm"
+   ],
+   [
+    "Heating, or making chlorine",
+    "30 gpm or more"
+   ],
+   [
+    "Filtering only",
+    "20.9 gpm. One turnover in about 5 hours"
+   ],
+   [
+    "Every valve open at 2,400 rpm",
+    "About 58 gpm"
+   ]
+  ],
+  "curves": [
+   {
+    "rpm": 3450,
+    "points": [
+     [
+      0,
+      86.0
+     ],
+     [
+      10,
+      86.3
+     ],
+     [
+      20,
+      86.2
+     ],
+     [
+      30,
+      85.8
+     ],
+     [
+      40,
+      84.9
+     ],
+     [
+      50,
+      83.5
+     ],
+     [
+      60,
+      81.5
+     ],
+     [
+      70,
+      78.9
+     ],
+     [
+      80,
+      75.7
+     ],
+     [
+      90,
+      71.9
+     ],
+     [
+      100,
+      67.4
+     ],
+     [
+      110,
+      62.4
+     ],
+     [
+      120,
+      56.7
+     ],
+     [
+      130,
+      50.6
+     ],
+     [
+      140,
+      44.2
+     ],
+     [
+      152.3,
+      36.0
+     ]
+    ]
+   },
+   {
+    "rpm": 3000,
+    "points": [
+     [
+      0,
+      64.6
+     ],
+     [
+      10,
+      64.6
+     ],
+     [
+      20,
+      64.7
+     ],
+     [
+      30,
+      64.5
+     ],
+     [
+      40,
+      63.9
+     ],
+     [
+      50,
+      62.6
+     ],
+     [
+      60,
+      60.7
+     ],
+     [
+      70,
+      58.0
+     ],
+     [
+      80,
+      54.6
+     ],
+     [
+      90,
+      50.5
+     ],
+     [
+      100,
+      45.9
+     ],
+     [
+      110,
+      40.7
+     ],
+     [
+      120,
+      35.3
+     ],
+     [
+      130,
+      29.6
+     ],
+     [
+      142.7,
+      22.4
+     ]
+    ]
+   },
+   {
+    "rpm": 2750,
+    "points": [
+     [
+      0,
+      54.2
+     ],
+     [
+      10,
+      54.3
+     ],
+     [
+      20,
+      54.3
+     ],
+     [
+      30,
+      54.1
+     ],
+     [
+      40,
+      53.3
+     ],
+     [
+      50,
+      51.9
+     ],
+     [
+      60,
+      49.8
+     ],
+     [
+      70,
+      46.8
+     ],
+     [
+      80,
+      43.1
+     ],
+     [
+      90,
+      38.7
+     ],
+     [
+      100,
+      33.8
+     ],
+     [
+      110,
+      28.6
+     ],
+     [
+      120,
+      23.5
+     ],
+     [
+      132.2,
+      17.9
+     ]
+    ]
+   },
+   {
+    "rpm": 2400,
+    "points": [
+     [
+      0,
+      42.6
+     ],
+     [
+      10,
+      42.5
+     ],
+     [
+      20,
+      42.3
+     ],
+     [
+      30,
+      41.8
+     ],
+     [
+      40,
+      40.8
+     ],
+     [
+      50,
+      39.2
+     ],
+     [
+      60,
+      36.9
+     ],
+     [
+      70,
+      34.0
+     ],
+     [
+      80,
+      30.5
+     ],
+     [
+      90,
+      26.6
+     ],
+     [
+      100,
+      22.3
+     ],
+     [
+      110,
+      17.8
+     ],
+     [
+      113.1,
+      16.4
+     ]
+    ]
+   },
+   {
+    "rpm": 1730,
+    "points": [
+     [
+      0,
+      22.3
+     ],
+     [
+      10,
+      22.3
+     ],
+     [
+      20,
+      22.0
+     ],
+     [
+      30,
+      21.3
+     ],
+     [
+      40,
+      20.0
+     ],
+     [
+      50,
+      18.1
+     ],
+     [
+      60,
+      15.7
+     ],
+     [
+      70,
+      12.6
+     ],
+     [
+      80,
+      9.0
+     ],
+     [
+      83.5,
+      7.6
+     ]
+    ]
+   },
+   {
+    "rpm": 1200,
+    "points": [
+     [
+      0,
+      12.7
+     ],
+     [
+      10,
+      12.5
+     ],
+     [
+      20,
+      11.9
+     ],
+     [
+      30,
+      10.9
+     ],
+     [
+      40,
+      9.5
+     ],
+     [
+      50,
+      7.6
+     ],
+     [
+      61.8,
+      4.2
+     ]
+    ]
+   },
+   {
+    "rpm": 600,
+    "points": [
+     [
+      0,
+      4.4
+     ],
+     [
+      10,
+      4.1
+     ],
+     [
+      20,
+      3.8
+     ],
+     [
+      30.5,
+      2.7
+     ]
+    ]
+   }
+  ]
+ },
+ "units": [
+  [
+   "Pump",
+   "Jandy VS PlusHP, 2.7 HP",
+   "Variable speed, 230 V, 10.5 A",
+   "24 in. above"
+  ],
+  [
+   "Filter",
+   "Jandy CS150 cartridge",
+   "150 sq ft, 125 gpm at most",
+   "12 in. above"
+  ],
+  [
+   "Heater",
+   "Jandy JXiQ 260, natural gas",
+   "260,000 Btu/h, 30 to 100 gpm",
+   "36 in. above, 18 in. in front. Gas shut-off within 6 ft"
+  ],
+  [
+   "Salt cell",
+   "Jandy AquaPure PLC1400 with its PureLink power center",
+   "30 gpm or more",
+   "After the filter and the heater"
+  ],
+  [
+   "Controls",
+   "Jandy pool control system",
+   "Pump speeds, heater, lights, salt cell",
+   "36 in. in front"
+  ],
+  [
+   "Lights",
+   "Transformer, 100 W, 12 V",
+   "Listed for pools",
+   "On the panel rack"
+  ]
+ ],
+ "valves": [
+  [
+   "A",
+   "3-way",
+   "Suction from the pool (skimmer and main drain) or from the vacuum line"
+  ],
+  [
+   "B",
+   "3-way",
+   "Through the heater, or around it for service"
+  ],
+  [
+   "",
+   "Check",
+   "Keeps chlorinated water out of the heater when the pump stops"
+  ],
+  [
+   "C",
+   "3-way",
+   "Shares the water between the returns and the water features"
+  ],
+  [
+   "D",
+   "2-way",
+   "Deck jets"
+  ],
+  [
+   "E",
+   "2-way",
+   "Bubbler"
+  ],
+  [
+   "F",
+   "2-way",
+   "Returns on the far side and the shallow end, WI-2 to WI-4"
+  ],
+  [
+   "G",
+   "2-way",
+   "Return on the house side, WI-1"
+  ],
+  [
+   "D to G",
+   "Rule",
+   "At least one stays open whenever the pump runs"
+  ]
+ ],
+ "fittings": [
+  [
+   "SK-1",
+   "Skimmer, white ABS",
+   "2 in.",
+   "Mouth at the water line"
+  ],
+  [
+   "MD-1",
+   "Jandy channel drain, unblockable, 237 gpm on the floor",
+   "2½ in.",
+   "Deep end floor"
+  ],
+  [
+   "V-1",
+   "Jandy vacuum fitting",
+   "1½ in.",
+   "6 in. below the water"
+  ],
+  [
+   "WI-1 to WI-4",
+   "Wall inlet, ¾ in. opening",
+   "1½ in.",
+   "18 in. below the water"
+  ],
+  [
+   "L-1, L-2",
+   "Jandy nicheless light, 12 V, 15 W",
+   "1 in. conduit",
+   "Lens 18 in. below water"
+  ],
+  [
+   "WB-1",
+   "Jandy TruFit bubbler, color LED",
+   "1½ in., and 1 in. conduit",
+   "On the ledge"
+  ],
+  [
+   "DJ-1, DJ-2",
+   "Jandy deck jet",
+   "2 in., then 1½ in.",
+   "Far side deck"
+  ],
+  [
+   "AF-1",
+   "Automatic filler with a level sensor",
+   "¾ in. fill and overflow",
+   "18 in. below the water"
+  ]
+ ]
+}
