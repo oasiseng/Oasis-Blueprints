@@ -8,6 +8,12 @@ Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what change
   can prepare measurements for the same three-sheet template, with a layout check before download.
   The example also rebuilds from its own public HTML without rewriting the tracked wind results.
 
+- New example, `examples/sheet-sets/swimming-pool/`: a draft eight-sheet set for an in-ground shotcrete pool (cover,
+  site plan, pool shell and steel, child barrier, piping, equipment and pump, pool fittings, electrical and bonding), with
+  the engineer's questions open. Its own job type, `pool.js`, draws every sheet from one geometry: change the distance to
+  the house or the size of the pool and all the views follow. The pump curve is drawn from points in the project file. It
+  started as a real job and was anonymized: the house, the lot and the names are placeholders, and the equipment is named
+  as it was picked.
 - New example, `examples/sheet-sets/detached-patio-cover/`: a finished six-sheet set for a freestanding patio cover
   (cover, site plan, structural notes and wind design, plans, elevations, details), built with the `cadset` job type
   from drawings made by script.
