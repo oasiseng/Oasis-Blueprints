@@ -2,7 +2,7 @@
 
 Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what changed for someone using the skill.
 
-## Unreleased
+## 0.5.0 - 2026-12-29
 
 - New skill, `responsible-charge`, version 2.0: how a licensed engineer gets from plans that an owner, a contractor,
   another engineer or an AI prepared to sealed documents. A client may bring a complete proposed design. The engineer
@@ -35,14 +35,24 @@ Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what change
     configuration: the issued set produced by the firm, high reasoning or an equivalent as the minimum, and the
     highest practical setting preferred for safety-critical work. An equivalent validated workflow stands in for a
     setting, and a level a provider adds later goes on the ladder in the policy file.
+  - Which policy runs is never a guess. The gate looks for `--policy FILE`, then the file named by the environment
+    variable `RESPONSIBLE_CHARGE_POLICY`, then `policy.json` beside the record, then the public default. A firm sets
+    the variable once and every job runs under the firm's file, with nothing copied into job folders. A policy that
+    was asked for and is missing, unreadable or invalid stops the run with exit code 1: the gate does not fall back to
+    the default. A misspelt requirement or level counts as invalid. Every result names the policy in force, on its
+    second line and under `policy` in the JSON.
   - A stop is labelled law only for an obligation the text states. A firm's way of meeting it is labelled firm
     policy, a technical requirement is labelled safety, and the protocol's own record keeping is labelled record.
     Producing the issued set anew is Oasis policy. Under the default, sheets edited from a client's file are a
     question for the engineer in every state, and another engineer's sealed sheets go through the successor
-    procedure untouched by that policy.
-  - An acceptance is tied to a snapshot taken the day it is given. `--accept` records the acceptance and its snapshot
-    in one step, for a whole group. `--fingerprint` never ties an earlier acceptance to the record as it stands
-    later: that takes the engineer's confirmation of the current state, once for the group.
+    procedure untouched by that policy. A missing acceptance stops as record, with the rule behind it named: the
+    obligation to make or approve each decision is the law's, and what the gate can see is that the record of it is
+    missing.
+  - An acceptance is tied to a snapshot of what it covered. `--accept` writes the acceptance and its snapshot in one
+    step, for a whole group, and nothing writes a snapshot afterwards. `--fingerprint` fills in file fingerprints
+    only, so an approval given in the morning is never tied to a record changed in the afternoon. An approval on file
+    with no snapshot takes the engineer's confirmation of the record as it stands, once for the group: `--confirm`
+    writes the confirmation and its snapshot together. A fresh acceptance supersedes it just as well.
   - Texas: the gate shows the notice duty at intake, holds the engineering step until the notice is on record, and
     puts any gap between acceptance and notice to the engineer. It names no number of days, because the rule names
     none.

@@ -5,8 +5,10 @@
     python gate.py --new record.json                  # start a record (add --type review for a review engagement)
     python gate.py record.json                        # check for the final issuance decision
     python gate.py record.json --target engineering   # intake, engineering, preliminary, final or issued
-    python gate.py record.json --fingerprint          # fill in blank fingerprints, then check
+    python gate.py record.json --fingerprint          # fill in blank file fingerprints, then check
     python gate.py record.json --accept all --how "..."   # record an acceptance the engineer gave, with its snapshot
+    python gate.py record.json --confirm all --how "..."  # an approval already on file: record the engineer's confirmation of the record as it stands
+    python gate.py record.json --policy firm.json     # check under a named policy file (or set RESPONSIBLE_CHARGE_POLICY once)
     python gate.py record.json --json                 # the same result as JSON
     python gate.py record.json --affected I2          # what a change to I2 would reopen
     python gate.py record.json --notice S2            # draft the notice to an earlier engineer (never sent)
@@ -20,12 +22,17 @@ Every finding has a level and says where it comes from.
   ADVISORY  a recommendation. Never holds anything.
   INFO      what was found, kept, matched or done.
 
-Exit code 0: nothing in the way at this target. 2: something is. 1: the record cannot be read.
+Exit code 0: nothing in the way at this target. 2: something is. 1: the record or a policy file that was asked for cannot be used.
 Standard library only, no network. It writes a file only with --new, --migrate or --rules, and changes a record only with
---fingerprint or --accept.
+--fingerprint, --accept or --confirm.
 
-An acceptance is tied to a snapshot of what it covered, taken the day it was given. --fingerprint never ties an earlier
-acceptance to the record as it stands later: that takes the engineer's confirmation of the current state.
+An acceptance is tied to a snapshot of what it covered. The snapshot is taken in the same step that records the acceptance
+(--accept) or the engineer's confirmation of the record as it stands (--confirm), and at no other time. --fingerprint fills
+in file fingerprints only. It never takes a snapshot, whatever the date on the approval.
+
+The policy file holds the firm's own choices. It is looked for in this order: --policy FILE, the file named by the
+environment variable RESPONSIBLE_CHARGE_POLICY, policy.json beside the record, the default shipped with the skill. A file
+that was asked for and cannot be used stops the run. The gate never falls back to the default without saying so.
 
 The gate helps the engineer run the job. It is not a board, a legal opinion, a certification, a seal or a promise that a
 design is safe. It reads the record. It cannot tell whether the record is true.
@@ -46,6 +53,9 @@ DONE = {"intake": "Intake checks completed. The documents are organized and work
         "issued": "Issuance record checks completed. The file shows what was released and what stands behind it."}
 LIMIT = "The gate read the record. It cannot tell whether the record is true or the design is adequate."
 STALE_DAYS = 365
+POLICY_ENV = "RESPONSIBLE_CHARGE_POLICY"
+FIRM_CODES = ("VERIFY", "OWN-DOCUMENTS", "AI-MIN", "AI-CRITICAL", "AGREEMENT", "AI-DISCLOSURE", "INDEPENDENT-REVIEW")
+FIRM_LEVELS = ("block", "review", "advisory", "off")
 
 # What a source document can be, the use it normally has, and the group that decides its workflow.
 KINDS = {
@@ -357,8 +367,9 @@ class Gate:
     def snapshot_fault(self, a):
         """Why an approval's snapshot does not establish what it covered: missing, undated or mismatch. '' when it does.
 
-        A snapshot counts when it was taken on the day of the acceptance, or on the day the engineer confirmed the record
-        as it then stood. Anything else could tie an earlier acceptance to a later state of the engineering."""
+        A snapshot counts when it carries the date of the acceptance, or of the engineer's recorded confirmation of the record
+        as it then stood. --accept and --confirm write the approval or the confirmation and its snapshot together, so the
+        two cannot drift apart. Anything else could tie an earlier acceptance to a later state of the engineering."""
         if not (isinstance(a.get("seen"), dict) and a["seen"]):
             return "missing"
         snap, confirmed = self.part("snapshot", a), self.part("confirmed", a)
@@ -935,22 +946,27 @@ class Gate:
                          "An acceptance covers what the engineer saw when it was given. It cannot be widened afterwards.",
                          "Take them off %s and record a new approval for them." % ident, "final", added, ident + "a")
             snap = self.snapshot_fault(a)
-            if snap:
-                fresh = snap == "missing" and day(a.get("date")) == self.today
+            kind = text(a.get("type") or "acceptance")
+            if snap and covers and not missing and all(self.acceptance(c, kind)[0] == "accepted" for c in covers):
+                # A later acceptance, with its own snapshot, covers everything this one did. Nothing rests on this one.
+                later = sorted({text(self.acceptance(c, kind)[1].get("id")) for c in covers})
+                self.add("INFO", "record", "APPROVAL-SUPERSEDED", "%s has no valid snapshot. Everything it covered is accepted under %s, so nothing rests on it." % (
+                    ident, names(later)), at="final", item=ident + "s")
+            elif snap:
                 what = {"missing": "%s, dated %s, has no snapshot of what it covered." % (ident, text(a.get("date"))),
                         "undated": "%s has a snapshot with no date, so the gate cannot tell when it was taken." % ident,
                         "mismatch": "%s: its snapshot was not taken on the day of the acceptance or of a recorded confirmation." % ident}[snap]
                 self.add("BLOCK", "record", "APPROVAL-SEEN", what,
                          "A snapshot ties an acceptance to the exact content the engineer saw. Taken later, it would tie an earlier acceptance to whatever the record holds now.",
-                         "Run --fingerprint today." if fresh else
-                         "Have the engineer confirm the record as it stands now. Record that under %s.confirmed (date and how) and run --fingerprint the same day. "
-                         "One confirmation covers the whole group. Or record a fresh acceptance with --accept." % ident, "final", covers, ident + "s")
+                         "Have the engineer confirm the record as it stands now, then record it in one step: --confirm %s --how \"where the engineer confirmed it\". "
+                         "One confirmation covers the whole group, and --confirm all covers every approval that is waiting. Or record a fresh acceptance with --accept." % ident,
+                         "final", covers, ident + "s")
             elif text(self.part("snapshot", a).get("basis")) == "confirmation":
                 self.add("INFO", "record", "APPROVAL-CONFIRMED", "%s was given on %s. Its snapshot was taken on %s, when the engineer confirmed the record as it then stood (%s)." % (
                     ident, text(a.get("date")), text(a["snapshot"]["taken"]), text(a["confirmed"]["how"])), at="final", item=ident + "c")
         # An approval that is on file but has no valid snapshot is reported once, above, with the way to establish it. Its items
         # are not also reported as if nobody had accepted them.
-        pending = {c for a in self.rows("approvals") if not self.approval_fault(a) and self.snapshot_fault(a) for c in many(a.get("covers"))}
+        pending = {c for a in self.waiting() for c in many(a.get("covers"))}
         open_, reopened = [], {}
         for ident in self.governing():
             state, a, why = self.acceptance(ident)
@@ -962,16 +978,18 @@ class Gate:
                 reopened.setdefault((text(a.get("id")), tuple(why)), []).append(ident)
         if open_:
             docs = [i for i, _ in self.of("document") if set(self.needs(i)) & set(open_)]
-            self.legal("decideFirst", "ACCEPT", "No professional acceptance covers %s." % names(open_),
-                       "The engineer makes each engineering decision, or approves a proposed one, before it is implemented. The rule asks for the decision itself and sets no form for it. "
-                       "This protocol keeps it on record, and one acceptance can cover a whole group the engineer went through.",
-                       "When the engineer has accepted them, record it in one step: --accept all --how \"where the engineer gave it\".", "final", open_ + docs, fallback=("BLOCK", "record"))
+            self.add("BLOCK", "record", "ACCEPT", "No professional acceptance is on record for %s." % names(open_),
+                     "The engineer makes each engineering decision, or approves a proposed one, before it is implemented. That obligation is the law's, and it sets no form for the decision. "
+                     "What is missing here is the record of it, which is this protocol's evidence. The gate does not say the engineer has not decided. One acceptance can cover a whole group the engineer went through.",
+                     "When the engineer has accepted them, record it in one step: --accept all --how \"where the engineer gave it\".", "final", open_ + docs,
+                     authority=self.related("This protocol's record of the engineer's decision. No rule prescribes its form.", "decideFirst"))
         for (approval, why), ids in reopened.items():
             docs = [i for i, _ in self.of("document") if set(self.closure(i)) & set(ids)]
-            self.legal("decideFirst", "STALE", "%s changed after %s. Reopened: %s." % (names(why), approval or "the acceptance", names(ids)),
-                       "The acceptance covered what the engineer saw then. What rests on the changed item is different now. Everything else stands.",
-                       "Have the engineer look at the reopened items again and record a new approval for them. Nothing else needs to be redone.", "final",
-                       ids + docs, item=approval + ":" + ",".join(why), fallback=("BLOCK", "record"))
+            self.add("BLOCK", "record", "STALE", "%s changed after %s. Reopened: %s." % (names(why), approval or "the acceptance", names(ids)),
+                     "The acceptance on record covered what the engineer saw then. What rests on the changed item is different now, and no acceptance is on record for it as it stands. Everything else stands.",
+                     "Have the engineer look at the reopened items again, then record it in one step: --accept %s --how \"where the engineer gave it\". Nothing else needs to be redone." % " ".join(ids),
+                     "final", ids + docs, approval + ":" + ",".join(why),
+                     self.related("This protocol's record of the engineer's decision. No rule prescribes its form.", "decideFirst"))
 
     def findings(self):
         for n, f in enumerate(self.rows("findings"), 1):
@@ -1134,13 +1152,13 @@ class Gate:
         ready = not any(f["level"] in ("BLOCK", "REVIEW") for f in now)
         return ready, now, later
 
-    def fingerprint(self, snapshots=True):
-        """Fill blank file fingerprints, then take the snapshot of an approval that has none. One that is there is never changed.
+    def fingerprint(self):
+        """Fill blank file fingerprints. -> what was filled in.
 
-        A snapshot is taken only on the day of the acceptance, or on the day of the engineer's recorded confirmation of the
-        record as it stands. An earlier approval with neither is left alone and reported: the gate will not tie it to today's
-        engineering. -> (what was filled in, the approvals left waiting)."""
-        done, waiting = [], []
+        It never takes an approval's snapshot. A snapshot is evidence of what the engineer saw, so it is written only in the
+        step that records the acceptance (`accept`) or the engineer's confirmation of the current record (`confirm`). An
+        approval dated this morning gets no snapshot of the record as it stands this afternoon."""
+        done = []
         for kind in ("source", "calc", "document"):
             for ident, x in self.of(kind, live=False):
                 spots = [x] + ([x["sealed"]] if isinstance(x.get("sealed"), dict) else [])
@@ -1149,25 +1167,11 @@ class Gate:
                     if text(spot.get("path")) and not text(spot.get("sha256")) and os.path.isfile(path):
                         spot["sha256"] = sha256(path)
                         done.append(text(spot["path"]))
-        for a in self.rows("approvals"):
-            if (isinstance(a.get("seen"), dict) and a["seen"]) or self.approval_fault(a):
-                continue
-            confirmed = self.part("confirmed", a)
-            if not snapshots:
-                basis = ""
-            elif day(a.get("date")) == self.today:
-                basis = "acceptance"
-            elif day(confirmed.get("date")) == self.today and text(confirmed.get("how")):
-                basis = "confirmation"
-            else:
-                basis = ""
-            seen = self.snapshot(many(a.get("covers"))) if basis else {}
-            if seen:
-                a["seen"], a["snapshot"] = seen, {"taken": str(self.today), "basis": basis}
-                done.append("approval %s" % (text(a.get("id")) or "?"))
-            else:
-                waiting.append(text(a.get("id")) or "?")
-        return done, waiting
+        return done
+
+    def waiting(self):
+        """The approvals on file that count as the engineer's and have no valid snapshot."""
+        return [a for a in self.rows("approvals") if not self.approval_fault(a) and self.snapshot_fault(a)]
 
     def snapshot(self, ids):
         seen = {}
@@ -1214,6 +1218,46 @@ class Gate:
         self.r["approvals"].append(approval)
         return approval, ""
 
+    def confirm(self, ids, how):
+        """Record the engineer's confirmation of the record as it stands for approvals that have no valid snapshot, and take
+        their snapshots, in one step. -> (the approvals, '') or (None, why not). Nothing is written unless all of them can be.
+
+        This is the only way an approval already on file gets a snapshot, whether it is dated today or last month. An
+        approval that has its snapshot is never touched: if the engineering changed since, that takes a new acceptance."""
+        if not text(how):
+            return None, "Say where the engineer confirmed the record as it stands with --how (a message, a signed sheet, a commit, a meeting note)."
+        rows = {text(a.get("id")): a for a in self.rows("approvals")}
+        if [i.lower() for i in ids] == ["all"]:
+            chosen = self.waiting()
+            if not chosen:
+                return None, "Nothing is waiting. Every approval the gate counts already has its snapshot."
+        else:
+            missing = [i for i in ids if i not in rows]
+            if missing:
+                return None, "No approval on file with this id: %s." % names(missing)
+            chosen = [rows[i] for i in ids]
+        for a in chosen:
+            ident, covers = text(a.get("id")) or "?", many(a.get("covers"))
+            fault = self.approval_fault(a)
+            if fault:
+                return None, "%s cannot be confirmed: %s" % (ident, fault)
+            if not self.snapshot_fault(a):
+                return None, ("%s already has its snapshot, taken on %s. It is never changed. If the engineering changed since, "
+                              "record a new acceptance with --accept." % (ident, text(self.part("snapshot", a).get("taken"))))
+            gone = [c for c in covers if c not in self.items]
+            if gone or not covers:
+                return None, "%s covers %s, so there is nothing definite to confirm." % (ident, ("items that are not in the record: " + names(gone)) if gone else "nothing")
+            undecided = [c for c in covers if self.items[c][0] == "decision" and not text(self.items[c][1].get("selected"))]
+            if undecided:
+                return None, "%s has no selection yet, so there is nothing to confirm." % names(undecided)
+            blank = [c for c in covers if self.items[c][0] == "document" and not text(self.items[c][1].get("sha256"))]
+            if blank:
+                return None, "%s has no fingerprint yet, so there is no exact file to confirm. Run --fingerprint first." % names(blank)
+        for a in chosen:
+            a["confirmed"] = {"date": str(self.today), "how": text(how)}
+            a["seen"], a["snapshot"] = self.snapshot(many(a.get("covers"))), {"taken": str(self.today), "basis": "confirmation"}
+        return chosen, ""
+
     def manifest(self):
         """What the archive holds for this job: every file with its fingerprint, and what stands behind each issued document."""
         def entry(i, x):
@@ -1247,11 +1291,15 @@ class Gate:
             "Basis for this notice: %s" % (self.source_of(law) if law else "courtesy. No rule on file for %s requires it." % (self.state or "this state"))])
 
 
-def render(job, target, ready, now, later):
+def policy_line(using):
+    return "Policy: %s (%s)%s" % (using["name"], using["source"], ". The policy.json beside the record was not used." if using.get("setAside") else "")
+
+
+def render(job, target, ready, now, later, using=None):
     p = job.part("project")
     head = " · ".join(x for x in ("%s %s" % (text(p.get("number")), text(p.get("title"))), (job.place or {}).get("name", job.state),
                                  ENGAGEMENTS.get(job.kind, ""), "target: %s" % TARGETS[target].lower()) if x.strip())
-    out = [head, ""]
+    out = [head] + ([policy_line(using)] if using else []) + [""]
     for f in now:
         out.append("%-8s %s%s" % (f["level"], "[%s] " % f["origin"] if f["level"] != "INFO" else "", f["what"]))
         for label, key in (("Why", "why"), ("Authority", "authority"), ("Fix", "fix"), ("Note", "note")):
@@ -1277,10 +1325,11 @@ def rules_page(rules):
         out += [line, ""]
     out += ["| In the gate | Means |", "|---|---|",
             "| Stops as law | A statute, rule, adopted code or contract that applies and is not met |",
+            "| Stops as record | A binding text sets the obligation and no form for meeting it. The gate cannot see whether it was met. It stops when this protocol's record of it is missing, labels the stop record, and names the text |",
             "| Question | A binding text whose application to the job is the engineer's call |",
             "| Advice | Guidance, an ethics opinion, a model rule, or a binding text the gate cannot check |",
             "| Information | Context the gate shows and never acts on |", ""]
-    act = {"block": "Stops as law", "review": "Question", "advisory": "Advice", "info": "Information"}
+    act = {"block": "Stops as law", "record": "Stops as record", "review": "Question", "advisory": "Advice", "info": "Information"}
     for place in rules["jurisdictions"]:
         mine = [x for x in rules["rules"] if x["jurisdiction"] == place["id"]]
         out += ["## %s" % place["name"], "", place["summary"], "", "%s. %s Last read %s." % (place["board"], place["edition"], place["checked"]), "",
@@ -1318,7 +1367,7 @@ def check_rules(rules):
     """Guidance marked as a stop is a data error. It is turned back into advice and reported."""
     wrong = []
     for x in rules.get("rules", []):
-        if x.get("enforcement") == "block" and not rules.get("authorityTypes", {}).get(x.get("authority"), {}).get("binding"):
+        if x.get("enforcement") in ("block", "record") and not rules.get("authorityTypes", {}).get(x.get("authority"), {}).get("binding"):
             x["enforcement"] = "advisory"
             wrong.append(x.get("id", "?"))
     return wrong
@@ -1394,22 +1443,85 @@ def migrate(old):
     return new, notes
 
 
-def find_policy(named, folder):
-    for path in ([named] if named else []) + [os.path.join(folder, "policy.json"), os.path.join(ASSETS, "policy.json")]:
-        if path and os.path.isfile(path):
-            return load(path)
-    return {}
+class PolicyError(Exception):
+    """A policy file that was asked for, or found beside the record, cannot be used."""
+
+
+def policy_fault(policy):
+    """Why a policy file cannot be used, or ''. A setting the gate would silently ignore is a fault, not a default."""
+    if not isinstance(policy, dict):
+        return "it is not a JSON object."
+    schema = text(policy.get("schema"))
+    if schema and not schema.startswith("responsible-charge-policy/2."):
+        return "its schema is \"%s\". This gate reads responsible-charge-policy/2.0." % schema
+    for key in ("firm", "verification", "ai", "requirements", "retention"):
+        if policy.get(key) is not None and not isinstance(policy[key], dict):
+            return "\"%s\" has to be an object." % key
+    for key in ("engineers", "tools"):
+        if policy.get(key) is not None and not isinstance(policy[key], list):
+            return "\"%s\" has to be a list." % key
+    for code, level in (policy.get("requirements") or {}).items():
+        if code not in FIRM_CODES:
+            return "requirements names \"%s\", which is not one of the firm's requirements (%s)." % (code, ", ".join(FIRM_CODES))
+        if text(level).lower() not in FIRM_LEVELS:
+            return "requirements.%s is \"%s\". Use %s." % (code, text(level), ", ".join(FIRM_LEVELS))
+    for risk, value in (policy.get("verification") or {}).items():
+        if risk not in RISKS or text(value).lower() not in ("required", "recommended", "none"):
+            return "verification.%s is \"%s\". Use required, recommended or none for routine, standard and critical." % (risk, text(value))
+    ai = policy.get("ai") or {}
+    if ai.get("levels") is not None and not (isinstance(ai["levels"], list) and ai["levels"]):
+        return "ai.levels has to be a list of reasoning levels, lowest first."
+    ladder = [text(x).lower() for x in ai.get("levels") or ["minimal", "low", "medium", "high", "xhigh", "max"]]
+    if ai.get("minimumReasoning") is not None and text(ai["minimumReasoning"]).lower() not in ladder:
+        return "ai.minimumReasoning is \"%s\", which is not in ai.levels (%s)." % (text(ai["minimumReasoning"]), ", ".join(ladder))
+    if ai.get("critical") is not None and text(ai["critical"]).lower() not in ladder + ["highest-practical"]:
+        return "ai.critical is \"%s\". Use highest-practical or one of ai.levels (%s)." % (text(ai["critical"]), ", ".join(ladder))
+    return ""
+
+
+def find_policy(named, folder, env=None):
+    """-> (the policy, how it was chosen: name, source, path).
+
+    Looked for in this order: --policy, the file named by RESPONSIBLE_CHARGE_POLICY, policy.json beside the record, the
+    default shipped with the skill. A file that was asked for and is missing, unreadable or invalid raises PolicyError, and
+    so does a policy.json beside the record that cannot be used. Only when nothing was asked for and nothing is beside the
+    record does the gate use the default, and the result says so."""
+    env = os.environ if env is None else env
+    central, beside = text(env.get(POLICY_ENV)), os.path.join(folder, "policy.json")
+    if named:
+        path, source = named, "--policy"
+    elif central:
+        path, source = central, POLICY_ENV
+    elif os.path.isfile(beside):
+        path, source = beside, "policy.json beside the record"
+    else:
+        path, source = os.path.join(ASSETS, "policy.json"), "default"
+    where = "%s (%s)" % (path, source)
+    if not os.path.isfile(path):
+        raise PolicyError("The policy file %s is not there. Nothing was checked: the gate does not fall back to the default policy when one was asked for." % where)
+    try:
+        policy = load(path)
+    except (OSError, ValueError) as e:
+        raise PolicyError("The policy file %s cannot be read: %s. Nothing was checked." % (where, e))
+    fault = policy_fault(policy)
+    if fault:
+        raise PolicyError("The policy file %s cannot be used: %s Nothing was checked." % (where, fault))
+    using = {"name": text(policy.get("name")) or "unnamed (%s)" % os.path.basename(path), "source": source, "path": os.path.abspath(path)}
+    if source in ("--policy", POLICY_ENV) and os.path.isfile(beside) and not os.path.samefile(path, beside):
+        using["setAside"] = os.path.abspath(beside)
+    return policy, using
 
 
 def main():
     ap = argparse.ArgumentParser(description="Check a responsible charge record. The gate assists the engineer. It decides nothing.")
     ap.add_argument("record", nargs="?", help="the job's record (JSON)")
     ap.add_argument("--target", choices=ORDER, default="final", help="check for this step (default: final)")
-    ap.add_argument("--fingerprint", action="store_true", help="fill in blank fingerprints in the record first")
+    ap.add_argument("--fingerprint", action="store_true", help="fill in blank file fingerprints in the record first (never an approval's snapshot)")
     ap.add_argument("--accept", nargs="+", metavar="ID", help="record an acceptance the engineer gave, with its snapshot: ids, or all; document ids record a release")
-    ap.add_argument("--how", help="with --accept: where the engineer gave it")
+    ap.add_argument("--confirm", nargs="+", metavar="APPROVAL", help="for an approval on file with no snapshot: record the engineer's confirmation of the record as it stands, with its snapshot: approval ids, or all")
+    ap.add_argument("--how", help="with --accept or --confirm: where the engineer gave it")
     ap.add_argument("--json", action="store_true", help="print the result as JSON")
-    ap.add_argument("--policy", metavar="FILE", help="the firm's policy file (default: policy.json beside the record, else the one shipped)")
+    ap.add_argument("--policy", metavar="FILE", help="the firm's policy file. Without it: the file named by %s, else policy.json beside the record, else the default shipped. A file that was asked for and cannot be used stops the run" % POLICY_ENV)
     ap.add_argument("--affected", metavar="ID", help="list what rests on this item")
     ap.add_argument("--notice", metavar="ID", help="draft the notice to the engineer who prepared this source")
     ap.add_argument("--manifest", action="store_true", help="print the archive manifest")
@@ -1472,7 +1584,11 @@ def main():
         print("This is a version 0.1 record. Convert it first: python gate.py --migrate %s --out new.json" % a.record)
         sys.exit(2)
     folder = os.path.dirname(os.path.abspath(a.record))
-    job = Gate(record, folder, rules, find_policy(a.policy, folder), today)
+    try:
+        policy, using = find_policy(a.policy, folder)
+    except PolicyError as e:
+        sys.exit(str(e))
+    job = Gate(record, folder, rules, policy, today)
     if a.affected:
         if a.affected not in job.items:
             sys.exit("There is no item %s in the record." % a.affected)
@@ -1485,17 +1601,28 @@ def main():
     if a.accept:
         if a.today:
             sys.exit("--accept records an acceptance on the actual date. Leave --today out.")
-        job.fingerprint(snapshots=False)
+        if a.confirm:
+            sys.exit("Use --accept for a new acceptance or --confirm for an approval already on file, one at a time.")
+        job.fingerprint()
         approval, problem = job.accept(a.accept, a.how)
         if problem:
             sys.exit(problem)
         write(a.record, record)
         return print("Recorded %s: %s by %s on %s, covering %s.\nAs given: %s\nThe gate recorded this. It did not witness it." % (
             approval["id"], approval["type"], approval["by"], approval["date"], names(approval["covers"]), approval["how"]))
-    done, waiting = [], []
+    if a.confirm:
+        if a.today:
+            sys.exit("--confirm records a confirmation on the actual date. Leave --today out.")
+        job.fingerprint()
+        confirmed, problem = job.confirm(a.confirm, a.how)
+        if problem:
+            sys.exit(problem)
+        write(a.record, record)
+        return print("Confirmed %s as the record stands on %s. Each keeps its own date.\nAs given: %s\nThe gate recorded this. It did not witness it." % (
+            names([text(x.get("id")) or "?" for x in confirmed]), today, text(a.how)))
+    done = []
     if a.fingerprint:
-        # --today is for checking as of a date. A snapshot is evidence of what the engineer saw, so it is taken on the actual date only.
-        done, waiting = job.fingerprint(snapshots=not a.today)
+        done = job.fingerprint()
         if done:
             write(a.record, record)
     ready, now, later = job.run(a.target)
@@ -1505,6 +1632,7 @@ def main():
                     "why": "Only a statute, a rule, an adopted code or a contract can stop the gate as law.", "fix": "Correct assets/rules.json."})
     if a.json:
         print(json.dumps({"schema": "responsible-charge-report/2.0", "project": job.part("project"), "state": job.state, "engagement": job.kind,
+                          "policy": using,
                           "target": a.target, "ready": ready, "statement": DONE[a.target] if ready else "", "limit": LIMIT,
                           "counts": {level.lower(): sum(1 for f in now if f["level"] == level) for level in LEVELS},
                           "findings": now, "later": later,
@@ -1513,11 +1641,11 @@ def main():
     else:
         if a.fingerprint:
             print("Fingerprinted: %s" % (", ".join(done) or "nothing new"))
+            waiting = [text(x.get("id")) or "?" for x in job.waiting()]
             if waiting:
-                print("No snapshot taken for %s: %s" % (names(waiting), "--today is for checking only." if a.today else
-                      "not given today, and no confirmation of the current state is on record."))
+                print("No snapshot for %s. --fingerprint never takes one. Use --confirm when the engineer has confirmed the record as it stands, or --accept for a new acceptance." % names(waiting))
             print()
-        print(render(job, a.target, ready, now, later))
+        print(render(job, a.target, ready, now, later, using))
     sys.exit(0 if ready else 2)
 
 

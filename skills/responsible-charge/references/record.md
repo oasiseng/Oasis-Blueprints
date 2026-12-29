@@ -81,8 +81,7 @@ finding, `A1` an approval, `DOC1` a document. Items point to each other by id, a
 - A later approval that covers the same item replaces the earlier one for that item.
 - `type: "release"` covers documents: the engineer's authorization to issue those exact files.
 
-The snapshot is taken the day the acceptance is given. The simplest way is one command, which writes the approval and
-its snapshot together:
+The snapshot is written in the same step as the acceptance, by one command:
 
 ```bash
 python scripts/gate.py record.json --accept all --how "The engineer's message of today accepting the basis and D1 to D5."
@@ -92,17 +91,23 @@ python scripts/gate.py record.json --accept DOC1 --how "The engineer's signed tr
 `all` takes every governing input and decision that is open or reopened. Ids may be listed instead. The date is the
 actual date and cannot be set.
 
-An approval typed into the file by hand gets its snapshot from `--fingerprint`, on the day of the acceptance only. On
-any later day the gate leaves it without one and says so, because a snapshot taken then would tie an earlier
-acceptance to whatever the record holds now. The way through is the engineer's confirmation of the record as it
-stands, once, for the whole group:
+Nothing else writes a snapshot. `--fingerprint` fills in file fingerprints and leaves approvals alone, whether an
+approval is dated last month or today. An approval given at nine and a record changed at three are not the same thing,
+and a snapshot taken at three would say they were.
 
-```json
-"confirmed": { "date": "2026-12-03", "how": "The engineer's reply of today confirming the record as it stands." }
+An approval that is on file with no snapshot (typed in by hand, or carried over from another system) is reported, and
+the way through is the engineer's confirmation of the record as it stands, once, for the whole group:
+
+```bash
+python scripts/gate.py record.json --confirm all --how "The engineer's reply of today confirming the record as it stands."
+python scripts/gate.py record.json --confirm A1 --how "..."      # or one approval
 ```
 
-Run `--fingerprint` the same day. The snapshot is dated to the confirmation and marked as one, and the acceptance
-keeps its own date. `--today` is for checking a record as of a date. It never takes a snapshot.
+That writes `confirmed` (the date and where the engineer gave it) and the snapshot together. The snapshot is dated to
+the confirmation and marked as one, and the acceptance keeps its own date. A fresh `--accept` does the same job: the
+older approval then shows as superseded and holds nothing up. An approval that has its snapshot is never confirmed
+again. If the engineering changed, that takes a new acceptance. `--accept` and `--confirm` use the actual date and
+refuse `--today`, which is for checking a record as of a date.
 
 A record file can be edited by anyone who can open it. It is evidence, not proof. Keep it under version control,
 and point `how` at something harder to change.
@@ -159,8 +164,47 @@ and point `how` at something harder to change.
 
 ## The firm's policy file
 
-`policy.json`, beside the job records, holds what does not change from job to job. The gate looks there first, then
-falls back to the one shipped in [`assets/policy.json`](../assets/policy.json).
+The policy file holds what does not change from job to job. The gate looks for it in this order and uses the first
+it finds:
+
+1. `--policy FILE` on the command line.
+2. The file named by the environment variable `RESPONSIBLE_CHARGE_POLICY`.
+3. `policy.json` beside the record.
+4. The public default shipped in [`assets/policy.json`](../assets/policy.json).
+
+Every result names the policy in force: the second line of the printed result (`Policy: name (where it came from)`)
+and `policy` in the JSON result, with its name, source and path.
+
+A policy that was asked for is the policy that runs, or nothing runs. If the file named by `--policy` or by the
+variable is missing, cannot be read, or holds a setting the gate does not know (a misspelt requirement, a level that
+is not `block`, `review`, `advisory` or `off`, a reasoning level that is not on the ladder), the gate stops with exit
+code 1 and says why. It does not fall back to the default. A `policy.json` beside the record that cannot be used
+stops the run the same way. The public default applies only when no policy was asked for and none is beside the
+record, and the result says `default`.
+
+### One policy for the whole firm
+
+Keep one policy file for the firm and point the variable at it. No file is copied into a job folder.
+
+Set it once on each workstation, or in the environment the agent runs in. On macOS or Linux, in the shell profile:
+
+```bash
+export RESPONSIBLE_CHARGE_POLICY="$HOME/oasis/responsible-charge-policy.json"
+```
+
+On Windows, once, in a command prompt:
+
+```bat
+setx RESPONSIBLE_CHARGE_POLICY "%USERPROFILE%\oasis\responsible-charge-policy.json"
+```
+
+Start from [`assets/policy.oasis.example.json`](../assets/policy.oasis.example.json), fill in the firm and its
+engineers, and keep the file under version control with the firm's other standards. Every job then runs under it, and
+every result says so. If the file is moved or damaged, the gate stops instead of running under the public default.
+When the firm's file is in force and a job folder also holds a `policy.json`, the firm's file wins and the result
+says the job's file was not used. To check one job under a different policy, name it with `--policy`.
+
+### What it holds
 
 - `engineers`: each engineer's licenses by state and a line on competence.
 - `firm`: registrations and qualification by state.
@@ -174,12 +218,13 @@ falls back to the one shipped in [`assets/policy.json`](../assets/policy.json).
   the firm from the accepted decisions. `AI-MIN` and `AI-CRITICAL` the two lines above. `AGREEMENT`, `AI-DISCLOSURE`
   and `INDEPENDENT-REVIEW` as named.
 
+- `retention.firmYears`: how long the firm keeps a job. The legal minimum is shown beside it and nothing is deleted
+  when it passes.
+
 [`assets/policy.oasis.example.json`](../assets/policy.oasis.example.json) is Oasis's own configuration as an example:
 own-document production required, high reasoning or an equivalent as the minimum, the highest practical setting
 preferred for critical work. A tool records an equivalent validated workflow as `reasoning.equivalent`, and that it
 ran at the highest practical setting as `reasoning.highestPractical`.
-- `retention.firmYears`: how long the firm keeps a job. The legal minimum is shown beside it and nothing is deleted
-  when it passes.
 
 ## The archive manifest
 

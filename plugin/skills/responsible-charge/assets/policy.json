@@ -1,7 +1,7 @@
 {
   "schema": "responsible-charge-policy/2.0",
   "name": "Default policy",
-  "about": "A firm's own choices, kept once and read on every job. Nothing here is a legal requirement. These defaults are deliberately flexible and name no provider or model. Copy this file, or policy.oasis.example.json, next to your job records as policy.json and edit it. Each requirement takes block, review, advisory or off.",
+  "about": "A firm's own choices, kept once and read on every job. Nothing here is a legal requirement. These defaults are deliberately flexible and name no provider or model. To set your own, copy this file or policy.oasis.example.json, edit it, and keep one copy for the firm: point the environment variable RESPONSIBLE_CHARGE_POLICY at it, name it with --policy, or put it beside one job's record as policy.json. Each requirement takes block, review, advisory or off.",
   "firm": {
     "name": "",
     "registrations": {},

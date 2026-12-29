@@ -1,7 +1,7 @@
 {
   "schema": "responsible-charge-policy/2.0",
   "name": "Oasis Engineering firm policy (example)",
-  "about": "An example of how Oasis configures the protocol. Every line is a firm choice and shows in the gate as firm policy, never as law. Copy it next to your job records as policy.json, fill in the firm and its engineers, and change what does not fit.",
+  "about": "An example of how Oasis configures the protocol. Every line is a firm choice and shows in the gate as firm policy, never as law. Keep one copy for the firm, fill in the firm and its engineers, change what does not fit, and point the environment variable RESPONSIBLE_CHARGE_POLICY at it. Every job then runs under it without copying a file, and every result names it.",
   "firm": {
     "name": "Your Company",
     "registrations": {},

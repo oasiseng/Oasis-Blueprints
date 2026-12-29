@@ -149,9 +149,10 @@ requirements and the site facts without reproducing the protected sheets.
 - One decision and one governing calculation may cover every repeat of a detail, once the conditions are shown to be
   the same. Forty identical connections are one decision.
 - One acceptance may cover a whole group the engineer went through. Nobody clicks once per fastener.
-- An acceptance is tied to a snapshot of what it covered, taken the day it is given. `--accept` records both in one
-  step. The gate never ties an earlier acceptance to the record as it stands later. If a snapshot is missing, the
-  engineer confirms the current state once, for the whole group, and the snapshot is dated to that confirmation.
+- An acceptance is tied to a snapshot of what it covered. `--accept` writes the acceptance and its snapshot in one
+  step, and nothing writes a snapshot afterwards. An approval given this morning is never tied to the record as it
+  stands this afternoon. If a snapshot is missing, the engineer confirms the current state once, for the whole group,
+  and `--confirm` writes that confirmation and its snapshot together.
 - An alternative is recorded where a real one was weighed. A constraint or an approved assembly that leaves one
   answer needs none.
 
@@ -198,7 +199,8 @@ independent professional review.
 This is firm policy. It is not a legal requirement, and an engineer may do competent work with other tools or none.
 [`assets/policy.json`](../assets/policy.json) holds flexible public defaults that name no provider.
 [`assets/policy.oasis.example.json`](../assets/policy.oasis.example.json) shows how Oasis sets it, and each firm sets
-its own.
+its own. Every result names the policy that was in force. A policy file that was asked for and cannot be used stops
+the run: the gate never falls back to the public default without saying so.
 
 | | Public default | Oasis example |
 |---|---|---|
@@ -308,13 +310,13 @@ own path for another engineer's sealed sheets, and the firm's policy leaves it a
 |---|---|---|---|
 | Active license, authorized firm | Law | Law | BLOCK |
 | Seal only documents prepared by you or under your control | Law | Law | BLOCK |
-| Make or approve each decision before implementation | Law | Law | BLOCK |
+| Make or approve each decision before implementation | Law | Law | Not checked directly. The gate cannot see a decision, only the record of one. See the acceptance row |
 | A governing input has the engineer's basis, and a selection has support | Technical requirement. Florida's rule on judging recommendations stands behind it and prescribes no record | Technical requirement | BLOCK, labelled safety |
 | The issued file is not the client's own file | Law | Law | BLOCK |
 | The issued set is produced anew by the firm | Firm policy (Oasis example) | Firm policy (Oasis example) | BLOCK labelled firm under the Oasis example. A question otherwise |
 | Authority to change the design | Law | Law | BLOCK |
 | Successor steps and notice | Law, for sealed work, before sealing | Law, sealed or not, immediately on accepting | BLOCK. A delay in Texas is a question |
-| A record of the acceptance, with its snapshot | Protocol. The rule asks for the decision and sets no form | Protocol. Same | BLOCK, labelled record |
+| A record of the acceptance, with its snapshot | Protocol. The rule asks for the decision and sets no form | Protocol. Same | BLOCK, labelled record, with the rule behind it named |
 | A record of the release authorization | Protocol | Protocol | BLOCK, labelled record |
 | Mark a draft that leaves the firm | Law | Law | BLOCK |
 | Protect client information | Law. How it applies to software is open | Law. Same | REVIEW |
@@ -375,8 +377,9 @@ kit's project file, and building the firm's library of validated templates.
 ```bash
 python scripts/gate.py --new record.json                 # start a record
 python scripts/gate.py record.json --target intake       # the documents are organized
-python scripts/gate.py record.json --fingerprint         # fill in fingerprints, then check for the final decision
+python scripts/gate.py record.json --fingerprint         # fill in file fingerprints, then check for the final decision
 python scripts/gate.py record.json --accept all --how "..."   # record the acceptance the engineer gave, with its snapshot
+python scripts/gate.py record.json --policy firm.json    # check under a named policy file
 python scripts/gate.py record.json --affected I2         # what a change would reopen
 python scripts/gate.py record.json --json                # the result for another program
 ```

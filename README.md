@@ -295,9 +295,11 @@ The drawing skill runs two Python scripts that ship in this repository, on the m
   headless Chromium to save the PDF, run the layout check and write preview images. It installs nothing.
 
 The responsible-charge skill runs one script, `scripts/gate.py`. It reads the job record you name, the files that
-record lists and an optional firm policy file, and prints what is open. It writes a file only when you ask for a new
-record, a converted record or the rules page, and changes a record only to fill in fingerprints or to record an
-acceptance you tell it the engineer gave. It never sends a notice.
+record lists and an optional firm policy file (named on the command line, by the environment variable
+`RESPONSIBLE_CHARGE_POLICY`, or kept beside the record), and prints what is open and which policy was in force. It
+writes a file only when you ask for a new record, a converted record or the rules page, and changes a record only to
+fill in file fingerprints or to record an acceptance or a confirmation you tell it the engineer gave. It never sends a
+notice.
 
 These two skills send nothing and fetch nothing: no network calls, no credentials, no hooks, no MCP servers
 and no telemetry. The video skill is different in one way: its one-time setup installs six Python packages from

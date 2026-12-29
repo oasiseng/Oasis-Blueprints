@@ -98,7 +98,9 @@ The responsible-charge skill has two generated parts. `skills/responsible-charge
 `assets/rules.json` by `python skills/responsible-charge/scripts/gate.py --rules skills/responsible-charge/references/rules.md`.
 `assets/examples/` and `references/examples.md` are written by `python scripts/build_rc_examples.py`. Run both after
 changing the rules, the gate or the examples, then `python scripts/build_plugin.py`. In `rules.json`, only a statute, a
-rule, an adopted code or a contract may be set to `block`, and every rule carries the date you read its source.
+rule, an adopted code or a contract may be set to `block` or `record`, and every rule carries the date you read its
+source. Use `record` for an obligation the gate can only see through the job record, such as the engineer's own
+decision: the gate then stops on the missing record, labels the stop record, and names the rule beside it.
 
 For ClawHub (the OpenClaw skill registry), `clawhub/oasis-blueprints/` is the drawing skill ready to publish or import
 from GitHub. It is built by `python scripts/build_clawhub.py`; run it after changing the drawing skill or a library, and

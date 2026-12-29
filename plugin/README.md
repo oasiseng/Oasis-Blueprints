@@ -59,9 +59,11 @@ or a video. All scripts are readable Python and JavaScript in this folder.
 
 **Responsible charge skill (`responsible-charge`)**
 
-- `scripts/gate.py` reads the job record you name, the files that record lists and an optional firm policy file, and
-  prints what is open. It writes a new record, a converted record or the rules page only when you ask for one, and
-  changes a record only to fill in fingerprints or to record an acceptance you tell it the engineer gave. It drafts a
+- `scripts/gate.py` reads the job record you name, the files that record lists and an optional firm policy file
+  (named on the command line, by the environment variable `RESPONSIBLE_CHARGE_POLICY`, or kept beside the record), and
+  prints what is open and which policy was in force. It writes a new record, a converted record or the rules page only
+  when you ask for one, and changes a record only to fill in file fingerprints or to record an acceptance or a
+  confirmation you tell it the engineer gave. It drafts a
   notice to an earlier engineer and never sends one. Python
   standard library only, no network requests.
 

@@ -1,7 +1,7 @@
 ---
 name: oasis-blueprints
 description: Create or revise construction drawing sheets as self-contained HTML and scaled PDFs, with plans, sections, details, title blocks, and tracked open items. Use for HTML drawing sets and permit-sheet drafting; not for structural design calculations or native CAD/DWG editing.
-version: 0.4.0
+version: 0.5.0
 homepage: https://docs.oasisengineering.com
 metadata:
   {

@@ -247,10 +247,10 @@
    "effective": "Amended 6-15-26",
    "appliesWhen": "Decisions that could affect public health, safety or welfare.",
    "means": "The engineer personally makes the engineering decisions, or reviews and approves proposed decisions before they are implemented, including considering alternatives, wherever public health, safety or welfare could be affected.",
-   "evidence": "A professional acceptance that covers each decision and is current at release. The rule asks for the decision or approval itself. The form of the record is this protocol's.",
-   "enforcement": "block",
+   "evidence": "A professional acceptance on record that covers each decision and is current at release. The rule asks for the decision or approval itself and sets no form for it. The gate cannot see the decision. It stops when the record of it is missing, and labels that stop record, with this rule named beside it.",
+   "enforcement": "record",
    "exceptions": "The rule lets someone else propose a decision. It does not require the engineer to have originated it.",
-   "gate": "ACCEPT, STALE",
+   "gate": "ACCEPT and STALE, as record",
    "limits": "The rule does not define implementation. This protocol reads it as release for permit or construction, not the drawing of a draft."
   },
   {
@@ -706,10 +706,10 @@
    "effective": "Board handbook effective December 10, 2026",
    "appliesWhen": "Every engineering decision.",
    "means": "Direct supervision means control over the work and detailed professional knowledge of it. The engineer makes the decisions, or reviews and approves proposed decisions before they are implemented, in person or by communication device. Responsible charge means the same thing.",
-   "evidence": "A professional acceptance that covers each decision and is current at release. The rule asks for the decision or approval itself. The form of the record is this protocol's.",
-   "enforcement": "block",
+   "evidence": "A professional acceptance on record that covers each decision and is current at release. The rule asks for the decision or approval itself and sets no form for it. The gate cannot see the decision. It stops when the record of it is missing, and labels that stop record, with this rule named beside it.",
+   "enforcement": "record",
    "exceptions": "A proposed decision may come from someone else.",
-   "gate": "ACCEPT, STALE",
+   "gate": "ACCEPT and STALE, as record",
    "limits": ""
   },
   {
@@ -978,10 +978,10 @@
    "effective": "Code of State Regulations, edition of 7/31/26; amendment filed Feb. 17, 2026, effective Aug. 30, 2026",
    "appliesWhen": "Sealed documents.",
    "means": "The engineer gives the initial design direction, supervises each step of preparation, and has input before the documents are finished.",
-   "evidence": "A professional acceptance that covers each decision and is current at release. The rule asks for the decision or approval itself. The form of the record is this protocol's.",
-   "enforcement": "block",
+   "evidence": "A professional acceptance on record that covers each decision and is current at release. The rule asks for the decision or approval itself and sets no form for it. The gate cannot see the decision. It stops when the record of it is missing, and labels that stop record, with this rule named beside it.",
+   "enforcement": "record",
    "exceptions": "",
-   "gate": "ACCEPT, DOC-SOURCE",
+   "gate": "ACCEPT and STALE, as record. DOC-SOURCE, as a question",
    "limits": "Initial design direction is read here as direction of the engineer's own documents. A set that was complete before the engineer was engaged does not fit this text."
   },
   {
@@ -1115,9 +1115,9 @@
    "appliesWhen": "",
    "means": "Supervision and control means setting the nature of the work, directing and guiding its preparation, approving it and answering for it.",
    "evidence": "",
-   "enforcement": "block",
+   "enforcement": "record",
    "exceptions": "",
-   "gate": "ACCEPT",
+   "gate": "ACCEPT and STALE, as record",
    "limits": "Carried over from version 0.1 of this file. Not opened again for 2.0."
   },
   {

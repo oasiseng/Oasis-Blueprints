@@ -59,8 +59,10 @@ python scripts/gate.py --new /path/to/job/record.json        # add --type review
 - Extract what it proposes: each member, connection, footing and load, as `proposed` values.
 - Ask only what the files do not answer, in one round. Usual questions: who prepared a document of unknown origin,
   whether another engineer was involved, what a plan license allows.
-- If the firm keeps a `policy.json`, the engineer's license, the firm's registration and the approved tools come from
-  there. Do not ask again.
+- If the firm keeps a policy file, the engineer's license, the firm's registration and the approved tools come from
+  there. Do not ask again. Every result names the policy in force on its second line. If the gate stops because a
+  policy file that was asked for is missing or invalid, tell the engineer. Do not rerun without it: the default policy
+  is not the firm's.
 
 ```bash
 python scripts/gate.py /path/to/job/record.json --fingerprint --target intake
@@ -97,9 +99,17 @@ python scripts/gate.py /path/to/job/record.json --accept all --how "The engineer
 python scripts/gate.py /path/to/job/record.json
 ```
 
-That writes the approval and a snapshot of what it covered. The snapshot is what lets the gate see a later change. If
-an approval is on file with no snapshot and was not given today, do not try to fix it yourself: ask the engineer to
-confirm the record as it stands, record that under the approval's `confirmed`, and run `--fingerprint` the same day.
+That writes the approval and a snapshot of what it covered, together. The snapshot is what lets the gate see a later
+change, and nothing else writes one: `--fingerprint` fills in file fingerprints only, whatever the date on the
+approval. If an approval is on file with no snapshot, do not try to fix it yourself. Show the engineer the record as it
+stands, and when the engineer confirms it, record that in one step:
+
+```bash
+python scripts/gate.py /path/to/job/record.json --confirm all --how "The engineer's reply of today confirming the record as it stands."
+```
+
+A missing acceptance shows as a `record` stop with the rule behind it named. Say it that way: the record of the
+engineer's decision is missing. Do not say the engineer broke a rule.
 
 An assumption you made is an open question for the engineer, not a decision.
 
@@ -148,7 +158,7 @@ record keeping. Never tell the engineer that the law requires something the gate
 | [references/examples.md](references/examples.md) | Ten worked jobs |
 | [assets/rules.json](assets/rules.json) | The rules as data. The gate and the rules page both read it |
 | [assets/policy.json](assets/policy.json) | Flexible default policy: checking by risk, AI capability, a firm's own requirements. Names no provider |
-| [assets/policy.oasis.example.json](assets/policy.oasis.example.json) | Oasis's configuration as an example. Copy it beside the job records as `policy.json` |
+| [assets/policy.oasis.example.json](assets/policy.oasis.example.json) | Oasis's configuration as an example. Keep one copy for the firm and point `RESPONSIBLE_CHARGE_POLICY` at it. See [The firm's policy file](references/record.md#the-firms-policy-file) |
 | [assets/record.template.json](assets/record.template.json) | A blank record |
 | [assets/examples/](assets/examples/index.json) | The example records and what the gate says about each |
 | [scripts/gate.py](scripts/gate.py) | The gate. Python standard library only, no network |

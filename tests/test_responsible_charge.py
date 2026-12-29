@@ -9,7 +9,7 @@ Version 0.1 tests that enforced a rule nobody could cite were rewritten, not kep
 
 Run from the repository root: python -m unittest tests.test_responsible_charge -v
 """
-import datetime, json, re, shutil, subprocess, sys, tempfile, unittest
+import datetime, inspect, json, os, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,10 +28,14 @@ sys.path.insert(0, str(GATE.parent))
 import gate as module  # noqa: E402
 
 
-def run(*args, today=TODAY, script=GATE):
+def run(*args, today=TODAY, script=GATE, central=None, split=False):
+    """Run the gate. `central` sets the firm-wide policy variable; a developer's own setting never reaches a test."""
+    env = {k: v for k, v in os.environ.items() if k != module.POLICY_ENV}
+    if central:
+        env[module.POLICY_ENV] = str(central)
     r = subprocess.run([sys.executable, str(script), *map(str, args), *(["--today", today] if today else [])],
-                       capture_output=True, text=True, encoding="utf-8")
-    return r.returncode, r.stdout + r.stderr
+                       capture_output=True, text=True, encoding="utf-8", env=env)
+    return (r.returncode, r.stdout, r.stderr) if split else (r.returncode, r.stdout + r.stderr)
 
 
 class Job(unittest.TestCase):
@@ -461,7 +465,7 @@ class WhatMustBeCaught(Job):
                 self.item("A1").update(change)
                 f = self.caught("APPROVAL", origin="record")
                 self.assertIn(said, f["what"])
-                self.caught("ACCEPT", origin="law")
+                self.caught("ACCEPT", origin="record")
 
     def test_a_fabricated_acceptance_is_never_fingerprinted(self):
         self.item("A1").update(by="AI assistant")
@@ -475,14 +479,15 @@ class WhatMustBeCaught(Job):
 
     def test_decisions_nobody_accepted(self):
         self.r["approvals"] = []
-        f = self.caught("ACCEPT", origin="law")
+        f = self.caught("ACCEPT", origin="record")
         self.assertIn("18.011(1)(a)1.", f["authority"])
         self.assertIn("DOC1", f["scope"])
         self.passes("engineering")
 
     def test_a_change_after_acceptance_reopens_what_rests_on_it(self):
         self.item("I2")["value"] = "A higher wind speed after the map was corrected."
-        f = self.caught("STALE", origin="law")
+        f = self.caught("STALE", origin="record")
+        self.assertIn("18.011(1)(a)1.", f["authority"])
         self.assertIn("I2 changed after A1", f["what"])
         self.assertEqual(sorted(i for i in f["scope"] if i[0] in "ID" and not i.startswith("DOC")), ["D1", "D2", "D3", "D4", "D5", "I2"])
 
@@ -660,7 +665,7 @@ class LawGuidanceAndPolicy(Job):
                 self.assertIn(x["jurisdiction"], places)
                 self.assertIn(x["requirement"], RULES["requirements"])
                 self.assertIn(x["authority"], self.KINDS)
-                self.assertIn(x["enforcement"], ("block", "review", "advisory", "info"))
+                self.assertIn(x["enforcement"], ("block", "record", "review", "advisory", "info"))
                 self.assertTrue(x["url"].startswith("https://"), x["url"])
                 self.assertTrue(x["cite"].strip() and x["means"].strip())
                 datetime.date.fromisoformat(x["verified"])
@@ -669,9 +674,19 @@ class LawGuidanceAndPolicy(Job):
 
     def test_only_binding_authority_may_stop_the_gate(self):
         for x in RULES["rules"]:
-            if x["enforcement"] == "block":
+            if x["enforcement"] in ("block", "record"):
                 self.assertTrue(RULES["authorityTypes"][x["authority"]]["binding"], x["id"])
         self.assertFalse([x["id"] for x in RULES["rules"] if x["jurisdiction"] == "US" and x["enforcement"] != "advisory"], "national guidance is advice everywhere")
+
+    def test_an_obligation_the_gate_can_only_see_through_the_record_is_marked_that_way(self):
+        """Deciding or approving is the law's. The gate sees the record of it, so those rules read 'Stops as record', never 'Stops as law'."""
+        decide = [x for x in RULES["rules"] if x["requirement"] == "decideFirst" and RULES["authorityTypes"][x["authority"]]["binding"]]
+        self.assertEqual(sorted(x["id"] for x in decide), ["FL-DECIDE", "MO-DECIDE", "OR-DECIDE", "TX-DECIDE"])
+        self.assertEqual({x["enforcement"] for x in decide}, {"record"})
+        page = (SKILL / "references" / "rules.md").read_text(encoding="utf-8")
+        for x in decide:
+            row = next(line for line in page.splitlines() if line.startswith("| `%s` |" % x["id"]))
+            self.assertTrue(row.rstrip().endswith("| Stops as record |"), row[-60:])
 
     def test_guidance_marked_as_law_is_turned_back_into_advice(self):
         copy_ = Path(self.temp.name) / "skill"
@@ -800,44 +815,115 @@ class ApprovalSnapshots(Job):
     def after(self):
         return json.loads(self.path.read_text(encoding="utf-8"))["approvals"]
 
+    HOW = "The engineer's reply confirming the record as it stands, kept with the job."
+
     def test_fingerprint_never_ties_an_earlier_acceptance_to_the_record_as_it_stands(self):
         self.forget()
         self.item("I2")["value"] = "A higher wind speed, entered after the acceptance."
         code, out = self.text("--fingerprint", today=None)
-        self.assertIn("No snapshot taken for A1", out)
+        self.assertIn("No snapshot for A1. --fingerprint never takes one", out)
         self.assertNotIn("seen", self.after()[0])
         code, out = self.text("--fingerprint", today=self.item("A1")["date"])      # pretending it is still that day does not work either
-        self.assertIn("--today is for checking only", out)
         self.assertNotIn("seen", self.after()[0])
         f = self.caught("APPROVAL-SEEN", origin="record")
         self.assertIn("dated 2026-11-10, has no snapshot", f["what"])
-        self.assertIn("confirm the record as it stands now", f["fix"])
-        self.assertNotIn("ACCEPT", self.codes(self.report()), "one finding, with the way to establish it, not a second one that reads as a breach of the law")
+        self.assertIn("--confirm A1", f["fix"])
+        self.assertNotIn("ACCEPT", self.codes(self.report()), "one finding, with the way to establish it, not a second one")
 
-    def test_the_engineers_confirmation_of_the_current_state_establishes_it(self):
+    def test_an_approval_from_this_morning_gets_no_snapshot_of_this_afternoons_record(self):
+        """The same-day case. An approval dated today and a changed record: --fingerprint must not join the two."""
+        self.forget()
+        self.item("A1")["date"] = REAL
+        self.item("I2")["value"] = "A higher wind speed, entered after the engineer's approval this morning."
+        code, out = self.text("--fingerprint", today=None)
+        self.assertIn("No snapshot for A1", out)
+        a = self.after()[0]
+        self.assertNotIn("seen", a)
+        self.assertNotIn("snapshot", a)
+        f = self.caught("APPROVAL-SEEN", origin="record", today=None)
+        self.assertIn("--confirm A1", f["fix"])
+        self.assertNotIn("Run --fingerprint", f["fix"])
+
+    def test_a_confirmation_typed_into_the_record_takes_no_snapshot_either(self):
+        self.forget()
+        self.item("A1")["confirmed"] = {"date": REAL, "how": self.HOW}
+        self.item("I2")["value"] = "Changed after the confirmation was typed in."
+        self.text("--fingerprint", today=None)
+        self.assertNotIn("seen", self.after()[0], "a confirmation and its snapshot are written together or not at all")
+        self.caught("APPROVAL-SEEN", origin="record", today=None)
+
+    def test_fingerprint_writes_file_fingerprints_and_nothing_else(self):
+        source = inspect.getsource(module.Gate.fingerprint)
+        self.assertNotIn('["seen"]', source)
+        self.assertNotIn('["snapshot"]', source)
+        self.assertNotIn("approvals", source.split('"""')[2], "the function does not look at approvals at all")
+        writers = [name for name, fn in inspect.getmembers(module.Gate, inspect.isfunction) if re.search(r'\["snapshot"\]\s*=|"snapshot":\s*\{', inspect.getsource(fn))]
+        self.assertEqual(sorted(writers), ["accept", "confirm"], "a snapshot is written only with the acceptance or the confirmation it belongs to")
+
+    def test_confirm_records_the_confirmation_and_its_snapshot_in_one_step(self):
         self.forget()
         self.item("I2")["value"] = "A higher wind speed, entered after the acceptance."
-        self.item("A1")["confirmed"] = {"date": "2026-11-12", "how": "A note from last month."}
-        self.text("--fingerprint", today=None)
-        self.assertNotIn("seen", self.after()[0], "a confirmation from another day says nothing about today's record")
-        self.item("A1")["confirmed"] = {"date": REAL, "how": "The engineer's reply today confirming the record as it stands, kept with the job."}
-        self.text("--fingerprint", today=None)
+        self.save()
+        code, out = run(self.path, "--confirm", "A1", "--how", self.HOW, today=None)
+        self.assertEqual(code, 0, out)
+        self.assertIn("Confirmed A1 as the record stands on %s" % REAL, out)
+        self.assertIn("It did not witness it", out)
         a = self.after()[0]
         self.assertEqual(a["snapshot"], {"taken": REAL, "basis": "confirmation"})
+        self.assertEqual(a["confirmed"], {"date": REAL, "how": self.HOW})
         self.assertEqual(a["date"], "2026-11-10", "the acceptance keeps its own date")
         self.assertGreaterEqual(len(a["seen"]), 11, "one confirmation covers the whole group")
         self.r = json.loads(self.path.read_text(encoding="utf-8"))
         data = self.report(today=None)
-        self.assertNotIn("APPROVAL-SEEN", self.codes(data))
-        self.assertNotIn("ACCEPT", self.codes(data))
+        self.assertFalse({"APPROVAL-SEEN", "ACCEPT", "STALE"} & set(self.codes(data)))
         self.assertIn("APPROVAL-CONFIRMED", self.codes(data, "INFO"))
         self.assertEqual(data["items"]["D2"], "accepted")
+        self.item("I2")["value"] = "Changed again, after the confirmation."
+        self.caught("STALE", origin="record", today=None)
 
-    def test_a_snapshot_taken_the_same_day_needs_nothing_more(self):
+    def test_one_confirmation_covers_every_approval_that_is_waiting(self):
+        a1 = self.item("A1")
         self.forget()
-        self.item("A1")["date"] = REAL
-        self.text("--fingerprint", today=None)
-        self.assertEqual(self.after()[0]["snapshot"], {"taken": REAL, "basis": "acceptance"})
+        a1["covers"] = ["I1", "I2", "I3", "I4", "I5", "I6"]
+        self.r["approvals"].insert(1, {"id": "A1b", "type": "acceptance", "by": ENGINEER, "date": REAL, "how": "The engineer's note this morning.",
+                                       "covers": ["D1", "D2", "D3", "D4", "D5"]})
+        self.save()
+        code, out = run(self.path, "--confirm", "all", "--how", self.HOW, today=None)
+        self.assertEqual(code, 0, out)
+        self.assertIn("Confirmed A1, A1b", out)
+        self.r = json.loads(self.path.read_text(encoding="utf-8"))
+        self.assertFalse({"APPROVAL-SEEN", "ACCEPT"} & set(self.codes(self.report(today=None))))
+        self.assertIn("Nothing is waiting", run(self.path, "--confirm", "all", "--how", self.HOW, today=None)[1])
+
+    def test_confirm_refuses_what_it_cannot_stand_behind(self):
+        self.forget()
+        self.save()
+        before = self.path.read_bytes()
+        for args, said in ((("--confirm", "all"), "--how"),
+                           (("--confirm", "all", "--how", self.HOW, "--today", "2026-11-10"), "actual date"),
+                           (("--confirm", "A9", "--how", self.HOW), "No approval on file with this id: A9"),
+                           (("--confirm", "A2", "--how", self.HOW), "A2 already has its snapshot"),
+                           (("--accept", "all", "--confirm", "all", "--how", self.HOW), "one at a time")):
+            with self.subTest(args=args):
+                code, out = run(self.path, *args, today=None)
+                self.assertNotEqual(code, 0, out)
+                self.assertIn(said, out)
+                self.assertEqual(self.path.read_bytes(), before, "a refused confirmation writes nothing")
+        self.item("A1")["by"] = "AI assistant"
+        self.save()
+        code, out = run(self.path, "--confirm", "A1", "--how", self.HOW, today=None)
+        self.assertIn("A1 cannot be confirmed: it is given in the name of a tool", out)
+        self.assertNotIn("seen", self.after()[0])
+
+    def test_a_fresh_acceptance_supersedes_an_approval_that_never_got_a_snapshot(self):
+        self.forget()
+        self.save()
+        code, out = run(self.path, "--accept", "all", "--how", "The engineer's message accepting the basis and D1 to D5 as they stand, kept with the job.", today=None)
+        self.assertEqual(code, 0, out)
+        self.r = json.loads(self.path.read_text(encoding="utf-8"))
+        data = self.report(today=None)
+        self.assertFalse({"APPROVAL-SEEN", "ACCEPT"} & set(self.codes(data)), "the documented remedy clears the stop")
+        self.assertIn("APPROVAL-SUPERSEDED", self.codes(data, "INFO"))
 
     def test_accept_records_a_group_and_its_snapshot_in_one_step(self):
         self.r["approvals"] = []
@@ -886,16 +972,21 @@ class ApprovalSnapshots(Job):
         self.item("A1")["snapshot"] = {"taken": "2026-11-25", "basis": "confirmation"}
         self.caught("APPROVAL-SEEN", origin="record")
 
-    def test_an_acceptance_given_today_is_told_to_fingerprint_today(self):
-        self.forget()
-        self.item("A1")["date"] = TODAY
-        self.assertEqual(self.caught("APPROVAL-SEEN", origin="record")["fix"], "Run --fingerprint today.")
+    def test_the_way_out_is_the_same_whatever_the_date_on_the_approval(self):
+        fixes = []
+        for date in ("2026-11-10", TODAY):
+            self.use(self.example)
+            self.forget()
+            self.item("A1")["date"] = date
+            fixes.append(self.caught("APPROVAL-SEEN", origin="record")["fix"])
+        self.assertEqual(fixes[0], fixes[1])
+        self.assertNotIn("--fingerprint", fixes[0])
 
 
 # ------------------------------------------------------------------ the law, and one firm's way of meeting it
 
 class TheLawAndTheFirmsMethod(Job):
-    EXPLICIT = {"E-LICENSE", "E-FIRM", "E-TYPE", "E-AUTHORITY", "E-CONTACT", "ACCEPT", "STALE", "PRIOR-NOTICE", "PRIOR-TITLE", "PRIOR-OTHER",
+    EXPLICIT = {"E-LICENSE", "E-FIRM", "E-TYPE", "E-AUTHORITY", "E-CONTACT", "PRIOR-NOTICE", "PRIOR-TITLE", "PRIOR-OTHER",
                 "DOC-PRELIM", "DOC-SOURCE", "DATA"}
 
     def oasis(self):
@@ -958,10 +1049,34 @@ class TheLawAndTheFirmsMethod(Job):
         f = self.caught("DEC-SUPPORT", origin="safety")
         self.assertIn("No rule prescribes how it is recorded", f["authority"])
 
-    def test_an_acceptance_is_the_laws_and_its_form_is_the_protocols(self):
+    def test_a_missing_acceptance_record_stops_as_record_and_names_the_law_behind_it(self):
+        """The obligation to decide is the law's. What the gate can see is that the record of it is missing."""
+        for state, cite in (("FL", "61G15-18.011(1)(a)1."), ("TX", "131.2(12)"), ("MO", "13.010(4)(B)")):
+            with self.subTest(state=state):
+                self.use(self.example)
+                self.r["project"]["state"] = state
+                self.r["approvals"] = []
+                data = self.report()
+                f = next(x for x in data["findings"] if x["code"] == "ACCEPT")
+                self.assertEqual((f["level"], f["origin"]), ("BLOCK", "record"))
+                self.assertIn("No rule prescribes its form", f["authority"])
+                self.assertIn("The obligation behind it:", f["authority"])
+                self.assertIn(cite, f["authority"])
+                self.assertIn("The gate does not say the engineer has not decided", f["why"])
+                self.assertIn("No professional acceptance is on record", f["what"])
+        self.use(self.example)
+        self.item("I2")["value"] = "A higher wind speed after the map was corrected."
+        f = self.caught("STALE", origin="record")
+        self.assertIn("The obligation behind it:", f["authority"])
+        self.assertIn("no acceptance is on record for it as it stands", f["why"])
+
+    def test_a_missing_acceptance_record_cites_no_law_where_none_is_on_file(self):
+        self.r["project"]["state"] = "WY"
         self.r["approvals"] = []
-        f = self.caught("ACCEPT", origin="law")
-        self.assertIn("sets no form for it", f["why"])
+        f = next(x for x in self.report()["findings"] if x["code"] == "ACCEPT")
+        self.assertEqual((f["level"], f["origin"]), ("BLOCK", "record"))
+        self.assertNotIn("Rule:", f["authority"])
+        self.assertNotIn("Statute:", f["authority"])
 
     def test_every_example_reads_the_same_under_the_oasis_policy(self):
         for e in INDEX["examples"]:
@@ -969,6 +1084,132 @@ class TheLawAndTheFirmsMethod(Job):
                 code, out = run(EXAMPLES / e["record"], "--target", e["target"], "--json", "--policy", OASIS, today=INDEX["today"])
                 data = json.loads(out)
                 self.assertEqual(data["ready"], e["ready"], [(f["level"], f["code"]) for f in data["findings"] if f["level"] != "INFO"])
+
+
+# ------------------------------------------------------------------ which policy is in force
+
+class PolicyIntegrity(Job):
+    """A policy that was asked for is the policy that runs, or nothing runs. The result always names the one in force."""
+
+    def write(self, name, value):
+        path = self.folder / name
+        path.write_text(value if isinstance(value, str) else json.dumps(value), encoding="utf-8")
+        return path
+
+    def edited_copy(self):
+        self.item("DOC1")["derivedFrom"] = "S1"
+        self.save()
+
+    def refused(self, said, *args, central=None):
+        before = self.path.read_bytes()
+        code, out, err = run(self.path, *args, central=central, split=True)
+        self.assertEqual(code, 1, out + err)
+        self.assertEqual(out, "", "no result is printed under a policy that was not the one asked for")
+        self.assertIn(said, err)
+        self.assertIn("Nothing was checked", err)
+        self.assertNotIn("Traceback", err)
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_a_named_policy_that_is_missing_stops_the_run(self):
+        self.edited_copy()
+        missing = self.folder / "firm-policy.json"
+        for extra in ((), ("--json",), ("--fingerprint",), ("--manifest",), ("--affected", "I2"), ("--accept", "all", "--how", "A message.")):
+            with self.subTest(extra=extra):
+                self.refused("is not there", "--policy", missing, *extra)
+        self.assertIn("does not fall back to the default policy", run(self.path, "--policy", missing)[1])
+
+    def test_a_named_policy_that_cannot_be_read_or_used_stops_the_run(self):
+        good = json.loads(OASIS.read_text(encoding="utf-8"))
+        cases = (("{ not json", "cannot be read"),
+                 ([1, 2], "it is not a JSON object"),
+                 (dict(good, schema="responsible-charge-policy/1.0"), "its schema is"),
+                 (dict(good, requirements="strict"), "\"requirements\" has to be an object"),
+                 (dict(good, requirements={"OWN-DOCUMENT": "block"}), "which is not one of the firm's requirements"),
+                 (dict(good, requirements={"OWN-DOCUMENTS": "blok"}), "requirements.OWN-DOCUMENTS is \"blok\""),
+                 (dict(good, verification={"critical": "always"}), "verification.critical is \"always\""),
+                 (dict(good, ai=dict(good["ai"], minimumReasoning="very high")), "ai.minimumReasoning is \"very high\""),
+                 (dict(good, ai=dict(good["ai"], critical="best")), "ai.critical is \"best\""))
+        for content, said in cases:
+            with self.subTest(said=said):
+                self.refused(said, "--policy", self.write("firm-policy.json", content))
+                self.refused(said, central=self.write("firm-policy.json", content))
+
+    def test_a_directory_is_not_a_policy_file(self):
+        self.refused("is not there", "--policy", self.folder)
+
+    def test_with_no_policy_asked_for_the_public_default_runs_and_is_named(self):
+        self.edited_copy()
+        data = self.report()
+        self.assertEqual(data["policy"]["name"], "Default policy")
+        self.assertEqual(data["policy"]["source"], "default")
+        self.assertEqual(Path(data["policy"]["path"]).resolve(), (SKILL / "assets" / "policy.json").resolve())
+        self.assertNotIn("OWN-DOCUMENTS", self.codes(data), "the firm's own-documents rule is off in the public default")
+        self.assertIn("\nPolicy: Default policy (default)\n", self.text()[1])
+
+    def test_the_named_policy_is_the_one_in_force_and_the_result_says_so(self):
+        self.edited_copy()
+        data = self.report("final", "--policy", OASIS)
+        self.assertEqual((data["policy"]["name"], data["policy"]["source"]), ("Oasis Engineering firm policy (example)", "--policy"))
+        self.assertIn("OWN-DOCUMENTS", self.codes(data))
+        self.assertIn("Policy: Oasis Engineering firm policy (example) (--policy)", self.text("--policy", OASIS)[1])
+
+    def test_one_central_setting_covers_every_job_without_copying_a_file(self):
+        """Oasis's workflow: the firm's file lives in one place and RESPONSIBLE_CHARGE_POLICY points at it."""
+        firm = Path(self.temp.name) / "oasis-policy.json"
+        shutil.copyfile(OASIS, firm)
+        for example in ("a-perfect-owner-design", "b-partly-correct-design"):
+            with self.subTest(example=example):
+                self.use(example)
+                self.assertFalse((self.folder / "policy.json").exists())
+                self.save()
+                code, out = run(self.path, "--json", central=firm)
+                data = json.loads(out)
+                self.assertEqual((data["policy"]["name"], data["policy"]["source"]), ("Oasis Engineering firm policy (example)", module.POLICY_ENV))
+                self.assertEqual(Path(data["policy"]["path"]), firm.resolve())
+        self.use("a-perfect-owner-design")
+        self.edited_copy()
+        code, out = run(self.path, "--json", central=firm)
+        hit = next(f for f in json.loads(out)["findings"] if f["code"] == "OWN-DOCUMENTS")
+        self.assertEqual((hit["level"], hit["origin"]), ("BLOCK", "firm"))
+        self.refused("is not there", central=Path(self.temp.name) / "moved-away.json")
+
+    def test_the_order_is_flag_then_central_then_beside_the_record_then_default(self):
+        mine = self.write("policy.json", {"schema": "responsible-charge-policy/2.0", "name": "Job policy"})
+        firm = Path(self.temp.name) / "firm.json"
+        firm.write_text(json.dumps({"name": "Firm policy"}), encoding="utf-8")
+        other = Path(self.temp.name) / "other.json"
+        other.write_text(json.dumps({"name": "Other policy"}), encoding="utf-8")
+        self.save()
+        for args, central, name, source in ((("--policy", other), firm, "Other policy", "--policy"), ((), firm, "Firm policy", module.POLICY_ENV),
+                                            ((), None, "Job policy", "policy.json beside the record")):
+            with self.subTest(name=name):
+                using = json.loads(run(self.path, "--json", *args, central=central)[1])["policy"]
+                self.assertEqual((using["name"], using["source"]), (name, source))
+                self.assertEqual("setAside" in using, name != "Job policy", "a job file that was passed over is named, never silently dropped")
+        self.assertIn("The policy.json beside the record was not used.", run(self.path, central=firm)[1])
+        mine.unlink()
+        self.assertEqual(json.loads(run(self.path, "--json")[1])["policy"]["source"], "default")
+
+    def test_a_broken_policy_beside_the_record_is_not_skipped(self):
+        self.write("policy.json", "{ not json")
+        self.refused("cannot be read")
+        self.write("policy.json", {"requirements": {"VERIFY": "sometimes"}})
+        self.refused("requirements.VERIFY is \"sometimes\"")
+
+    def test_a_policy_without_a_name_is_shown_by_its_file(self):
+        self.save()
+        using = json.loads(run(self.path, "--json", "--policy", self.write("firm-policy.json", {}))[1])["policy"]
+        self.assertEqual(using["name"], "unnamed (firm-policy.json)")
+
+    def test_both_shipped_policies_are_valid(self):
+        for path in (SKILL / "assets" / "policy.json", OASIS):
+            self.assertEqual(module.policy_fault(json.loads(path.read_text(encoding="utf-8"))), "", path.name)
+            self.assertEqual(set(json.loads(path.read_text(encoding="utf-8"))["requirements"]), set(module.FIRM_CODES))
+
+    def test_every_firm_requirement_in_the_gate_is_one_a_policy_can_name(self):
+        source = GATE.read_text(encoding="utf-8")
+        used = set(re.findall(r'self\.firm(?:_add)?\(\s*"([A-Z-]+)"', source))
+        self.assertEqual(used, set(module.FIRM_CODES))
 
 
 # ------------------------------------------------------------------ the AI quality policy: public defaults and the Oasis example
