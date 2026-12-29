@@ -87,6 +87,20 @@ LITE_NOTE = ("> This reference comes from the full Oasis Blueprints edition. The
              "Use it here for the format of the project file.\n\n")
 
 
+LITE_SAMPLES = ("deck", "sunroom")   # the samples directory-edition/SKILL.md names
+
+
+def compact(data, depth=0):
+    """JSON with one entry per line for the first two levels and no other white space. The directory limits the text in
+    an edition from an organization that is not Verified, and indentation was a sixth of it."""
+    if depth < 2 and data and isinstance(data, (dict, list)):
+        if isinstance(data, dict):
+            rows = [json.dumps(k, ensure_ascii=False) + ":" + compact(v, depth + 1) for k, v in data.items()]
+            return "{\n" + ",\n".join(rows) + "\n}"
+        return "[\n" + ",\n".join(compact(v, depth + 1) for v in data) + "\n]"
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
 def build_lite(dest):
     """The directory edition for an organization that is not Verified: Markdown, JSON and the icon only.
     dest/plugin is the plugin folder; dest itself is the root of the branch the directory tracks."""
@@ -94,7 +108,9 @@ def build_lite(dest):
     skill = plugin / "skills" / "oasis-blueprints"
     def put(source, target, prefix=""):
         target.parent.mkdir(parents=True, exist_ok=True)
-        if prefix:
+        if target.suffix == ".json":
+            target.write_text(compact(json.loads((ROOT / source).read_text(encoding="utf-8"))) + "\n", encoding="utf-8")
+        elif prefix:
             target.write_text(prefix + (ROOT / source).read_text(encoding="utf-8"), encoding="utf-8")
         else:
             shutil.copyfile(ROOT / source, target)
@@ -105,6 +121,12 @@ def build_lite(dest):
     put("plugin/.claude-plugin/icon.png", plugin / ".claude-plugin" / "icon.png")
     put("skills/oasis-blueprints/references/sheet-standard.md", skill / "references" / "sheet-standard.md")
     text = (ROOT / "skills/oasis-blueprints/references/project-file.md").read_text(encoding="utf-8")
+    # the edition leaves out this sample and its reference page, so it does not point to them
+    for gone, instead in ((", `assets/samples/manufactured-home/project.json`", ""),
+                          ("[manufactured-home.md](manufactured-home.md)", "`manufactured-home.md` in the full edition")):
+        if gone not in text:
+            raise SystemExit("project-file.md no longer says %r: update build_lite" % gone)
+        text = text.replace(gone, instead)
     head, _, rest = text.partition("\n")
     (skill / "references" / "project-file.md").write_text(head + "\n\n" + LITE_NOTE + rest.lstrip("\n"), encoding="utf-8")
     put("skills/oasis-blueprints/assets/brand.example.json", skill / "assets" / "brand.example.json")
@@ -113,7 +135,9 @@ def build_lite(dest):
         if source.suffix != ".json" or any(part.startswith(".") for part in source.parts):
             continue
         if rel is None:
-            put(source, skill / "assets" / "samples" / source.relative_to("skills/oasis-blueprints/assets/samples"))
+            sample = source.relative_to("skills/oasis-blueprints/assets/samples")
+            if sample.parts[0] in LITE_SAMPLES:
+                put(source, skill / "assets" / "samples" / sample)
         elif rel.parts[0] == "details" and source.name != "index.json":
             continue                                     # the detail drawings need the kit; the index is what planning uses
         else:

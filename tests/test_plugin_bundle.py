@@ -92,6 +92,29 @@ class DirectoryEdition(unittest.TestCase):
         suffixes = {p.suffix for p in self.plugin.rglob("*") if p.is_file()}
         self.assertLessEqual(suffixes, {".md", ".json", ".png", ""})
 
+    def test_text_limit(self):
+        """The directory refuses more than 500 KiB of text from an organization that is not Verified."""
+        self.assertLessEqual(check_plugin.text_size(self.plugin), check_plugin.COMMUNITY_TEXT)
+        with tempfile.TemporaryDirectory(prefix="oasis-big-") as tmp:
+            for n in range(3):
+                (Path(tmp) / ("%d.md" % n)).write_text("x" * 200 * 1024, encoding="utf-8")
+            self.assertTrue(any("500 KiB" in line for line in check_plugin.community(Path(tmp))))
+
+    def test_compact_json_keeps_the_data(self):
+        assets = self.plugin / "skills/oasis-blueprints/assets"
+        pairs = [(p, ROOT / "library" / p.relative_to(assets / "library")) for p in (assets / "library").rglob("*.json")]
+        pairs += [(p, ROOT / "skills/oasis-blueprints/assets" / p.relative_to(assets)) for p in (assets / "samples").rglob("*.json")]
+        self.assertGreater(len(pairs), 20)
+        for made, source in pairs:
+            self.assertEqual(json.loads(made.read_text(encoding="utf-8")), json.loads(source.read_text(encoding="utf-8")), made.name)
+
+    def test_names_no_sample_it_lacks(self):
+        import re
+        skill = self.plugin / "skills/oasis-blueprints"
+        for page in skill.rglob("*.md"):
+            for name in re.findall(r"assets/samples/[\w-]+/project\.json", page.read_text(encoding="utf-8")):
+                self.assertTrue((skill / name).is_file(), "%s: %s" % (page.name, name))
+
     def test_privacy_link(self):
         readme = (self.plugin / "README.md").read_text(encoding="utf-8")
         self.assertIn("[Privacy](https://github.com/oasiseng/Oasis-Blueprints/blob/claude-directory/plugin/PRIVACY.md)", readme)
