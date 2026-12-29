@@ -20,6 +20,8 @@ TODAY = "2026-12-29"
 RULES = json.loads((SKILL / "assets" / "rules.json").read_text(encoding="utf-8"))
 INDEX = json.loads((EXAMPLES / "index.json").read_text(encoding="utf-8"))
 ENGINEER = "A. Engineer, PE"
+REAL = datetime.date.today().isoformat()       # snapshots are taken on the actual date only, so a few tests need it
+OASIS = SKILL / "assets" / "policy.oasis.example.json"
 NEVER_SAID = ("legally compliant", "engineering certified", "guaranteed safe", "approved by the engineer", "authorized for sealing")
 
 sys.path.insert(0, str(GATE.parent))
@@ -71,18 +73,6 @@ class Job(unittest.TestCase):
         data = json.loads(out)
         self.assertEqual(code, 0 if data["ready"] else 2, out)
         return data
-
-    def restamp(self):
-        """As a real job would after a meant change: clear the fingerprints and take them again."""
-        for part in ("sources", "calcs", "documents"):
-            for x in self.r.get(part, []):
-                if x.get("path"):
-                    x["sha256"] = ""
-        for a in self.r.get("approvals", []):
-            a.pop("seen", None)
-        self.save()
-        run(self.path, "--fingerprint")
-        self.r = json.loads(self.path.read_text(encoding="utf-8"))
 
     def codes(self, data, *levels):
         return [f["code"] for f in data["findings"] if not levels or f["level"] in levels]
@@ -341,7 +331,7 @@ class WhatMustBeCaught(Job):
     def test_sheets_with_no_engineering_behind_them(self):
         for d in self.r["decisions"]:
             d["calcs"], d["evidence"] = [], []
-        self.caught("DEC-SUPPORT", origin="law")
+        self.caught("DEC-SUPPORT", origin="safety")
         self.r["decisions"], self.r["approvals"] = [], []
         self.caught("DEC-NONE", origin="safety")
 
@@ -362,11 +352,6 @@ class WhatMustBeCaught(Job):
         self.r["reviews"] = [{"code": "DOC-SOURCE", "item": "DOC1", "by": ENGINEER, "date": "2026-11-16",
                               "rationale": "Every sheet was rebuilt in our template from the accepted decisions and read back against C1 and C2."}]
         self.passes()
-        self.r["project"]["state"] = "MO"
-        self.r["engineer"]["licenseState"] = "MO"
-        self.r["engagement"]["clientContact"] = "2026-10-30"
-        f = self.caught("DOC-SOURCE", "BLOCK", origin="law")
-        self.assertIn("13.010(4)(B)", f["authority"])
 
     def test_a_license_that_does_not_cover_the_job(self):
         for change, said in ((dict(licenseExpires="2026-02-28"), "expired on 2026-02-28"), (dict(licenseState="TX"), "license on record is for TX"),
@@ -414,7 +399,8 @@ class WhatMustBeCaught(Job):
 
     def test_a_governing_load_copied_from_the_proposal(self):
         self.item("I2").update({"from": "S2", "basis": ""})
-        f = self.caught("INPUT-PROPOSED", origin="law")
+        f = self.caught("INPUT-PROPOSED", origin="safety")
+        self.assertTrue(f["authority"].startswith("Technical requirement"), f["authority"])
         self.assertIn("18.011(1)(a)2.", f["authority"])
         self.assertIn("A matching value is fine", f["fix"])
         self.use(self.example)
@@ -633,7 +619,8 @@ class WhatMustBeCaught(Job):
 
     def test_an_issue_with_no_release_on_record(self):
         self.r["approvals"] = [a for a in self.r["approvals"] if a["type"] != "release"]
-        self.caught("RELEASE", origin="law", target="issued")
+        f = self.caught("RELEASE", origin="record", target="issued")
+        self.assertIn("No statute prescribes this record", f["authority"])
         self.use(self.example)
         self.item("DOC1")["sealed"]["of"] = "0" * 64
         self.assertIn("not tied to the document that was reviewed", self.caught("DOC-SEALED", origin="record", target="issued")["what"])
@@ -752,6 +739,306 @@ class LawGuidanceAndPolicy(Job):
         for kind in module.KINDS.values():
             self.assertIn(kind[0], protocol)
         self.assertIn(module.DONE["final"], protocol)
+
+
+# ------------------------------------------------------------------ Texas: notice immediately on accepting the engagement
+
+class TexasNoticeTiming(Job):
+    example = "f-texas-prior-unsealed-work"
+
+    def test_notice_on_the_day_of_acceptance(self):
+        self.assertEqual(self.item("S1")["prior"]["notified"], self.r["engagement"]["accepted"])
+        self.assertNotIn("PRIOR-TIMING", self.codes(self.passes()))
+
+    def test_any_delay_is_put_to_the_engineer_and_no_number_of_days_is_invented(self):
+        for sent, said in (("2026-11-03", "1 day after"), ("2026-11-04", "2 days after"), ("2026-11-20", "18 days after")):
+            with self.subTest(sent=sent):
+                self.use(self.example)
+                self.item("S1")["prior"]["notified"] = sent
+                f = self.caught("PRIOR-TIMING", "REVIEW", origin="law")
+                self.assertIn(said, f["what"])
+                self.assertIn("gives no period of days", f["why"])
+                self.assertIn("137.33(i)", f["authority"])
+                self.passes("engineering")              # the notice exists, so nothing stops the engineering
+                self.r["reviews"] = [{"code": "PRIOR-TIMING", "item": "S1", "by": ENGINEER, "date": "2026-11-21",
+                                      "rationale": "Accepted late on a Friday. The notice went out with the next business day's mail."}]
+                self.passes()
+        source = GATE.read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"late\s*>\s*\d|days\s*>\s*\d|grace", source), "no threshold of days in the gate")
+
+    def test_no_acceptance_date_means_no_comparison(self):
+        self.r["engagement"].pop("accepted")
+        self.r["engagement"].pop("signed")
+        data = self.passes()
+        note = next(f for f in data["findings"] if f["code"] == "PRIOR-NOTICE")
+        self.assertIn("the timing was not compared", note["what"])
+        self.assertNotIn("PRIOR-TIMING", self.codes(data))
+
+    def test_the_duty_shows_at_intake_and_holds_the_engineering(self):
+        self.use(self.example, "before-notice.json")
+        data = self.passes("intake")
+        due = next(f for f in data["findings"] if f["code"] == "PRIOR-DUE")
+        self.assertEqual(due["level"], "ADVISORY")
+        self.assertIn("due immediately when the engagement is accepted", due["what"])
+        f = self.caught("PRIOR-NOTICE", origin="law", target="engineering")
+        self.assertIn("The engagement was accepted on 2026-11-02", f["what"])
+
+    def test_florida_is_not_given_the_texas_rule(self):
+        self.use("d-florida-successor")
+        self.item("S1")["prior"]["notified"] = "2026-11-12"          # before sealing, which is what Florida asks
+        self.r["engagement"]["accepted"] = "2026-11-02"
+        self.assertNotIn("PRIOR-TIMING", self.codes(self.passes()))
+
+
+# ------------------------------------------------------------------ an acceptance is tied to what the engineer saw
+
+class ApprovalSnapshots(Job):
+    def forget(self, ident="A1"):
+        self.item(ident).pop("seen")
+        self.item(ident).pop("snapshot")
+
+    def after(self):
+        return json.loads(self.path.read_text(encoding="utf-8"))["approvals"]
+
+    def test_fingerprint_never_ties_an_earlier_acceptance_to_the_record_as_it_stands(self):
+        self.forget()
+        self.item("I2")["value"] = "A higher wind speed, entered after the acceptance."
+        code, out = self.text("--fingerprint", today=None)
+        self.assertIn("No snapshot taken for A1", out)
+        self.assertNotIn("seen", self.after()[0])
+        code, out = self.text("--fingerprint", today=self.item("A1")["date"])      # pretending it is still that day does not work either
+        self.assertIn("--today is for checking only", out)
+        self.assertNotIn("seen", self.after()[0])
+        f = self.caught("APPROVAL-SEEN", origin="record")
+        self.assertIn("dated 2026-11-10, has no snapshot", f["what"])
+        self.assertIn("confirm the record as it stands now", f["fix"])
+        self.assertNotIn("ACCEPT", self.codes(self.report()), "one finding, with the way to establish it, not a second one that reads as a breach of the law")
+
+    def test_the_engineers_confirmation_of_the_current_state_establishes_it(self):
+        self.forget()
+        self.item("I2")["value"] = "A higher wind speed, entered after the acceptance."
+        self.item("A1")["confirmed"] = {"date": "2026-11-12", "how": "A note from last month."}
+        self.text("--fingerprint", today=None)
+        self.assertNotIn("seen", self.after()[0], "a confirmation from another day says nothing about today's record")
+        self.item("A1")["confirmed"] = {"date": REAL, "how": "The engineer's reply today confirming the record as it stands, kept with the job."}
+        self.text("--fingerprint", today=None)
+        a = self.after()[0]
+        self.assertEqual(a["snapshot"], {"taken": REAL, "basis": "confirmation"})
+        self.assertEqual(a["date"], "2026-11-10", "the acceptance keeps its own date")
+        self.assertGreaterEqual(len(a["seen"]), 11, "one confirmation covers the whole group")
+        self.r = json.loads(self.path.read_text(encoding="utf-8"))
+        data = self.report(today=None)
+        self.assertNotIn("APPROVAL-SEEN", self.codes(data))
+        self.assertNotIn("ACCEPT", self.codes(data))
+        self.assertIn("APPROVAL-CONFIRMED", self.codes(data, "INFO"))
+        self.assertEqual(data["items"]["D2"], "accepted")
+
+    def test_a_snapshot_taken_the_same_day_needs_nothing_more(self):
+        self.forget()
+        self.item("A1")["date"] = REAL
+        self.text("--fingerprint", today=None)
+        self.assertEqual(self.after()[0]["snapshot"], {"taken": REAL, "basis": "acceptance"})
+
+    def test_accept_records_a_group_and_its_snapshot_in_one_step(self):
+        self.r["approvals"] = []
+        self.save()
+        code, out = run(self.path, "--accept", "all", "--how", "The engineer's message accepting the basis and D1 to D5, kept with the job.", today=None)
+        self.assertEqual(code, 0, out)
+        self.assertIn("Recorded A1: acceptance by %s on %s" % (ENGINEER, REAL), out)
+        self.assertIn("It did not witness it", out)
+        a = self.after()
+        self.assertEqual(len(a), 1)
+        self.assertEqual(a[0]["covers"], ["I1", "I2", "I3", "I4", "I5", "I6", "D1", "D2", "D3", "D4", "D5"])
+        self.assertEqual(a[0]["snapshot"], {"taken": REAL, "basis": "acceptance"})
+        code, out = run(self.path, "--accept", "DOC1", "--how", "The engineer's signed transmittal, kept with the job.", today=None)
+        self.assertEqual(self.after()[1]["type"], "release")
+        self.r = json.loads(self.path.read_text(encoding="utf-8"))
+        data = self.report("issued", today=None)
+        self.assertFalse({"ACCEPT", "RELEASE", "APPROVAL-SEEN"} & set(self.codes(data)))
+        self.assertIn("Nothing is open", run(self.path, "--accept", "all", "--how", "Again.", today=None)[1])
+
+    def test_accept_refuses_what_it_cannot_stand_behind(self):
+        self.r["approvals"] = []
+        self.r["decisions"].append({"id": "D6", "topic": "members", "component": "Undecided", "proposed": {"value": "Something.", "from": "S1"}, "selected": ""})
+        self.save()
+        before = self.path.read_bytes()
+        for args, said in ((("--accept", "all"), "--how"),
+                           (("--accept", "all", "--how", "A message.", "--today", "2026-11-10"), "actual date"),
+                           (("--accept", "D9", "--how", "A message."), "Not in the record: D9"),
+                           (("--accept", "D1", "DOC1", "--how", "A message."), "Record the two separately"),
+                           (("--accept", "D6", "--how", "A message."), "no selection yet")):
+            with self.subTest(args=args):
+                code, out = run(self.path, *args, today=None)
+                self.assertNotEqual(code, 0, out)
+                self.assertIn(said, out)
+                self.assertEqual(self.path.read_bytes(), before, "a refused acceptance writes nothing")
+        self.r["engineer"]["name"] = "AI assistant"
+        self.save()
+        self.assertIn("nobody to record an acceptance for", run(self.path, "--accept", "D1", "--how", "A message.", today=None)[1])
+
+    def test_a_snapshot_that_was_edited_afterwards(self):
+        self.item("A1")["snapshot"]["taken"] = "2026-11-25"
+        self.assertIn("not taken on the day of the acceptance", self.caught("APPROVAL-SEEN", origin="record")["what"])
+        self.use(self.example)
+        self.item("A1").pop("snapshot")
+        self.assertIn("no date", self.caught("APPROVAL-SEEN", origin="record")["what"])
+        self.use(self.example)
+        self.item("A1")["snapshot"] = {"taken": "2026-11-25", "basis": "confirmation"}
+        self.caught("APPROVAL-SEEN", origin="record")
+
+    def test_an_acceptance_given_today_is_told_to_fingerprint_today(self):
+        self.forget()
+        self.item("A1")["date"] = TODAY
+        self.assertEqual(self.caught("APPROVAL-SEEN", origin="record")["fix"], "Run --fingerprint today.")
+
+
+# ------------------------------------------------------------------ the law, and one firm's way of meeting it
+
+class TheLawAndTheFirmsMethod(Job):
+    EXPLICIT = {"E-LICENSE", "E-FIRM", "E-TYPE", "E-AUTHORITY", "E-CONTACT", "ACCEPT", "STALE", "PRIOR-NOTICE", "PRIOR-TITLE", "PRIOR-OTHER",
+                "DOC-PRELIM", "DOC-SOURCE", "DATA"}
+
+    def oasis(self):
+        shutil.copyfile(OASIS, self.folder / "policy.json")
+
+    def test_only_explicit_obligations_can_stop_as_law(self):
+        source = GATE.read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'self\.add\("BLOCK", "law"', source), [], "a stop as law always goes through the rules data")
+        self.assertEqual(set(re.findall(r'self\.legal\(\s*"\w+", "([A-Z-]+)"', source)), self.EXPLICIT)
+
+    def test_the_same_file_as_the_clients_is_the_law_and_the_remedy_is_the_firms_choice(self):
+        shutil.copyfile(self.folder / "owner-plans.txt", self.folder / "issued-set.txt")
+        self.item("DOC1")["sha256"] = self.item("S1")["sha256"]
+        f = self.caught("DOC-SOURCE", origin="law")
+        self.assertIn("What the law asks: the issued documents are prepared by you or under your responsible charge", f["fix"])
+        self.assertIn("How that is done is the firm's choice", f["fix"])
+
+    def test_an_edited_copy_is_a_question_under_the_law_in_every_state(self):
+        self.item("DOC1")["derivedFrom"] = "S1"
+        self.assertIn("471.033(1)(j)", self.caught("DOC-SOURCE", "REVIEW", origin="law")["authority"])
+        self.r["project"]["state"] = "MO"
+        self.r["engineer"]["licenseState"] = "MO"
+        self.r["engagement"]["clientContact"] = "2026-10-30"
+        f = self.caught("DOC-SOURCE", "REVIEW", origin="law")
+        self.assertIn("13.010(4)(B)", f["authority"])
+        self.assertIn("the text leaves little room", f["why"])
+        self.assertNotIn("DOC-SOURCE", self.codes(self.report(), "BLOCK"))
+
+    def test_producing_the_set_anew_is_oasis_policy_and_says_so(self):
+        self.item("DOC1")["derivedFrom"] = "S1"
+        self.oasis()
+        f = self.caught("OWN-DOCUMENTS", origin="firm")
+        self.assertIn("Not a legal requirement", f["authority"])
+        self.assertIn("471.033(1)(j)", f["authority"], "the obligation behind the policy is named beside it")
+        self.assertIn("It is not the only lawful way, and no statute requires it", f["why"])
+        self.assertNotIn("DOC-SOURCE", self.codes(self.report()), "the firm's rule and the legal question are not both raised")
+        self.r["reviews"] = [{"code": "OWN-DOCUMENTS", "item": "DOC1", "by": ENGINEER, "date": "2026-11-16", "rationale": "Checked every sheet line by line."}]
+        self.assertIn("It does not clear it", self.caught("OWN-DOCUMENTS", origin="firm")["note"])
+
+    def test_the_firms_policy_leaves_the_lawful_successor_procedure_alone(self):
+        self.use("d-florida-successor")
+        self.assertEqual(self.item("DOC1")["derivedFrom"], "S1")
+        self.oasis()
+        data = self.passes()
+        self.assertNotIn("OWN-DOCUMENTS", self.codes(data))
+        self.assertIn("PRIOR-FL", self.codes(data, "INFO"))
+
+    def test_the_missouri_successor_cases_are_a_question(self):
+        self.use("d-florida-successor")
+        self.r["project"]["state"] = "MO"
+        self.r["engineer"]["licenseState"] = "MO"
+        self.r["engagement"]["clientContact"] = "2026-10-30"
+        f = self.caught("PRIOR-MO", "REVIEW", origin="law")
+        self.assertIn("13.010(4)(E)", f["authority"])
+        self.item("S1")["prior"]["successorBasis"] = "The first engineer has retired and cannot be reached."
+        self.assertNotIn("PRIOR-MO", self.codes(self.report()))
+
+    def test_safety_checks_are_labelled_safety(self):
+        self.item("D5")["calcs"] = []
+        f = self.caught("DEC-SUPPORT", origin="safety")
+        self.assertIn("No rule prescribes how it is recorded", f["authority"])
+
+    def test_an_acceptance_is_the_laws_and_its_form_is_the_protocols(self):
+        self.r["approvals"] = []
+        f = self.caught("ACCEPT", origin="law")
+        self.assertIn("sets no form for it", f["why"])
+
+    def test_every_example_reads_the_same_under_the_oasis_policy(self):
+        for e in INDEX["examples"]:
+            with self.subTest(e["record"]):
+                code, out = run(EXAMPLES / e["record"], "--target", e["target"], "--json", "--policy", OASIS, today=INDEX["today"])
+                data = json.loads(out)
+                self.assertEqual(data["ready"], e["ready"], [(f["level"], f["code"]) for f in data["findings"] if f["level"] != "INFO"])
+
+
+# ------------------------------------------------------------------ the AI quality policy: public defaults and the Oasis example
+
+class AiQualityPolicy(Job):
+    def oasis(self, change=None):
+        policy = json.loads(OASIS.read_text(encoding="utf-8"))
+        if change:
+            change(policy)
+        (self.folder / "policy.json").write_text(json.dumps(policy), encoding="utf-8")
+
+    def test_the_public_defaults_stay_flexible(self):
+        public = json.loads((SKILL / "assets" / "policy.json").read_text(encoding="utf-8"))
+        self.assertEqual(public["requirements"]["AI-MIN"], "advisory")
+        self.assertEqual(public["requirements"]["AI-CRITICAL"], "off")
+        self.assertEqual(public["requirements"]["OWN-DOCUMENTS"], "off")
+        self.assertEqual(self.item("T1")["reasoning"]["setting"], "high")
+        self.assertEqual(self.item("D3")["risk"], "critical")
+        self.assertFalse([c for c in self.codes(self.passes()) if c.startswith("AI-")])
+
+    def test_the_oasis_example_sets_high_as_the_minimum_and_names_no_provider(self):
+        text = OASIS.read_text(encoding="utf-8")
+        policy = json.loads(text)
+        self.assertEqual(policy["ai"]["minimumReasoning"], "high")
+        self.assertEqual(policy["ai"]["critical"], "highest-practical")
+        self.assertEqual((policy["requirements"]["AI-MIN"], policy["requirements"]["AI-CRITICAL"], policy["requirements"]["OWN-DOCUMENTS"]), ("review", "advisory", "block"))
+        self.assertIsNone(re.search(r"gpt|claude|gemini|opus|sonnet|openai|anthropic|google|\bo\d\b", text, re.I))
+
+    def test_below_the_minimum_is_a_question_for_the_engineer(self):
+        self.oasis()
+        self.item("T1")["reasoning"] = {"setting": "medium"}
+        f = self.caught("AI-MIN", "REVIEW", origin="firm")
+        self.assertIn("Not a legal requirement", f["authority"])
+        self.assertIn("or an equivalent", f["what"])
+        self.r["reviews"] = [{"code": "AI-MIN", "item": "T1", "by": ENGINEER, "date": "2026-11-10",
+                              "rationale": "A table lookup. Every value was read back against the published table."}]
+        self.passes()
+
+    def test_an_equivalent_validated_workflow_meets_both_lines(self):
+        self.oasis()
+        self.item("T1")["reasoning"] = {"setting": "low", "equivalent": "A validated deterministic solver does the analysis. The model only fills in its inputs, and each is read back."}
+        data = self.passes()
+        self.assertFalse({"AI-MIN", "AI-CRITICAL"} & set(self.codes(data)))
+        self.assertIn("AI-CONFIG", self.codes(data, "INFO"))
+
+    def test_safety_critical_work_prefers_the_highest_practical_setting(self):
+        self.oasis()
+        note = next(f for f in self.passes()["findings"] if f["code"] == "AI-CRITICAL")
+        self.assertEqual((note["level"], note["origin"]), ("ADVISORY", "firm"))
+        self.assertIn("D3", note["what"])
+        self.assertIn("no level is fixed here", note["why"])
+        for reasoning in ({"setting": "max"}, {"setting": "high", "highestPractical": True}):
+            with self.subTest(reasoning=reasoning):
+                self.item("T1")["reasoning"] = reasoning
+                self.assertNotIn("AI-CRITICAL", self.codes(self.passes()))
+        self.item("T1")["reasoning"] = {"setting": "high"}
+        self.item("D3")["risk"] = "standard"
+        self.assertNotIn("AI-CRITICAL", self.codes(self.passes()), "only critical work asks for it")
+
+    def test_a_level_added_later_takes_its_place_on_the_ladder(self):
+        self.oasis(lambda p: p["ai"]["levels"].append("next"))
+        self.item("T1")["reasoning"] = {"setting": "next"}
+        self.assertFalse([c for c in self.codes(self.passes()) if c.startswith("AI-")])
+        self.item("T1")["reasoning"] = {"setting": "max"}
+        self.assertIn("AI-CRITICAL", self.codes(self.passes(), "ADVISORY"), "what was the top setting is no longer the highest practical one")
+
+    def test_a_firm_may_fix_a_level_for_critical_work(self):
+        self.oasis(lambda p: p["ai"].update(critical="xhigh"))
+        self.item("T1")["reasoning"] = {"setting": "xhigh"}
+        self.assertNotIn("AI-CRITICAL", self.codes(self.passes()))
 
 
 # ------------------------------------------------------------------ fingerprints, files and odd input
@@ -887,24 +1174,27 @@ class OldRecords(Job):
         self.assertEqual(missing, ["ACCEPT", "SRC-KIND"], "only what is materially missing is asked for")
         self.assertNotEqual(run("--migrate", self.old, "--out", new, today=None)[0], 0, "an existing file is never replaced")
 
-    def test_a_migrated_record_passes_once_the_engineer_accepts_it(self):
+    def test_a_migrated_record_is_accepted_in_one_step(self):
         new = self.folder / "new.json"
         run("--migrate", self.old, "--out", new, today=None)
         self.path, self.r = new, json.loads(new.read_text(encoding="utf-8"))
         self.item("S1").update(kind="owner-ai-drawing")
-        self.r["approvals"].append({"id": "A1", "type": "acceptance", "by": ENGINEER, "date": "2026-12-20", "how": "The engineer went through the migrated record and accepted it, note kept with the job.",
-                                    "covers": [x["id"] for x in self.r["inputs"] + self.r["decisions"]]})
         self.save()
-        run(new, "--fingerprint")
+        code, out = run(new, "--accept", "all", "--how", "The engineer went through the migrated record and accepted it, note kept with the job.", today=None)
+        self.assertEqual(code, 0, out)
         self.r = json.loads(new.read_text(encoding="utf-8"))
-        self.passes()
+        self.assertEqual(len(self.r["approvals"]), 1, "one acceptance for the whole group")
+        self.assertEqual(len(self.r["approvals"][0]["covers"]), 10)
+        data = self.report(today=None)
+        self.assertNotIn("ACCEPT", self.codes(data))
+        self.assertTrue(all(state == "accepted" for state in data["items"].values()), data["items"])
 
 
 class WhatChangedFromVersion01(Job):
     """Each of these was a STOP in version 0.1. None rests on a rule we could cite, so none holds a job now."""
 
     def test_no_order_of_dates_is_enforced_between_drawing_and_deciding(self):
-        self.item("A1")["date"] = "2026-11-30"                          # accepted after the sheets were first drawn
+        self.item("A1")["date"] = self.item("A1")["snapshot"]["taken"] = "2026-11-30"     # accepted after the sheets were first drawn
         self.passes()
 
     def test_no_explanation_of_three_decisions_is_asked_for(self):

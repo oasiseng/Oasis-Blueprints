@@ -31,7 +31,21 @@ Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what change
     restyled sheet asks for a document review and reopens no calculation.
   - A firm policy file (`assets/policy.json`) holds what does not change per job: licenses, approved tools, checking
     by risk level, and an AI quality policy that asks for high reasoning or better on engineering analysis and names
-    no model. It is labelled as firm policy everywhere it shows.
+    no model. It is labelled as firm policy everywhere it shows. `assets/policy.oasis.example.json` shows Oasis's own
+    configuration: the issued set produced by the firm, high reasoning or an equivalent as the minimum, and the
+    highest practical setting preferred for safety-critical work. An equivalent validated workflow stands in for a
+    setting, and a level a provider adds later goes on the ladder in the policy file.
+  - A stop is labelled law only for an obligation the text states. A firm's way of meeting it is labelled firm
+    policy, a technical requirement is labelled safety, and the protocol's own record keeping is labelled record.
+    Producing the issued set anew is Oasis policy. Under the default, sheets edited from a client's file are a
+    question for the engineer in every state, and another engineer's sealed sheets go through the successor
+    procedure untouched by that policy.
+  - An acceptance is tied to a snapshot taken the day it is given. `--accept` records the acceptance and its snapshot
+    in one step, for a whole group. `--fingerprint` never ties an earlier acceptance to the record as it stands
+    later: that takes the engineer's confirmation of the current state, once for the group.
+  - Texas: the gate shows the notice duty at intake, holds the engineering step until the notice is on record, and
+    puts any gap between acceptance and notice to the engineer. It names no number of days, because the rule names
+    none.
   - Ten generated examples (`assets/examples/`, A to J), an archive manifest (`--manifest`), a notice draft for an
     earlier engineer (`--notice`, never sent), and `--migrate` for version 0.1 records. Migration keeps everything and
     turns nothing into an acceptance.

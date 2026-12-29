@@ -234,7 +234,7 @@
    "enforcement": "block",
    "exceptions": "A successor engineer may reuse sealed documents without redrawing them under s. 471.025(4).",
    "gate": "DOC-SOURCE, E-TYPE",
-   "limits": "No Florida text we found says in so many words whether sheets an owner drew before the engagement can be brought under the engineer's control. The gate asks the engineer to decide that point and suggests asking the Board."
+   "limits": "No Florida text we found says in so many words whether sheets an owner drew before the engagement can be brought under the engineer's responsible charge. The gate puts that to the engineer and suggests asking the Board. Producing the issued set anew from the accepted decisions is one firm's way of meeting this rule. The rule does not require that method."
   },
   {
    "id": "FL-DECIDE",
@@ -247,7 +247,7 @@
    "effective": "Amended 6-15-26",
    "appliesWhen": "Decisions that could affect public health, safety or welfare.",
    "means": "The engineer personally makes the engineering decisions, or reviews and approves proposed decisions before they are implemented, including considering alternatives, wherever public health, safety or welfare could be affected.",
-   "evidence": "A professional acceptance that covers each decision and is still current when the documents are released.",
+   "evidence": "A professional acceptance that covers each decision and is current at release. The rule asks for the decision or approval itself. The form of the record is this protocol's.",
    "enforcement": "block",
    "exceptions": "The rule lets someone else propose a decision. It does not require the engineer to have originated it.",
    "gate": "ACCEPT, STALE",
@@ -265,10 +265,10 @@
    "appliesWhen": "A proposed value or selection from a client, a contractor, a vendor or software.",
    "means": "The engineer judges whether a recommendation is valid and applies, before it goes into the work, and weighs the qualifications of whoever made it.",
    "evidence": "The engineer's own basis for each governing input, and support for each selection kept.",
-   "enforcement": "block",
+   "enforcement": "advisory",
    "exceptions": "",
    "gate": "INPUT-PROPOSED, DEC-SUPPORT",
-   "limits": "This is the Florida text closest to a client-proposed design. It treats a proposal as something to judge, not something to discard."
+   "limits": "This is the Florida text closest to a client-proposed design. It treats a proposal as something to judge, not something to discard. The gate's stops on an unverified governing input and an unsupported selection are technical requirements. This rule is shown beside them as the obligation they serve. It does not prescribe a record."
   },
   {
    "id": "FL-ALTERNATIVES",
@@ -693,7 +693,7 @@
    "enforcement": "block",
    "exceptions": "",
    "gate": "DOC-SOURCE, E-TYPE",
-   "limits": ""
+   "limits": "The rule requires that the sealed work be the engineer's or directly supervised. It does not say how the documents are produced. Producing the set anew is a firm's method, not this rule's requirement."
   },
   {
    "id": "TX-DECIDE",
@@ -706,7 +706,7 @@
    "effective": "Board handbook effective December 10, 2026",
    "appliesWhen": "Every engineering decision.",
    "means": "Direct supervision means control over the work and detailed professional knowledge of it. The engineer makes the decisions, or reviews and approves proposed decisions before they are implemented, in person or by communication device. Responsible charge means the same thing.",
-   "evidence": "A professional acceptance that covers each decision and is current at release.",
+   "evidence": "A professional acceptance that covers each decision and is current at release. The rule asks for the decision or approval itself. The form of the record is this protocol's.",
    "enforcement": "block",
    "exceptions": "A proposed decision may come from someone else.",
    "gate": "ACCEPT, STALE",
@@ -777,8 +777,8 @@
    "evidence": "The date and method of the written notice.",
    "enforcement": "block",
    "exceptions": "The rule asks for notice, not consent. Relying on a supporting report without changing it is not altering it.",
-   "gate": "PRIOR-NOTICE",
-   "limits": ""
+   "gate": "PRIOR-DUE, PRIOR-NOTICE, PRIOR-TIMING",
+   "limits": "The rule says immediately and gives no number of days. The gate shows the obligation from intake, requires the notice before engineering, and puts any delay to the engineer without judging it."
   },
   {
    "id": "TX-PRELIM",
@@ -978,7 +978,7 @@
    "effective": "Code of State Regulations, edition of 7/31/26; amendment filed Feb. 17, 2026, effective Aug. 30, 2026",
    "appliesWhen": "Sealed documents.",
    "means": "The engineer gives the initial design direction, supervises each step of preparation, and has input before the documents are finished.",
-   "evidence": "Issued documents prepared at the engineer's direction, and acceptance of each decision before release.",
+   "evidence": "A professional acceptance that covers each decision and is current at release. The rule asks for the decision or approval itself. The form of the record is this protocol's.",
    "enforcement": "block",
    "exceptions": "",
    "gate": "ACCEPT, DOC-SOURCE",
@@ -1030,7 +1030,7 @@
    "appliesWhen": "Adopting another engineer's sealed work.",
    "means": "When the first engineer is unavailable, or the work is a site adaptation of a standard design, or a drawing was sealed by an engineer licensed elsewhere, a successor may take responsible charge by performing all the professional services and keeping a complete design file. Drafting need not be redone. The burden of showing compliance is the successor's.",
    "evidence": "A record that covers all of the adopted work.",
-   "enforcement": "block",
+   "enforcement": "review",
    "exceptions": "This rule does not ask for notice to the first engineer.",
    "gate": "PRIOR-MO",
    "limits": ""

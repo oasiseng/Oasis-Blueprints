@@ -113,6 +113,11 @@ The trigger is what you do with the work, not whether it carries a seal.
 The gate drafts a notice with `--notice`. It never sends one. Other states: the engineer checks that state's
 successor rule and notes it in the job's `jurisdictionReview`. One state's rule is never carried into another.
 
+Texas says the notice is given immediately on accepting the engagement and names no number of days, so the gate names
+none either. It shows the duty at intake, holds the engineering step until the notice is on record, and puts any gap
+between acceptance and notice to the engineer as a question. Florida asks for notice before sealing, and the gate
+checks it there.
+
 ## Rights to a document
 
 Engineering rules and copyright are separate. Redrawing a protected design does not clear the right to use it, and
@@ -144,6 +149,9 @@ requirements and the site facts without reproducing the protected sheets.
 - One decision and one governing calculation may cover every repeat of a detail, once the conditions are shown to be
   the same. Forty identical connections are one decision.
 - One acceptance may cover a whole group the engineer went through. Nobody clicks once per fastener.
+- An acceptance is tied to a snapshot of what it covered, taken the day it is given. `--accept` records both in one
+  step. The gate never ties an earlier acceptance to the record as it stands later. If a snapshot is missing, the
+  engineer confirms the current state once, for the whole group, and the snapshot is dated to that confirmation.
 - An alternative is recorded where a real one was weighed. A constraint or an approved assembly that leaves one
   answer needs none.
 
@@ -187,15 +195,29 @@ independent professional review.
 
 ## AI quality policy
 
-This is Oasis firm policy. It is not a legal requirement, and an engineer may do competent work with other tools or
-none. It lives in [`assets/policy.json`](../assets/policy.json) and each firm sets its own.
+This is firm policy. It is not a legal requirement, and an engineer may do competent work with other tools or none.
+[`assets/policy.json`](../assets/policy.json) holds flexible public defaults that name no provider.
+[`assets/policy.oasis.example.json`](../assets/policy.oasis.example.json) shows how Oasis sets it, and each firm sets
+its own.
+
+| | Public default | Oasis example |
+|---|---|---|
+| Minimum for substantive AI engineering analysis | High reasoning or an equivalent. Below it is a suggestion | High reasoning or an equivalent. Below it is a question the engineer answers |
+| Complex, unusual and safety-critical reasoning | Not checked | The highest practical setting is preferred, and the gate says when it was not used |
+| Equivalent validated workflow | Accepted in place of a setting | Accepted in place of a setting |
+| Routine extraction, formatting, drafting | Any tool | Any tool |
+
 
 - Use the most capable tools available for the work. The workflow is built to use AI more, not less.
 - For engineering reasoning that matters, prefer a frontier-class reasoning model, with high reasoning as the default
   floor and the highest practical setting for complex, unusual or safety-critical problems.
 - For extraction, formatting and other routine work, use small models and plain scripts.
-- No model or provider is named. Capability levels are compared, and a model with no adjustable setting is recorded
-  with the equivalent workflow that stands in for one.
+- No model or provider is named. Capability levels are compared on a ladder the firm keeps in its policy file, so a
+  level a provider adds later takes its place without a change to the protocol.
+- An equivalent validated engineering workflow stands in for a reasoning setting: a validated solver the model only
+  feeds, a model with no adjustable setting and a second independent run. It is recorded on the tool.
+- "Highest practical" is not a fixed level. What is practical changes as models improve, so the record says it was
+  used and the policy does not pin it.
 - The record states a model's configuration only as far as it can be shown. "Not verified" is an accepted answer.
   A claim with nothing behind it is not.
 - Reasoning effort is a quality setting. It is not proof that a result is right, that the engineer is competent or
@@ -271,21 +293,36 @@ or cleared for sealing.
 
 ## Law, firm policy and recommendation
 
+The law states obligations. A firm chooses how to meet them. The gate keeps the two apart: a stop is labelled law
+only for the obligation itself, and a firm's method is labelled firm policy even when the firm treats it as
+mandatory.
+
+The plainest case is the issued set. The law asks that sealed documents be prepared by the engineer or under the
+engineer's responsible charge, and that another engineer's sealed work be reused through the successor procedure. It
+does not say how the documents are produced. Oasis meets it by producing the issued set itself from the accepted
+decisions, which costs minutes with the drawing kit and changes no value. That is Oasis policy. Under the public
+default, sheets edited from a client's file are a question the engineer answers. The successor procedure is the law's
+own path for another engineer's sealed sheets, and the firm's policy leaves it alone.
+
 | Requirement | Florida | Texas | In the gate |
 |---|---|---|---|
 | Active license, authorized firm | Law | Law | BLOCK |
 | Seal only documents prepared by you or under your control | Law | Law | BLOCK |
 | Make or approve each decision before implementation | Law | Law | BLOCK |
-| Judge a proposed value before it goes into the work | Law | Protocol, as safety | BLOCK |
+| A governing input has the engineer's basis, and a selection has support | Technical requirement. Florida's rule on judging recommendations stands behind it and prescribes no record | Technical requirement | BLOCK, labelled safety |
+| The issued file is not the client's own file | Law | Law | BLOCK |
+| The issued set is produced anew by the firm | Firm policy (Oasis example) | Firm policy (Oasis example) | BLOCK labelled firm under the Oasis example. A question otherwise |
 | Authority to change the design | Law | Law | BLOCK |
-| Successor steps and notice | Law, for sealed work | Law, sealed or not | BLOCK |
+| Successor steps and notice | Law, for sealed work, before sealing | Law, sealed or not, immediately on accepting | BLOCK. A delay in Texas is a question |
+| A record of the acceptance, with its snapshot | Protocol. The rule asks for the decision and sets no form | Protocol. Same | BLOCK, labelled record |
+| A record of the release authorization | Protocol | Protocol | BLOCK, labelled record |
 | Mark a draft that leaves the firm | Law | Law | BLOCK |
 | Protect client information | Law. How it applies to software is open | Law. Same | REVIEW |
 | Answer for software results | Law | Board interpretation | ADVISORY |
 | Keep sealed documents and calculations | Law, three years minimum | None found | INFO |
 | Weigh alternatives | Law, no form prescribed | None found | ADVISORY |
 | Second check on critical results | Firm policy | Firm policy | BLOCK, labelled firm |
-| Reasoning level of AI tools | Firm policy | Firm policy | ADVISORY |
+| Reasoning level of AI tools | Firm policy | Firm policy | ADVISORY by default. A question under the Oasis example |
 | Signed agreement on file | Recommendation | Recommendation | ADVISORY |
 | Telling the client AI is used | Not required | Not required | Off unless the firm turns it on |
 
@@ -339,6 +376,7 @@ kit's project file, and building the firm's library of validated templates.
 python scripts/gate.py --new record.json                 # start a record
 python scripts/gate.py record.json --target intake       # the documents are organized
 python scripts/gate.py record.json --fingerprint         # fill in fingerprints, then check for the final decision
+python scripts/gate.py record.json --accept all --how "..."   # record the acceptance the engineer gave, with its snapshot
 python scripts/gate.py record.json --affected I2         # what a change would reopen
 python scripts/gate.py record.json --json                # the result for another program
 ```

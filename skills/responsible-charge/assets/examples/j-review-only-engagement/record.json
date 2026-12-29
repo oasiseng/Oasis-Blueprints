@@ -200,6 +200,10 @@
         "C2": "c0a07c9c131bd9cc70d777ec",
         "D2": "7b5c0e529ec373918086446a",
         "C1": "3408643969bf3b030bfd5fea"
+      },
+      "snapshot": {
+        "taken": "2026-11-10",
+        "basis": "acceptance"
       }
     }
   ],

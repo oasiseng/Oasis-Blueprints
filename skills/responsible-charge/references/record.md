@@ -75,10 +75,34 @@ finding, `A1` an approval, `DOC1` a document. Items point to each other by id, a
 - `by` is the engineer in charge. A tool's name is refused.
 - `how` says where the engineer gave it: a message, a signed sheet, a commit, a meeting note. An assistant may record
   an acceptance the engineer gave in conversation, and says so here. It never supposes one.
-- `--fingerprint` adds `seen`, the fingerprints of what was covered. It is filled once and never refreshed. When a
-  covered item or anything under it changes, the acceptance stops covering it and the item shows as reopened.
+- `seen` is the snapshot: the fingerprints of everything the acceptance covered. `snapshot` says when it was taken.
+  It is filled once and never refreshed. When a covered item or anything under it changes, the acceptance stops
+  covering it and the item shows as reopened.
 - A later approval that covers the same item replaces the earlier one for that item.
 - `type: "release"` covers documents: the engineer's authorization to issue those exact files.
+
+The snapshot is taken the day the acceptance is given. The simplest way is one command, which writes the approval and
+its snapshot together:
+
+```bash
+python scripts/gate.py record.json --accept all --how "The engineer's message of today accepting the basis and D1 to D5."
+python scripts/gate.py record.json --accept DOC1 --how "The engineer's signed transmittal."     # a release
+```
+
+`all` takes every governing input and decision that is open or reopened. Ids may be listed instead. The date is the
+actual date and cannot be set.
+
+An approval typed into the file by hand gets its snapshot from `--fingerprint`, on the day of the acceptance only. On
+any later day the gate leaves it without one and says so, because a snapshot taken then would tie an earlier
+acceptance to whatever the record holds now. The way through is the engineer's confirmation of the record as it
+stands, once, for the whole group:
+
+```json
+"confirmed": { "date": "2026-12-03", "how": "The engineer's reply of today confirming the record as it stands." }
+```
+
+Run `--fingerprint` the same day. The snapshot is dated to the confirmation and marked as one, and the acceptance
+keeps its own date. `--today` is for checking a record as of a date. It never takes a snapshot.
 
 A record file can be edited by anyone who can open it. It is evidence, not proof. Keep it under version control,
 and point `how` at something harder to change.
@@ -141,9 +165,19 @@ falls back to the one shipped in [`assets/policy.json`](../assets/policy.json).
 - `engineers`: each engineer's licenses by state and a line on competence.
 - `firm`: registrations and qualification by state.
 - `tools`: approved tool setups with their data terms. A job's tool points at one with `config`.
-- `verification`: what each risk level asks for. `ai`: the reasoning floor.
+- `verification`: what each risk level asks for.
+- `ai`: `minimumReasoning`, the floor for substantive AI engineering analysis. `critical`, what complex and
+  safety-critical reasoning asks for: `highest-practical`, or a level. `levels`, the ladder, in order of capability.
+  Add a level when a provider adds one.
 - `requirements`: the firm's own rules, each set to `block`, `review`, `advisory` or `off`. They show as firm
-  policy, never as law.
+  policy, never as law. `VERIFY` a second check on critical results. `OWN-DOCUMENTS` the issued set is produced by
+  the firm from the accepted decisions. `AI-MIN` and `AI-CRITICAL` the two lines above. `AGREEMENT`, `AI-DISCLOSURE`
+  and `INDEPENDENT-REVIEW` as named.
+
+[`assets/policy.oasis.example.json`](../assets/policy.oasis.example.json) is Oasis's own configuration as an example:
+own-document production required, high reasoning or an equivalent as the minimum, the highest practical setting
+preferred for critical work. A tool records an equivalent validated workflow as `reasoning.equivalent`, and that it
+ran at the highest practical setting as `reasoning.highestPractical`.
 - `retention.firmYears`: how long the firm keeps a job. The legal minimum is shown beside it and nothing is deleted
   when it passes.
 

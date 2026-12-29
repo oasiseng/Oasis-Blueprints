@@ -118,8 +118,15 @@ class Builder:
         self.out, self.index = Path(out), []
 
     def stamp(self, folder, record):
-        """Fill the blank fingerprints the way `gate.py --fingerprint` does."""
-        gate.Gate(record, str(folder), copy.deepcopy(RULES), POLICY, gate.day("2026-12-29")).fingerprint()
+        """Fill blank fingerprints, and take each new approval's snapshot as of the day it was given.
+
+        A real job takes the snapshot on the day of the acceptance (`--accept`, or `--fingerprint` the same day). These jobs are
+        invented, so the builder stands in for that day. Each example is built in order, so a snapshot holds the record as it
+        was when that approval was added."""
+        gate.Gate(record, str(folder), copy.deepcopy(RULES), POLICY, gate.day("2026-12-29")).fingerprint(snapshots=False)
+        for a in record.get("approvals", []):
+            if not a.get("seen"):
+                gate.Gate(record, str(folder), copy.deepcopy(RULES), POLICY, gate.day(a["date"])).fingerprint()
         return record
 
     def put(self, letter, name, title, shows, records, files):

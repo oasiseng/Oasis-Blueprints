@@ -40,7 +40,9 @@ Read [references/protocol.md](references/protocol.md) first. The record's fields
 - Do not take a governing load, criterion or site fact from the proposal without the engineer's own basis or a note on
   how it was verified. A proposed size or connection is different: test it directly.
 - Do not say or imply that a set is approved, sealed, certified, code compliant or safe.
-- Do not add a seal or a signature, edit a fingerprint so the gate passes, or clear `seen` on an approval.
+- Do not add a seal or a signature, edit a fingerprint so the gate passes, or clear or edit an approval's `seen` or
+  `snapshot`.
+- Do not run `--accept` until the engineer has given that acceptance. It records one. It does not obtain one.
 - Do not claim a model ran at a reasoning level you cannot show. "Not verified" is the honest entry.
 - Do not send a notice or contact a third party. Draft it and hand it to the engineer.
 - Do not send a document to an outside tool when its `rights` or the agreement says it stays local.
@@ -88,11 +90,16 @@ python scripts/gate.py /path/to/job/record.json --target engineering
 ## 3. Get the engineer's acceptance
 
 Show the engineer the basis and the decisions as one list: proposed, selected, margin, support. The engineer accepts
-the group, or parts of it, in one go. Record one approval with who, when and where it was given, then:
+the group, or parts of it, in one go. Record it the same day, in one step, saying where the engineer gave it:
 
 ```bash
-python scripts/gate.py /path/to/job/record.json --fingerprint
+python scripts/gate.py /path/to/job/record.json --accept all --how "The engineer's message of today accepting the basis and D1 to D5."
+python scripts/gate.py /path/to/job/record.json
 ```
+
+That writes the approval and a snapshot of what it covered. The snapshot is what lets the gate see a later change. If
+an approval is on file with no snapshot and was not given today, do not try to fix it yourself: ask the engineer to
+confirm the record as it stands, record that under the approval's `confirmed`, and run `--fingerprint` the same day.
 
 An assumption you made is an open question for the engineer, not a decision.
 
@@ -107,9 +114,10 @@ An assumption you made is an open question for the engineer, not a decision.
 Report in this order: the gate's result, what was kept, revised and added against the proposal, each question that is
 open, and what you could not verify. Say that the decision to issue is the engineer's.
 
-After the engineer issues, record the release approval and the sealed file, then:
+After the engineer issues, record the release and the sealed file, then:
 
 ```bash
+python scripts/gate.py /path/to/job/record.json --accept DOC1 --how "The engineer's signed transmittal of today."
 python scripts/gate.py /path/to/job/record.json --fingerprint --target issued
 ```
 
@@ -125,6 +133,10 @@ python scripts/gate.py /path/to/job/record.json --fingerprint --target issued
 A written answer never clears a BLOCK. If a state has no rules on file, the job still goes ahead: the engineer lists
 what they read under `jurisdictionReview`.
 
+Read the origin before you describe a stop. `law` is an obligation in that state's text. `firm` is the firm's own
+choice of method, even when the firm requires it. `safety` is a technical requirement. `record` is this protocol's
+record keeping. Never tell the engineer that the law requires something the gate labels `firm` or `record`.
+
 ## What is in this skill
 
 | File | What it holds |
@@ -135,7 +147,8 @@ what they read under `jurisdictionReview`.
 | [references/engagement.md](references/engagement.md) | Client, proposal and contract wording |
 | [references/examples.md](references/examples.md) | Ten worked jobs |
 | [assets/rules.json](assets/rules.json) | The rules as data. The gate and the rules page both read it |
-| [assets/policy.json](assets/policy.json) | The firm's quality policy: checking by risk, AI capability, the firm's own requirements |
+| [assets/policy.json](assets/policy.json) | Flexible default policy: checking by risk, AI capability, a firm's own requirements. Names no provider |
+| [assets/policy.oasis.example.json](assets/policy.oasis.example.json) | Oasis's configuration as an example. Copy it beside the job records as `policy.json` |
 | [assets/record.template.json](assets/record.template.json) | A blank record |
 | [assets/examples/](assets/examples/index.json) | The example records and what the gate says about each |
 | [scripts/gate.py](scripts/gate.py) | The gate. Python standard library only, no network |

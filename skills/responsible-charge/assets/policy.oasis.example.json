@@ -1,0 +1,48 @@
+{
+  "schema": "responsible-charge-policy/2.0",
+  "name": "Oasis Engineering firm policy (example)",
+  "about": "An example of how Oasis configures the protocol. Every line is a firm choice and shows in the gate as firm policy, never as law. Copy it next to your job records as policy.json, fill in the firm and its engineers, and change what does not fit.",
+  "firm": {
+    "name": "Your Company",
+    "registrations": {},
+    "qualification": {}
+  },
+  "engineers": [],
+  "verification": {
+    "critical": "required",
+    "standard": "recommended",
+    "routine": "none"
+  },
+  "ai": {
+    "minimumReasoning": "high",
+    "critical": "highest-practical",
+    "levels": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "notes": [
+      "High reasoning, or an equivalent, is the default minimum for substantive AI engineering analysis.",
+      "For complex, unusual and safety-critical reasoning, use the most capable setting that is practical at the time.",
+      "An equivalent validated engineering workflow satisfies either line: record it on the tool as reasoning.equivalent.",
+      "Routine extraction, formatting and drafting may use any tool.",
+      "No provider or model is named. When a provider adds a level, add it to levels in order of capability."
+    ]
+  },
+  "tools": [],
+  "requirements": {
+    "OWN-DOCUMENTS": "block",
+    "VERIFY": "block",
+    "AI-MIN": "review",
+    "AI-CRITICAL": "advisory",
+    "AGREEMENT": "advisory",
+    "AI-DISCLOSURE": "off",
+    "INDEPENDENT-REVIEW": "off"
+  },
+  "retention": {
+    "firmYears": null
+  }
+}

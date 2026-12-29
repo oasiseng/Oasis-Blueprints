@@ -320,6 +320,10 @@
         "D4": "253321cdb854493f02cbaa31",
         "S3": "72a69260911a939ce1f8d22e",
         "D5": "575b60408c4a068bc6f87012"
+      },
+      "snapshot": {
+        "taken": "2026-11-10",
+        "basis": "acceptance"
       }
     },
     {
@@ -348,6 +352,10 @@
         "D4": "228a3eea53c112d4f7623a1a",
         "S3": "72a69260911a939ce1f8d22e",
         "D5": "df67b87491bfe187b123613f"
+      },
+      "snapshot": {
+        "taken": "2026-11-24",
+        "basis": "acceptance"
       }
     }
   ],

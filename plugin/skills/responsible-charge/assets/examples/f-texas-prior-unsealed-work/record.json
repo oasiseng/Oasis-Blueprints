@@ -316,6 +316,10 @@
         "D4": "8b533ec5588c2a418c2091f4",
         "S3": "72a69260911a939ce1f8d22e",
         "D5": "5c53f3f36fe349f8c13a1f77"
+      },
+      "snapshot": {
+        "taken": "2026-11-10",
+        "basis": "acceptance"
       }
     }
   ],
