@@ -121,15 +121,20 @@ def build_lite(dest):
     put("plugin/.claude-plugin/icon.png", plugin / ".claude-plugin" / "icon.png")
     put("skills/oasis-blueprints/references/sheet-standard.md", skill / "references" / "sheet-standard.md")
     text = (ROOT / "skills/oasis-blueprints/references/project-file.md").read_text(encoding="utf-8")
-    # the edition leaves out this sample and its reference page, so it does not point to them
+    # the edition leaves out this sample and its reference page, so it does not point to them. It names no image file
+    # either: the directory's automated review then refuses the icon
     for gone, instead in ((", `assets/samples/manufactured-home/project.json`", ""),
-                          ("[manufactured-home.md](manufactured-home.md)", "`manufactured-home.md` in the full edition")):
+                          ("[manufactured-home.md](manufactured-home.md)", "`manufactured-home.md` in the full edition"),
+                          ('"logo": "logo.png"', '"logo": ""')):
         if gone not in text:
             raise SystemExit("project-file.md no longer says %r: update build_lite" % gone)
         text = text.replace(gone, instead)
     head, _, rest = text.partition("\n")
     (skill / "references" / "project-file.md").write_text(head + "\n\n" + LITE_NOTE + rest.lstrip("\n"), encoding="utf-8")
-    put("skills/oasis-blueprints/assets/brand.example.json", skill / "assets" / "brand.example.json")
+    brand = json.loads((ROOT / "skills/oasis-blueprints/assets/brand.example.json").read_text(encoding="utf-8"))
+    brand["firm"]["logo"] = ""
+    (skill / "assets").mkdir(parents=True, exist_ok=True)
+    (skill / "assets" / "brand.example.json").write_text(json.dumps(brand, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for source in tracked("skills/oasis-blueprints/assets/samples", "library"):
         rel = source.relative_to("library") if source.parts[0] == "library" else None
         if source.suffix != ".json" or any(part.startswith(".") for part in source.parts):

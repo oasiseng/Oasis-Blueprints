@@ -145,6 +145,7 @@ FORBIDDEN_NAMES = {"claude.md", "claude.local.md", "agents.md", "requirements.tx
                    "pnpm-workspace.yaml", "hooks.json", ".lsp.json", "monitors.json", ".mcp.json"}
 
 
+IMAGE_NAME = re.compile(r"[\w-]{1,40}\.(png|jpe?g|gif|webp|svg|ico|bmp|tiff?|avif|woff2?|ttf|otf)\b", re.I)
 COMMUNITY_TEXT = 500 * 1024      # all files other than images, together
 
 
@@ -184,6 +185,8 @@ def community(plugin):
             out.append("not UTF-8: " + r)
             continue
         for n, line in enumerate(text.splitlines(), 1):
+            if IMAGE_NAME.search(line):
+                out.append("text names an image or font file, so the icon is refused: %s:%d %s" % (r, n, IMAGE_NAME.search(line).group(0)))
             if INSTALL_LINE.search(line):
                 out.append("install or download command shown in text (link to the tool's own instructions instead): %s:%d" % (r, n))
     return out
