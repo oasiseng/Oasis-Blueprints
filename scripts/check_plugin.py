@@ -145,10 +145,20 @@ FORBIDDEN_NAMES = {"claude.md", "claude.local.md", "agents.md", "requirements.tx
                    "pnpm-workspace.yaml", "hooks.json", ".lsp.json", "monitors.json", ".mcp.json"}
 
 
+COMMUNITY_TEXT = 500 * 1024      # all files other than images, together
+
+
+def text_size(plugin):
+    return sum(p.stat().st_size for p in plugin.rglob("*")
+               if p.is_file() and p.suffix.lower() not in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"))
+
+
 def community(plugin):
     """What the directory refuses from an organization that is not Verified, as far as files alone can show.
     -> list of messages; empty means the folder holds only what such an organization may ship."""
     out = ["%s: %s" % (reason, ", ".join(paths[:5]) + (" ..." if len(paths) > 5 else "")) for reason, paths in verified_only(plugin).items()]
+    if text_size(plugin) > COMMUNITY_TEXT:
+        out.append("more than 500 KiB of text: %.0f KiB" % (text_size(plugin) / 1024))
     for p in sorted(plugin.rglob("*")):
         r = p.relative_to(plugin).as_posix()
         if p.is_dir():
@@ -191,6 +201,7 @@ if __name__ == "__main__":
         for line in refused:
             print("REFUSED ", line)
         n = sum(1 for p in folder.rglob("*") if p.is_file())
+        print("text: %.0f of 500 KiB" % (text_size(folder) / 1024))
         print("%s: %d files. %d blocking, %d held, %d refused from an organization that is not Verified." % (folder, n, len(block), len(held), len(refused)))
         sys.exit(1 if block or held or refused else 0)
     block, held = check()
