@@ -31,17 +31,17 @@ states it on both sheets. A user's accent colour only tints their wordmark.
 ### Line colours: what a pipe or a wire carries
 
 Status comes first. But where several lines share one trench, "all new, all blue" does not say which is
-which, so each line takes a colour of its own. The kit keeps its colour, weight and dash in `PAL.line`.
+which, so each line takes a colour of its own.
 
-| Line | In the kit | Colour | Drawn as |
-|---|---|---|---|
-| Suction, on its way to a pump | `suction` | orange-brown `#b45309` | solid, the heaviest |
-| Vacuum | `vacuum` | ochre `#8a6d1d` | long dash |
-| Return, treated water going back | `return` | green `#0b7a4b` | solid |
-| Water features: jets, bubblers, fountains | `feature` | steel blue `#2563a8` | dash |
-| Fill and overflow | `fill` | plum `#7f3b66` | solid, thin |
-| Low-voltage conduit | `lowvolt` | purple `#6d3fb5` | short dash |
-| Bare copper bonding wire | `bond` | copper `#b45309` | solid, on the electrical sheet only |
+| Line | Colour | Drawn as |
+|---|---|---|
+| Suction, on its way to a pump | orange-brown | solid, the heaviest |
+| Vacuum | ochre | long dash |
+| Return, treated water going back | green | solid |
+| Water features: jets, bubblers, fountains | steel blue | dash |
+| Fill and overflow | plum | solid, thin |
+| Low-voltage conduit | purple | short dash |
+| Bare copper bonding wire | copper | solid, on the electrical sheet only |
 
 - A line keeps its colour on every view: plan, section, diagram, picture and steps.
 - Colour never works alone. Give every line a label or a key on the sheet. In a grey print, and to a
@@ -60,7 +60,7 @@ protecting. Say so in the caption. The swimming pool example uses both.
 - Say what to do, not what was considered. One action per step, in build order.
 - Sentence case in panels and notes; UPPER CASE only inside drawings, where it is the drafting
   convention and stays legible at half size.
-- Use the trade's ordinary abbreviations inside drawings only: (N), (E), O.C., TYP., V.I.F., SEE 4/S1.0.
+- Use the trade's ordinary abbreviations inside drawings only: new, existing, on center, typical, verify in field.
 - Name things the same way everywhere. If the plan says "column", the detail does not say "post".
 - Numbers carry units. Dimensions that are not confirmed carry ±.
 - Do not write an engineering requirement the user did not give. Write the open item instead.
@@ -81,7 +81,7 @@ protecting. Say so in the caption. The swimming pool example uses both.
 - Each open item shows three ways: in the red list on the cover, as a red count in every title block,
   and in red at the place on the drawing where it applies.
 - The status band reads "Draft · for engineer review · not for construction" until the status is
-  changed, and the audit refuses `permit` or `construction` while any item is open.
+  changed, and the audit refuses permit or construction while any item is open.
 - The title block keeps a blank box for the engineer of record's seal, signature and date. The kit
   never fills it.
 

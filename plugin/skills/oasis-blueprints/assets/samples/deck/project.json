@@ -81,7 +81,7 @@
 "notes":[
 {"title":"Scope","start":1,"items":["New freestanding wood deck. The deck is not attached to the house and takes no support from it.","Work marked **(N)** is new work under this permit."]},
 {"title":"Framing","start":3,"items":["**Footings.** Concrete, six locations. Size, depth and reinforcing: {footing}","**Posts.** Pressure-treated 6×6 on post bases. Base and anchor: {postBase}","**Beams.** (2) 2×10. Beam to post: {postCap}","**Joists.** 2×8 at 16 in. o.c. Joist to beam: {joistToBeam}","**Lateral stability.** {bracing}"]},
-{"title":"Before and during the work","start":8,"items":["Locate underground utilities before digging. [HOLD]","Member sizes shown are as proposed by the owner and are not confirmed until the engineer closes the open items on this sheet.","Connectors are shown schematically. Install connectors per the manufacturer's instructions."]}
+{"title":"Before and during the work","start":8,"items":["Locate underground utilities before digging. [HOLD]","Member sizes shown are as proposed by the owner and are not confirmed until the engineer closes the open items on this sheet.","Connectors are shown schematically. Place connectors per the manufacturer's instructions."]}
 ],
 "criteria":[
 {"k":"Use","v":"Residential deck"},

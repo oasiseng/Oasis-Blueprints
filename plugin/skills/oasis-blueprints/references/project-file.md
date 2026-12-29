@@ -11,7 +11,7 @@ address, a new note or an engineer's answer is an edit to this file and a rebuil
 | Key | Required | What it is |
 |---|---|---|
 | `schema` | no | `"oasis-blueprints/0.2"` |
-| `jobType` | yes | Which drawing code to use: `sunroom`, `deck`, `manufactured-home`, `library`, or the name of your own `<jobType>.js` |
+| `jobType` | yes | Which drawing code to use: `sunroom`, `deck`, `manufactured-home`, `library`, or a short name for another scope |
 | `status` | no | `draft` (default), `review`, `permit`, `construction`. See below |
 | `firm` | no | Company block. Usually left out and supplied by `brand.json` |
 | `project` | yes | Title block: what and where |
@@ -27,17 +27,16 @@ address, a new note or an engineer's answer is an edit to this file and a rebuil
 | `criteria` | no | Design criteria table. Blank values print as a red Engineer chip |
 | `openItems` | no | What the engineer or the field still owes |
 | `sheets` | no | Sheet list. Defaults to a cover and a field sheet |
-| `credit` | no | `true` prints one small grey line in the bottom margin of every sheet, outside the border: "Drawn with Oasis-Blueprints · oasisengineering.com/blueprints". Left out (the default), nothing is printed. See below |
+| `credit` | no | `true` prints one small grey line in the bottom margin of every sheet, outside the border: "Drawn with Oasis-Blueprints" and our web address. Left out (the default), nothing is printed. See below |
 
 ## `firm` (or `brand.json`)
 
 ```json
 { "name": "Your Company, LLC", "wordmark": "Your Company", "logo": "", "accent": "#1f63d6",
-  "lines": ["123 Main St", "City, ST 00000", "Firm license no. 00000", "P: 000-000-0000", "www.example.com"] }
+  "lines": ["123 Main St", "City, ST 00000", "Firm license no. 00000", "P: 000-000-0000", "Website"] }
 ```
 
-`logo` is a path (relative to the project file or the brand file) or a `data:` URI; the full edition embeds
-it. Without a logo the first word of `wordmark` is set large and the rest small. `accent` colours the
+`logo` is a path (relative to the project file or the brand file); the full edition embeds it. Without a logo the first word of `wordmark` is set large and the rest small. `accent` colours the
 wordmark only: it does not change the blue that means "new work". `brand.json` may hold these keys
 directly or under `"firm"`. Values in the project's own `firm` win.
 
@@ -45,7 +44,7 @@ directly or under `"firm"`. Values in the project's own `firm` win.
 
 `title` (required, short: "Rear Sunroom"), `subtitle`, `number`, `address`, `locality` (city, state,
 zip), `permit`, `relatedPermit`, `relatedScope`, `use` (one line under the cover headline).
-A blank `number`, `locality` or `people.drawnBy` adds an automatic "Title block" open item.
+A blank `number`, `locality` or `drawnBy` adds an automatic "Title block" open item.
 
 ## `geometry`
 
@@ -194,6 +193,6 @@ Only move past `review` when the user says the engineer has closed every item.
 
 Off by default: a set carries no credit unless its project file sets `"credit": true`. When set, every
 sheet shows one line of 6 pt grey text in the bottom margin, outside the border, and it prints in the PDF:
-`Drawn with Oasis-Blueprints · oasisengineering.com/blueprints`. It is never in the title block or the
+"Drawn with Oasis-Blueprints" and our web address. It is never in the title block or the
 drawing area. The wording is fixed in the full edition. The option is set per project file;
-there is no setting that turns it on for every set. The public example sets in `examples/sheet-sets/` use it.
+there is no setting that turns it on for every set.

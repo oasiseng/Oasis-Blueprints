@@ -1,12 +1,5 @@
 {
 "schema":"oasis-blueprints/type-map/0.1",
-"_about":[
-"Joins the three vocabularies in this repository so a project type can be looked up in one place:",
-"the skill's job types (skills/oasis-blueprints/assets/views), the drawing-map project types and sheet kinds",
-"(library/drawing-map/taxonomy.json, sheet_kinds.json) and the detail categories (library/details/<collection>/index.json).",
-"It says where to look, not what a job needs. The drawing map counts what past sets contained and a library detail",
-"is the engineer's drawing: the engineer of record decides which sheets and details go on a set."
-],
 "job_types":[
 {"job_type":"deck","draws":"Freestanding rectangular deck on posts and footings","field_sheet_covers":["floor_framing_plan","sections","details","view_3d","assembly_steps"],"drawing_map":[{"type":"deck","variants":["freestanding"]}]},
 {"job_type":"sunroom","draws":"Sloped roof on posts against a house","field_sheet_covers":["roof_framing_plan","sections","elevations","details","view_3d","assembly_steps"],"drawing_map":[{"type":"patio-lanai-addition","variants":["sunroom-monoslope","sunroom","covered-porch","covered-patio"]}]},
