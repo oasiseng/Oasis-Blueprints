@@ -63,6 +63,15 @@ export default defineConfig({
 					],
 				},
 				{
+					label: 'Taking over plans',
+					items: [
+						{ label: 'Responsible Charge Protocol', slug: 'responsible-charge/protocol' },
+						{ label: 'What the rules say', slug: 'responsible-charge/rules' },
+						{ label: 'Contract and client wording', slug: 'responsible-charge/engagement' },
+						{ label: 'What the assistant is told', slug: 'responsible-charge/assistant' },
+					],
+				},
+				{
 					label: 'Reference',
 					items: [
 						{ slug: 'reference/project-file' },

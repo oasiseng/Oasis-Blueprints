@@ -12,6 +12,7 @@ Full documentation, with built examples you can open: <https://docs.oasisenginee
 | Component | What it does |
 |---|---|
 | Skill `oasis-blueprints` | Drafts a sheet set from your project information: cover sheet, true-scale plans, sections and details, general notes, and a title block with your own company and logo. Includes a library of standard construction details and a map of what a typical set of each project type contains. |
+| Skill `responsible-charge` | For a licensed engineer asked to seal plans that an owner, a contractor or an AI drew. Sets the job up as the engineer's own design, keeps the record that shows it, and checks that record. It never seals or approves. |
 | Skill `sheet-video` | Makes a narrated, captioned video (a self-contained HTML player and a 1080p MP4) from a drawing set and a script, in your branding. |
 | Agent `sheet-video` | Runs the video skill start to finish. |
 
@@ -30,6 +31,7 @@ Ask in plain words, and attach what you have (a survey, photos, a sketch, dimens
 - "Draw a permit set for a 12 by 16 ft deck attached to my house."
 - "Make a site plan sheet from this survey, with the proposed swale."
 - "Make a two-minute video that walks an owner through this plan set."
+- "A client sent me these AI-drawn plans to stamp. What do I have to do first?"
 
 Claude drafts the set, shows you the sheets, and lists every engineering question it could not answer from what
 you gave it. Those open items print in red on the sheets.
@@ -55,6 +57,12 @@ or a video. All scripts are readable Python and JavaScript in this folder.
   nothing. If they are missing, Claude may offer to install them with `pip install playwright` and
   `playwright install chromium`; that downloads from PyPI and from Playwright's download servers.
 
+**Responsible charge skill (`responsible-charge`)**
+
+- `scripts/gate.py` reads the job record you name and the files that record lists, and prints what is open. It writes a
+  new record or the rules page only when you ask for one, and changes a record only to fill in file fingerprints. Python
+  standard library only, no network requests.
+
 **Video skill (`sheet-video`)**
 
 - `scripts/setup.py` runs once per machine, only when you ask for a video. It installs six Python packages from
@@ -74,6 +82,7 @@ machine.
 ## What is in this folder
 
 - `skills/oasis-blueprints/`: the drawing skill, its kit, the detail library and the drawing map
+- `skills/responsible-charge/`: the protocol, the rules behind it, contract wording, and the gate
 - `skills/sheet-video/`: the video skill and its scripts
 - `agents/sheet-video.md`: the video agent
 - `LICENSE`: MIT

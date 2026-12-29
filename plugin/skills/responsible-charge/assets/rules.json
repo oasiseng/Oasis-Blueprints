@@ -1,0 +1,497 @@
+{
+  "schema": "responsible-charge-rules/0.1",
+  "intro": [
+    "What each board's own text says about an engineer taking over plans that someone else drew. Florida and Texas come first and are the most complete.",
+    "Each line is our short reading of the source, not the rule itself. Open the link before you rely on it. **Rule** and **Statute** are law in that state. **Board guidance**, **Position statement**, **Model rule** and **Ethics opinion** are not law, though they show how boards and the profession read it. This page is not legal advice, and no board has reviewed it."
+  ],
+  "requirements": {
+    "license": "Hold an active license in the project's state, through a firm that may practice there",
+    "competence": "Work only in areas you are competent in",
+    "ownWork": "Seal only work you did or directly supervised",
+    "designScope": "Be engaged to design, not only to review or approve",
+    "clientContact": "Be in direct contact with the client before the work starts",
+    "decideFirst": "Make or approve each engineering decision before it goes on the sheets",
+    "alternatives": "Weigh the alternatives yourself",
+    "authority": "Have the authority to change the design, and use it",
+    "knowledge": "Be able to answer for every main decision",
+    "software": "Answer for what software and AI produce",
+    "records": "Keep the calculations and the sealed documents",
+    "sealedByOther": "Follow the successor path when another engineer already sealed the plans",
+    "unlicensed": "Do not help an unlicensed person practice engineering"
+  },
+  "packs": [
+    {
+      "id": "FL",
+      "name": "Florida",
+      "board": "Florida Board of Professional Engineers",
+      "edition": "Statutes read in the 2026 edition; rules as posted by Cornell's Legal Information Institute and the Florida Department of State.",
+      "checked": "2026-12-29",
+      "summary": "Florida has the most detailed test. The engineer makes the decisions, or approves them before they are carried out, weighs the alternatives, and can answer questions about all of it. No Florida rule we found names AI, and none sets a number of changes.",
+      "rules": {
+        "license": [
+          {
+            "kind": "board guidance",
+            "cite": "FBPE, Regulation in the AI Era (Oct 2025)",
+            "url": "https://fbpe.org/regulation-in-the-ai-era/",
+            "says": "Engineering offered to the public in Florida is done under the responsible charge of a Florida engineer, even when the drafting or analysis happens elsewhere."
+          }
+        ],
+        "competence": [
+          {
+            "kind": "rule",
+            "cite": "61G15-19.001(6)(b) and (c), F.A.C.",
+            "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G15-19-001",
+            "says": "It is misconduct to take on, or seal, work in an area where training or experience is lacking."
+          }
+        ],
+        "ownWork": [
+          {
+            "kind": "statute",
+            "cite": "s. 471.033(1)(j), F.S.",
+            "url": "https://m.flsenate.gov/Statutes/471.033",
+            "says": "Sealing final documents that the engineer neither prepared nor had under responsible supervision, direction or control is a ground for discipline."
+          },
+          {
+            "kind": "rule",
+            "cite": "61G15-23.001(3), F.A.C.",
+            "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G15-23-001",
+            "says": "An engineer may seal only documents whose preparation and production he or she had in responsible charge."
+          }
+        ],
+        "designScope": [
+          {
+            "kind": "rule",
+            "cite": "61G15-18.011(1), F.A.C.",
+            "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G15-18-011",
+            "says": "No rule we found bans a review-only job in those words. The definition of responsible charge still asks for control over the engineering decisions, which a review of finished plans does not give."
+          }
+        ],
+        "decideFirst": [
+          {
+            "kind": "rule",
+            "cite": "61G15-18.011(1)(a), F.A.C.",
+            "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G15-18-011",
+            "says": "The engineer makes the decisions that affect public safety, or reviews and approves them before they are put into effect."
+          }
+        ],
+        "alternatives": [
+          {
+            "kind": "rule",
+            "cite": "61G15-18.011(1)(a) and (b), F.A.C.",
+            "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G15-18-011",
+            "says": "Choosing and comparing alternatives, and choosing the design standards, methods and materials, are the engineer's own decisions."
+          }
+        ],
+        "authority": [
+          {
+            "kind": "rule",
+            "cite": "61G15-18.011(1)(c), F.A.C.",
+            "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G15-18-011",
+            "says": "The engineer has full charge of the engineering, is satisfied with it, and can review it at any point."
+          }
+        ],
+        "knowledge": [
+          {
+            "kind": "rule",
+            "cite": "61G15-18.011(1)(c), F.A.C.",
+            "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G15-18-011",
+            "says": "One test is whether the engineer can answer questions about the criteria, codes, methods, materials and alternatives, in enough detail to show who was in charge."
+          }
+        ],
+        "software": [
+          {
+            "kind": "rule",
+            "cite": "61G15-30.008, F.A.C.",
+            "url": "https://flrules.org/gateway/notice_Files.asp?ID=2057678",
+            "says": "The engineer is responsible for the results of any software or hardware used in the engineering."
+          },
+          {
+            "kind": "board guidance",
+            "cite": "FBPE, Regulation in the AI Era (Oct 2025)",
+            "url": "https://fbpe.org/regulation-in-the-ai-era/",
+            "says": "AI may help with the work. It does not replace the engineer's judgment or accountability."
+          }
+        ],
+        "records": [
+          {
+            "kind": "rule",
+            "cite": "61G15-30.009, F.A.C.",
+            "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G15-30-009",
+            "says": "Keep a copy of the sealed documents and all related calculations for at least three years from the sealing date."
+          }
+        ],
+        "sealedByOther": [
+          {
+            "kind": "rule",
+            "cite": "61G15-27.001, F.A.C., with s. 471.025(4), F.S.",
+            "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G15-27-001",
+            "says": "Notify the original engineer by a method you can prove, rework the whole design, and keep calculations, site visits and research ready to show. The plans need not be redrawn. Remove the original title block, seal and signature."
+          }
+        ],
+        "unlicensed": [
+          {
+            "kind": "statute",
+            "cite": "s. 455.227(1)(j), F.S.",
+            "url": "https://m.flsenate.gov/Statutes/455.227",
+            "says": "Helping an unlicensed person or business practice a profession unlawfully is a ground for discipline."
+          }
+        ]
+      },
+      "notChecked": [
+        "how a business qualifies to offer engineering in Florida",
+        "local plan review and product approval requirements"
+      ],
+      "ask": "For a binding answer on your own facts, Florida's route is a petition for a declaratory statement under s. 120.565, F.S."
+    },
+    {
+      "id": "TX",
+      "name": "Texas",
+      "board": "Texas Board of Professional Engineers and Land Surveyors",
+      "edition": "Rules read from the Board's handbook effective December 10, 2026.",
+      "checked": "2026-12-29",
+      "summary": "Texas is the plainest. An engineer seals work he or she did or directly supervised. The Board's ethics training has a close match to this situation: a client who is not an engineer hands over his own site plan, the engineer seals it on the spot, and the Board calls it a violation.",
+      "rules": {
+        "license": [
+          {
+            "kind": "rule",
+            "cite": "22 TAC 137.77(a), (b) and (h)",
+            "url": "https://pels.texas.gov/downloads/lawrules.pdf",
+            "says": "A firm must be registered before it offers or performs engineering, employ a full-time Texas license holder, and show its name and registration number on engineering documents."
+          },
+          {
+            "kind": "rule",
+            "cite": "22 TAC 137.37(a)(2)",
+            "url": "https://pels.texas.gov/downloads/lawrules.pdf",
+            "says": "Sealing with a license that is inactive, expired, suspended or revoked is misconduct."
+          }
+        ],
+        "competence": [
+          {
+            "kind": "rule",
+            "cite": "22 TAC 137.59",
+            "url": "https://pels.texas.gov/downloads/lawrules.pdf",
+            "says": "Practice only in areas of competence."
+          }
+        ],
+        "ownWork": [
+          {
+            "kind": "rule",
+            "cite": "22 TAC 137.33(b)",
+            "url": "https://pels.texas.gov/downloads/lawrules.pdf",
+            "says": "Seal only work you did or that was done under your direct supervision, or standards you reviewed and selected. Sealing takes on full professional responsibility."
+          }
+        ],
+        "designScope": [
+          {
+            "kind": "board guidance",
+            "cite": "Texas Board ethics slides on 22 TAC 137.33(b) (2018)",
+            "url": "https://www.aiche.org/sites/default/files/community/258271/aiche-community-site-page/258701/2018-11-27augustethicsaiche.pdf",
+            "says": "\"It is not enough to review and seal the work of another person.\" The example is a client's own site plan."
+          },
+          {
+            "kind": "board guidance",
+            "cite": "Texas Board eNews supplement (Mar 2022)",
+            "url": "https://pels.texas.gov/newsletters/20220317_eNewsSupplement.html",
+            "says": "The Board calls a seal on work the engineer did not prepare plan stamping, and treats it as misrepresentation."
+          }
+        ],
+        "decideFirst": [
+          {
+            "kind": "rule",
+            "cite": "22 TAC 131.2(12)",
+            "url": "https://pels.texas.gov/downloads/lawrules.pdf",
+            "says": "Direct supervision means the engineer makes the decisions, or reviews and approves proposed ones, before they take effect."
+          }
+        ],
+        "authority": [
+          {
+            "kind": "rule",
+            "cite": "22 TAC 131.2(12)",
+            "url": "https://pels.texas.gov/downloads/lawrules.pdf",
+            "says": "The engineer keeps control over the decisions, in person or through communication devices."
+          }
+        ],
+        "knowledge": [
+          {
+            "kind": "rule",
+            "cite": "22 TAC 131.2(12)",
+            "url": "https://pels.texas.gov/downloads/lawrules.pdf",
+            "says": "Direct supervision includes detailed professional knowledge of the work."
+          }
+        ],
+        "software": [
+          {
+            "kind": "board guidance",
+            "cite": "Policy Advisory Opinion 71 (Nov 2024)",
+            "url": "https://www.pels.texas.gov/nm/2024/pao-71-response.pdf",
+            "says": "AI software is a tool. Check its output, stay inside your competence, and know how it stores client information. The opinion does not discuss plans drawn by the public with AI."
+          }
+        ],
+        "sealedByOther": [
+          {
+            "kind": "rule",
+            "cite": "22 TAC 137.33(i)",
+            "url": "https://pels.texas.gov/downloads/lawrules.pdf",
+            "says": "Notify the first engineer in writing as soon as you accept the job. Seal your changes and take responsibility for them and their effects."
+          }
+        ],
+        "unlicensed": [
+          {
+            "kind": "rule",
+            "cite": "22 TAC 137.63(c)(1)",
+            "url": "https://pels.texas.gov/downloads/lawrules.pdf",
+            "says": "Do not aid or abet unlawful practice by an unlicensed person or business."
+          },
+          {
+            "kind": "statute",
+            "cite": "Tex. Occ. Code 1001.056",
+            "url": "https://texas.public.law/statutes/tex._occ._code_section_1001.056",
+            "says": "An owner may draw plans for a private dwelling without a license, as long as nobody claims or implies that engineering services are offered. Windstorm certification and some slabs on expansive soil fall outside that exemption."
+          }
+        ]
+      },
+      "notFound": {
+        "records": "We found no retention period in 22 TAC 137.33. We suggest keeping the file as long as your insurer advises, and never less than three years."
+      },
+      "notChecked": [
+        "Texas Department of Insurance windstorm certification"
+      ],
+      "ask": "The Board writes advisory opinions at the request of any interested person (Tex. Occ. Code 1001.601). Its AI opinion leaves this situation open.",
+      "requires": [
+        "firmRegistration"
+      ]
+    },
+    {
+      "id": "MO",
+      "name": "Missouri",
+      "board": "Missouri's licensing board for engineers",
+      "edition": "Statutes read on the Revisor of Statutes site; the rule as posted by Cornell's Legal Information Institute, effective December 30, 2021.",
+      "checked": "2026-12-29",
+      "summary": "Missouri writes the line into its rule. An engineer who is hired only to review and approve plans drawn by the client's unlicensed people does not meet it.",
+      "rules": {
+        "license": [
+          {
+            "kind": "statute",
+            "cite": "s. 327.191 and s. 327.401, RSMo",
+            "url": "https://revisor.mo.gov/main/OneSection.aspx?section=327.191",
+            "says": "Practicing engineering takes a Missouri license, and a corporation needs a certificate of authority."
+          }
+        ],
+        "competence": [
+          {
+            "kind": "statute",
+            "cite": "s. 327.411, RSMo",
+            "url": "https://revisor.mo.gov/main/OneSection.aspx?section=327.411",
+            "says": "Offer only services you are qualified for by education, training and experience."
+          }
+        ],
+        "ownWork": [
+          {
+            "kind": "statute",
+            "cite": "s. 327.411, RSMo",
+            "url": "https://revisor.mo.gov/main/OneSection.aspx?section=327.411",
+            "says": "The engineer prepares the documents or personally supervises their preparation, and is personally responsible for what is sealed."
+          }
+        ],
+        "designScope": [
+          {
+            "kind": "rule",
+            "cite": "20 CSR 2030-13.010(4)(C)",
+            "url": "https://www.law.cornell.edu/regulations/missouri/20-CSR-2030-13-010",
+            "says": "The engineer is not hired solely to review and approve documents prepared by the client's unlicensed people, employees or contractors."
+          }
+        ],
+        "clientContact": [
+          {
+            "kind": "rule",
+            "cite": "20 CSR 2030-13.010(4)(A)",
+            "url": "https://www.law.cornell.edu/regulations/missouri/20-CSR-2030-13-010",
+            "says": "The engineer, or someone in the firm, is in direct contact with the client who asks for the work."
+          }
+        ],
+        "decideFirst": [
+          {
+            "kind": "rule",
+            "cite": "20 CSR 2030-13.010(4)(B)",
+            "url": "https://www.law.cornell.edu/regulations/missouri/20-CSR-2030-13-010",
+            "says": "The engineer gives the first design direction, supervises each step, and has input before the documents are finished."
+          }
+        ],
+        "authority": [
+          {
+            "kind": "rule",
+            "cite": "20 CSR 2030-13.010(4)(D)",
+            "url": "https://www.law.cornell.edu/regulations/missouri/20-CSR-2030-13-010",
+            "says": "The engineer reviews the final documents and can make, and does make, the changes that are needed."
+          }
+        ],
+        "knowledge": [
+          {
+            "kind": "rule",
+            "cite": "20 CSR 2030-13.010(3)",
+            "url": "https://www.law.cornell.edu/regulations/missouri/20-CSR-2030-13-010",
+            "says": "The engineer can personally answer any question about the main design decisions."
+          }
+        ],
+        "sealedByOther": [
+          {
+            "kind": "rule",
+            "cite": "20 CSR 2030-13.010(4)(E)",
+            "url": "https://www.law.cornell.edu/regulations/missouri/20-CSR-2030-13-010",
+            "says": "A successor performs the professional services, keeps a complete design file, and carries the burden of showing it. Drafting need not be redone."
+          }
+        ]
+      },
+      "notChecked": [
+        "record retention",
+        "any statement on AI"
+      ]
+    },
+    {
+      "id": "OR",
+      "name": "Oregon",
+      "board": "Oregon State Board of Examiners for Engineering and Land Surveying",
+      "edition": "Statutes read on the Legislature's site; board guidance from its 2026 manual for building officials.",
+      "checked": "2026-12-29",
+      "summary": "Oregon tells building officials not to send owner-drawn plans to an engineer for review and a stamp, and not to accept a review letter in place of stamped documents.",
+      "rules": {
+        "license": [
+          {
+            "kind": "statute",
+            "cite": "ORS 672.109",
+            "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors672.html",
+            "says": "An engineer licensed elsewhere may ask for one temporary permit of up to six months."
+          }
+        ],
+        "competence": [
+          {
+            "kind": "board guidance",
+            "cite": "OSBEELS manual for building officials (2026), FAQ 14",
+            "url": "https://www.oregon.gov/osbeels/Documents/Resources%20for/2026_ReferenceManualBuildingOfficials.pdf",
+            "says": "Stamp only work within your competence and under your direct supervision and control."
+          }
+        ],
+        "ownWork": [
+          {
+            "kind": "statute",
+            "cite": "ORS 672.020(2)",
+            "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors672.html",
+            "says": "The seal certifies that the document was prepared by the engineer or under the engineer's supervision and control."
+          }
+        ],
+        "designScope": [
+          {
+            "kind": "board guidance",
+            "cite": "OSBEELS manual for building officials (2026), FAQ 12 and 29",
+            "url": "https://www.oregon.gov/osbeels/Documents/Resources%20for/2026_ReferenceManualBuildingOfficials.pdf",
+            "says": "Suggesting that an owner have an engineer review and stamp non-exempt drawings is contrary to law, and a letter of adequacy cannot replace stamped documents."
+          }
+        ],
+        "decideFirst": [
+          {
+            "kind": "statute",
+            "cite": "ORS 672.002(10)",
+            "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors672.html",
+            "says": "Supervision and control means setting the nature of the work, directing and guiding its preparation, approving it and answering for it."
+          }
+        ],
+        "records": [
+          {
+            "kind": "rule",
+            "cite": "OAR 820-025-0025, in the OSBEELS manual",
+            "url": "https://www.oregon.gov/osbeels/Documents/Resources%20for/2026_ReferenceManualBuildingOfficials.pdf",
+            "says": "Each engineer prepares separate drawings and calculations that show exactly what he or she designed."
+          }
+        ]
+      },
+      "notChecked": [
+        "successor engineer rules",
+        "record retention",
+        "any statement on AI"
+      ]
+    },
+    {
+      "id": "US",
+      "name": "National guidance",
+      "board": "NSPE and NCEES, with North Carolina's AI guidelines",
+      "edition": "Read from each organization's own page, or as sent out by a state board.",
+      "checked": "2026-12-29",
+      "summary": "None of this is law. It is where the profession has said the most about AI.",
+      "rules": {
+        "competence": [
+          {
+            "kind": "model rule",
+            "cite": "NCEES Model Rules 240.15(B) (2026)",
+            "url": "https://ncees.org/wp-content/uploads/2016/01/Model-Rules_2026_web.pdf",
+            "says": "Take on work only when education or experience qualifies you for it."
+          }
+        ],
+        "ownWork": [
+          {
+            "kind": "model rule",
+            "cite": "NCEES Model Rules 240.20(D) (2026)",
+            "url": "https://ncees.org/wp-content/uploads/2016/01/Model-Rules_2026_web.pdf",
+            "says": "Seal only work under your responsible charge and within your competence."
+          }
+        ],
+        "designScope": [
+          {
+            "kind": "position statement",
+            "cite": "NSPE Position Statement 10-1778 (2019)",
+            "url": "https://www.nspe.org/nspe-advocacy/explore-issues/professional-policies-and-position-statements/responsible-charge",
+            "says": "Reviewing drawings after they are prepared, without taking part in the design, is not responsible charge."
+          }
+        ],
+        "decideFirst": [
+          {
+            "kind": "position statement",
+            "cite": "NSPE Position Statement 10-1778 (2019)",
+            "url": "https://www.nspe.org/nspe-advocacy/explore-issues/professional-policies-and-position-statements/responsible-charge",
+            "says": "The engineer takes part from the first idea to the finished design."
+          }
+        ],
+        "knowledge": [
+          {
+            "kind": "board guidance",
+            "cite": "North Carolina Board AI guidelines, sections I and III (July 2025)",
+            "url": "https://www.ncbels.org/wp-content/uploads/2025/07/Guidelines-on-the-Use-of-Artificial-Intelligence-in-Engineering-and-Surveying-Services-FINAL.pdf",
+            "says": "The licensee understands AI results fully and can reproduce them without the AI. Written for North Carolina, and the clearest benchmark we found."
+          }
+        ],
+        "software": [
+          {
+            "kind": "ethics opinion",
+            "cite": "NSPE Board of Ethical Review Case 24-2 (2024)",
+            "url": "https://www.nspe.org/career-growth/ethics/board-ethical-review-cases/use-artificial-intelligence-engineering-practice",
+            "says": "Using AI is not unethical in itself. Sealing AI-made plans after a quick look was. The engineer guides the AI, makes the decisions and checks the output at least as closely as a person's work."
+          },
+          {
+            "kind": "position statement",
+            "cite": "NCEES Position Statement 6.10 (2025)",
+            "url": "https://dopl.idaho.gov/wp-content/uploads/2026/01/IPELS-AI-Statement.pdf",
+            "says": "Run your own checks before using AI results, and document the methods, data sources and assumptions."
+          }
+        ],
+        "records": [
+          {
+            "kind": "board guidance",
+            "cite": "North Carolina Board AI guidelines, sections II and V (July 2025)",
+            "url": "https://www.ncbels.org/wp-content/uploads/2025/07/Guidelines-on-the-Use-of-Artificial-Intelligence-in-Engineering-and-Surveying-Services-FINAL.pdf",
+            "says": "Keep records of AI inputs, outputs and the checks made on them, enough to support a claim of responsible charge."
+          }
+        ],
+        "sealedByOther": [
+          {
+            "kind": "model rule",
+            "cite": "NCEES Model Rules 240.20(F) (2026)",
+            "url": "https://ncees.org/wp-content/uploads/2016/01/Model-Rules_2026_web.pdf",
+            "says": "The successor performs all the professional services and keeps a complete design file: criteria, calculations, code research and needed changes. Drafting need not be redone. The burden of proof is the successor's."
+          }
+        ]
+      },
+      "notChecked": [
+        "your insurer's position on taking over plans you did not start"
+      ]
+    }
+  ]
+}

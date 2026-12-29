@@ -43,6 +43,11 @@ imply regulatory approval, certification, or endorsement of Oasis-Blueprints.
 **Bottom line: AI assists with drafting. Qualified professionals remain responsible for engineering, verification, and
 approval.**
 
+## When the plans came from someone else
+
+An owner, a contractor or another AI may hand over plans that look finished. They are the brief, not the design. What an
+engineer has to do before sealing anything is in the [Responsible Charge Protocol](/responsible-charge/protocol/).
+
 ## What the kit does and does not check
 
 The kit draws and checks layout: every view at its stated scale, nothing overflowing its box. It does not design or

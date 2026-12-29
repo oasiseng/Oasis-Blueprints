@@ -44,6 +44,10 @@ ALLOW = {
     ("phone number", "800-432-4770"),
     # Florida Product Approval number of a roofing product, a public product listing and not a permit
     ("permit-like number", "FL19979"),
+    # Published rule numbers cited by the responsible-charge skill, not job data: Missouri's 20 CSR 2030-13.010 as it is
+    # written in its web address, and Oregon's OAR 820-025-0025, which has the shape of a phone number
+    ("permit-like number", "CSR-2030-13-010"),
+    ("phone number", "820-025-0025"),
     # Florida Product Approval numbers in the product approval schedule of the residential set example (doors, windows,
     # connectors, sheathing, soffit and roofing). Public product listings, not permits. Scoped to these two files, so
     # an FL number anywhere else still fails.

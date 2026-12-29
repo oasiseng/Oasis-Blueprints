@@ -4,6 +4,16 @@ Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what change
 
 ## Unreleased
 
+- New skill, `responsible-charge`: what a licensed engineer has to do before sealing a job that arrives as plans an owner,
+  a contractor or an AI drew. It holds a short protocol (three tests for independent work, ten decisions that have to be
+  the engineer's, eight steps, who does what), what the boards' own text says in Florida, Texas, Missouri and Oregon with
+  links and the date read, contract and client wording, and `gate.py`, which checks the job's record. The gate stops when
+  the job is set up as "review and stamp", when a decision was made after the sheets were drawn, when a source or a reason
+  leans on the client's set, when an open item is left on the sheets, or when a file changed after it was checked. It never
+  calls a set approved or sealed. Version 0.1; no board has reviewed it.
+- The drawing skill treats plans that someone else drew as the brief: their engineering values come in as open items
+  until the engineer decides them.
+
 - Window openings now have a browser starter and matching Node command. ChatGPT or another assistant
   can prepare measurements for the same three-sheet template, with a layout check before download.
   The example also rebuilds from its own public HTML without rewriting the tracked wind results.
