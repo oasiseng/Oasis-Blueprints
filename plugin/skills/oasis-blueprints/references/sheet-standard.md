@@ -28,6 +28,32 @@ picture showing only what that step adds. Bottom: the connection details at larg
 The same code is used on every view, in the picture, in the facts and in the notes, and the legend
 states it on both sheets. A user's accent colour only tints their wordmark.
 
+### Line colours: what a pipe or a wire carries
+
+Status comes first. But where several lines share one trench, "all new, all blue" does not say which is
+which, so each line takes a colour of its own. The kit keeps its colour, weight and dash in `PAL.line`.
+
+| Line | In the kit | Colour | Drawn as |
+|---|---|---|---|
+| Suction, on its way to a pump | `suction` | orange-brown `#b45309` | solid, the heaviest |
+| Vacuum | `vacuum` | ochre `#8a6d1d` | long dash |
+| Return, treated water going back | `return` | green `#0b7a4b` | solid |
+| Water features: jets, bubblers, fountains | `feature` | steel blue `#2563a8` | dash |
+| Fill and overflow | `fill` | plum `#7f3b66` | solid, thin |
+| Low-voltage conduit | `lowvolt` | purple `#6d3fb5` | short dash |
+| Bare copper bonding wire | `bond` | copper `#b45309` | solid, on the electrical sheet only |
+
+- A line keeps its colour on every view: plan, section, diagram, picture and steps.
+- Colour never works alone. Give every line a label or a key on the sheet. In a grey print, and to a
+  colour-blind reader, several of these look alike.
+- Equipment stays blue, because it is new work. The mark of a fitting on a plan takes the colour of its
+  line. Existing lines stay grey.
+- Red stays the engineer's and the hold orange stays the hold's. No line takes either.
+- A sheet with one kind of line needs none of this. Blue is enough.
+
+On a child barrier sheet, green marks what keeps a child out and orange marks an opening that still needs
+protecting. Say so in the caption. The swimming pool example uses both.
+
 ## Words
 
 - Headline: one short sentence, plain words, the whole job. "New rafters, new columns, same sunroom."
