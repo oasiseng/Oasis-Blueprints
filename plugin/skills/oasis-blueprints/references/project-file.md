@@ -1,6 +1,6 @@
 # The project file
 
-> This reference comes from the full Oasis Blueprints edition. The scripts and view files it names (`build.py`, `print.py`, `assets/views/`, `assets/kit/`) are part of that edition, not this one. Use it here for the format of the project file.
+> This reference comes from the full Oasis Blueprints edition. The scripts it names are part of that edition, not this one. Use it here for the format of the project file.
 
 One JSON file per job. Everything on the sheets that is not linework comes from here, so a change of
 address, a new note or an engineer's answer is an edit to this file and a rebuild. Complete examples:
@@ -36,7 +36,7 @@ address, a new note or an engineer's answer is an edit to this file and a rebuil
   "lines": ["123 Main St", "City, ST 00000", "Firm license no. 00000", "P: 000-000-0000", "www.example.com"] }
 ```
 
-`logo` is a path (relative to the project file or the brand file) or a `data:` URI; build.py embeds
+`logo` is a path (relative to the project file or the brand file) or a `data:` URI; the full edition embeds
 it. Without a logo the first word of `wordmark` is set large and the rest small. `accent` colours the
 wordmark only: it does not change the blue that means "new work". `brand.json` may hold these keys
 directly or under `"firm"`. Values in the project's own `firm` win.
@@ -156,9 +156,8 @@ A library detail is a drawing converted from CAD and kept as data, one `<id>.jso
 ]
 ```
 
-- `library` is the folder that holds the detail files (directly, in its `kit` subfolder, or one folder below either). `build.py`
-  also takes `--library <folder>`. Without either, the standalone ZIP uses `assets/library/details/`
-  inside the installed skill; a repository checkout falls back to `library/details/` at the repository root. The details a set uses are embedded in the built file.
+- `library` is the folder that holds the detail files (directly, in its `kit` subfolder, or one folder below either). Without it,
+  the full edition uses the library it carries. The details a set uses are embedded in the built file.
 - An entry is an id, or `{ id, title?, note? }` to rename a detail on this sheet or add a short note.
 - Rows fill left to right in the order given. If the audit says a drawing is too tall for its box, the
   sheet is too full: move details to another `details` sheet.
@@ -196,5 +195,5 @@ Only move past `review` when the user says the engineer has closed every item.
 Off by default: a set carries no credit unless its project file sets `"credit": true`. When set, every
 sheet shows one line of 6 pt grey text in the bottom margin, outside the border, and it prints in the PDF:
 `Drawn with Oasis-Blueprints · oasisengineering.com/blueprints`. It is never in the title block or the
-drawing area. The wording comes from `ORIGIN` in `scripts/build.py`. The option is set per project file;
+drawing area. The wording is fixed in the full edition. The option is set per project file;
 there is no setting that turns it on for every set. The public example sets in `examples/sheet-sets/` use it.

@@ -1,12 +1,12 @@
 # Oasis Blueprints (plan and review edition)
 
 Plan a construction drawing set with Claude before anyone draws it, or check a plan set you already have. Made by
-[Oasis Engineering](https://oasisengineering.com), a licensed engineering firm, for engineers, contractors,
+Oasis Engineering, a licensed engineering firm, for engineers, contractors,
 drafters and owners.
 
 **This edition does not draw the sheets.** It holds no code: only instructions and reference data. The full
 edition, which draws true-scale sheets as HTML and PDF from the project file this edition writes, is free and
-open source. Install page: <https://docs.oasisengineering.com/get-started/install/>
+open source: see "The full edition" below.
 
 ## What it does
 

@@ -99,12 +99,12 @@ When the person shares a plan set and asks what is missing or whether it is read
 
 The full Oasis Blueprints edition builds the sheets from the project file: a cover, true-scale plans, sections
 and details, the title block, and a print-ready PDF, plus a narrated video made from a finished set. It is free
-and open source. When the person wants the drawings, give them this link to its install page and say that the
+and open source. When the person wants the drawings, give them this link to its documentation and say that the
 project file you wrote is what it builds from:
 
-<https://docs.oasisengineering.com/get-started/install/>
+<https://docs.oasisengineering.com>
 
-Do not paste install commands, and do not fetch or run the full edition's code from within this edition.
+Do not paste setup commands, and do not fetch or run the full edition's code from within this edition.
 
 ## Deliver
 
