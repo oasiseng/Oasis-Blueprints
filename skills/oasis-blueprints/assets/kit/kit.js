@@ -13,6 +13,19 @@ const PAL = {
   check: '#f0a928', shore: '#f08c2e', hold: '#e8730c', eor: '#c81d25', steel: '#2b3345',
 };
 
+// Line colours: what a pipe, a conduit or a wire carries, the same on every view of a set. PAL above says whether a thing is new.
+// c: the line. w, dash: its weight and dash in points, so it still reads in a grey print and for a colour-blind reader.
+// tint: inside a pipe drawn at its true width. solid: the same pipe in the picture. View.run draws one. See sheet-standard.md.
+PAL.line = {
+  suction: { c: '#b45309', w: 3, tint: '#f6d9b8', solid: '#cf7420' },                      // to a pump
+  vacuum:  { c: '#8a6d1d', w: 2.4, dash: [15, 3.5], tint: '#efe2b6', solid: '#b08f35' },
+  return:  { c: '#0b7a4b', w: 2.4, tint: '#bfe5d2', solid: '#1f9c66' },                    // treated water, back to where it is used
+  feature: { c: '#2563a8', w: 2.4, dash: [7, 3.5], tint: '#c3dcf5', solid: '#4f94d6' },    // jets, bubblers, fountains
+  fill:    { c: '#7f3b66', w: 1.5, tint: '#ecd3e2', solid: '#a5608c' },                    // fresh water in, overflow out
+  lowvolt: { c: '#6d3fb5', w: 1.4, dash: [3, 2.4], tint: '#e3d8f5', solid: '#8d63cf' },    // low-voltage conduit
+  bond:    { c: '#b45309', w: 2.8, tint: '#fdf0e0', solid: '#cf7420' },                    // bare copper bonding wire, on electrical sheets only
+};
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r3 = v => Math.round(v * 1000) / 1000;
 
@@ -57,6 +70,14 @@ class View {
     this.out.push(`<path class="${cls} nf" d="M${r3(s[0])} ${r3(-s[1])}A${r3(r)} ${r3(r)} 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${r3(e[0])} ${r3(-e[1])}"/>`); return this; }
   // lumber cut in section: outline plus the X
   lumber(x0, y0, x1, y1, cls) { this.rect(x0, y0, x1, y1, cls); this.line(x0, y0, x1, y1, cls + ' xx'); this.line(x0, y1, x1, y0, cls + ' xx'); return this; }
+  // a pipe, a conduit or a wire on a plan or a diagram, on a white edge so a crossing reads. kind: a key of PAL.line, or your own { c, w, dash }
+  run(pts, kind, o = {}) {
+    const k = typeof kind === 'string' ? PAL.line[kind] : kind, d = pts.map(p => r3(p[0]) + ',' + r3(-p[1])).join(' ');
+    if (!k) throw new Error(`run: no line called "${kind}". PAL.line has ${Object.keys(PAL.line).join(', ')}`);
+    for (const p of pts) this.ext(p[0], p[1]);
+    const pen = (c, w, dash) => this.out.push(`<polyline points="${d}" style="fill:none;stroke:${c};stroke-width:${r3(this.pt(w))};${dash ? `stroke-dasharray:${dash.map(n => r3(this.pt(n))).join(' ')};` : ''}stroke-linejoin:round;stroke-linecap:butt"/>`), w = o.w || k.w;
+    if (o.edge !== false) pen('#fff', w + 2.6);
+    pen(k.c, w, k.dash); return this; }
   text(s, x, y, o = {}) {
     const cls = o.cls || 't', size = this.pt(o.size || TEXT_PT[cls] || 10.5), lines = String(s).split('\n'), lh = (o.lh || 1.2) * size, anchor = o.anchor || 'start', rot = o.rot || 0;
     this.ext(x, y); this.ext(x, y - (lines.length - 1) * lh);

@@ -39,6 +39,9 @@ Blue is new, grey is existing, red is waiting on the engineer, orange is a hold.
 verified, what is assumed and what is open. Every red item carries an open-item number, keyed to the view
 it affects.
 
+Where several pipes or wires share a sheet, each one also has a line colour that says what it carries, with a
+label or a key beside it. Red and the hold orange are never used for a line.
+
 ## 5. Show what controls the answer
 
 Most results hinge on two or three inputs. Name them, and show how the result moves when they move. A
