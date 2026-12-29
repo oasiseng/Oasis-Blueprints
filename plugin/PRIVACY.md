@@ -32,7 +32,7 @@ are sent to us.
 
 ## Network use
 
-- **Plan and review edition:** none. It holds only Markdown, JSON and an image, and makes no network requests.
+- **Plan and review edition:** none. It holds instructions and reference data, no code, and makes no network requests.
 - **Full edition, drawing skill:** none. Its build script uses the Python standard library only, and the HTML it writes
   makes no network requests.
 - **Full edition, video skill:** a one-time setup, run only when you ask for a video, downloads six Python packages

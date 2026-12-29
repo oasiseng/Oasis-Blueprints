@@ -32,7 +32,7 @@ address, a new note or an engineer's answer is an edit to this file and a rebuil
 ## `firm` (or `brand.json`)
 
 ```json
-{ "name": "Your Company, LLC", "wordmark": "Your Company", "logo": "logo.png", "accent": "#1f63d6",
+{ "name": "Your Company, LLC", "wordmark": "Your Company", "logo": "", "accent": "#1f63d6",
   "lines": ["123 Main St", "City, ST 00000", "Firm license no. 00000", "P: 000-000-0000", "www.example.com"] }
 ```
 

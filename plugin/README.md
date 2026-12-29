@@ -36,7 +36,7 @@ licensed engineer to answer. A completeness review is not a structural or code r
 
 ## What the plugin runs, sends and fetches
 
-Nothing. This edition holds only Markdown, JSON and one image. It has no scripts, no hooks, no MCP servers, no
+Nothing. This edition holds instructions and reference data. It has no scripts, no hooks, no MCP servers, no
 network calls, no credentials and no telemetry.
 
 ## Privacy
