@@ -147,6 +147,10 @@ FORBIDDEN_NAMES = {"claude.md", "claude.local.md", "agents.md", "requirements.tx
 
 IMAGE_NAME = re.compile(r"[\w-]{1,40}\.(png|jpe?g|gif|webp|svg|ico|bmp|tiff?|avif|woff2?|ttf|otf)\b", re.I)
 COMMUNITY_TEXT = 500 * 1024      # all files other than images, together
+# The directory also refuses a version when it cannot finish searching the text for commands and web addresses. It gives
+# no number: 478 KiB was refused for it. This is our own limit, with room below that.
+SEARCHABLE_TEXT = 220 * 1024
+CODE_LIKE = re.compile(r"\(\?[<:=!]|\\\\[a-zA-Z.]|\$\{|\$\(|&& ")
 
 
 def text_size(plugin):
@@ -160,6 +164,9 @@ def community(plugin):
     out = ["%s: %s" % (reason, ", ".join(paths[:5]) + (" ..." if len(paths) > 5 else "")) for reason, paths in verified_only(plugin).items()]
     if text_size(plugin) > COMMUNITY_TEXT:
         out.append("more than 500 KiB of text: %.0f KiB" % (text_size(plugin) / 1024))
+    elif text_size(plugin) > SEARCHABLE_TEXT:
+        out.append("more text than our own limit of %d KiB, so the directory may not finish searching it: %.0f KiB"
+                   % (SEARCHABLE_TEXT / 1024, text_size(plugin) / 1024))
     for p in sorted(plugin.rglob("*")):
         r = p.relative_to(plugin).as_posix()
         if p.is_dir():
@@ -188,6 +195,8 @@ def community(plugin):
         for n, line in enumerate(text.splitlines(), 1):
             if IMAGE_NAME.search(line):
                 out.append("text names an image or font file, which the automated review refuses in a new plugin: %s:%d %s" % (r, n, IMAGE_NAME.search(line).group(0)))
+            if CODE_LIKE.search(line):
+                out.append("search pattern or shell variable in text: %s:%d" % (r, n))
             if INSTALL_LINE.search(line):
                 out.append("install or download command shown in text (link to the tool's own instructions instead): %s:%d" % (r, n))
     return out
