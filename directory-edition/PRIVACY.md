@@ -37,8 +37,8 @@ The plugin is meant for professionals and property owners. It is not intended fo
 
 ## Changes
 
-Changes to this page are made in this file, and its history is public in the repository's git log.
+Changes to this page are made in this file, and its history is public in the repository.
 
 ## Contact
 
-Use the contact page at <https://oasisengineering.com/contact/>.
+Use the contact page on the Oasis Engineering website.

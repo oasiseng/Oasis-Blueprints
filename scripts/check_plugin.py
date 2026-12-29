@@ -150,6 +150,14 @@ COMMUNITY_TEXT = 500 * 1024      # all files other than images, together
 # The directory also refuses a version when it cannot finish searching the text for commands and web addresses. It gives
 # no number: 478 KiB was refused for it. This is our own limit, with room below that.
 SEARCHABLE_TEXT = 220 * 1024
+# Words and forms the directory's check matches in any file, harmless or not
+FLAGGED = re.compile(
+    r"\b(un)?install\w*|\bdownload\w*|\b(npm|npx|pnpm|yarn|bun|pip3?|pipx|uvx?|poetry|conda|brew|homebrew|apt-get|yum|dnf|cargo|winget|choco|git|sudo|"
+    r"bash|zsh|powershell|curl|wget|chmod|ssh|docker|python3?|setup|credentials?|hooks?|mcp|subagents?)\b|\bdata:|&#|&[a-z]+;|<https?:|"
+    r"#[0-9a-f]{6}`|`[A-Za-z]\w*\.(?!json|md)\w+`|\.(sh|py|js|env|toml|ya?ml)\b|\b(claude|agents)\.md\b|(?<![\w-])--[a-z]", re.I)
+# Addresses are accepted in a new plugin, but once it is live they stop an update unless only these files hold them
+ADDRESS = re.compile(r"https?://|\bwww\.|\b[a-z0-9-]+\.(com|org|net|io|dev|ai)\b", re.I)
+ADDRESS_FILES = {"README.md", "LICENSE", ".claude-plugin/plugin.json"}
 CODE_LIKE = re.compile(r"\(\?[<:=!]|\\\\[a-zA-Z.]|\$\{|\$\(|&& ")
 
 
@@ -195,6 +203,10 @@ def community(plugin):
         for n, line in enumerate(text.splitlines(), 1):
             if IMAGE_NAME.search(line):
                 out.append("text names an image or font file, which the automated review refuses in a new plugin: %s:%d %s" % (r, n, IMAGE_NAME.search(line).group(0)))
+            if FLAGGED.search(line):
+                out.append("word or form the directory reads as a command: %s:%d %s" % (r, n, FLAGGED.search(line).group(0)))
+            if ADDRESS.search(line) and r not in ADDRESS_FILES:
+                out.append("web address outside the README and plugin.json: %s:%d %s" % (r, n, ADDRESS.search(line).group(0)))
             if CODE_LIKE.search(line):
                 out.append("search pattern or shell variable in text: %s:%d" % (r, n))
             if INSTALL_LINE.search(line):

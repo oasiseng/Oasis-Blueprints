@@ -126,7 +126,19 @@ class DirectoryEdition(unittest.TestCase):
             new, old = load(assets / "library/drawing-map" / name)[group], load(ROOT / "library/drawing-map" / name)[group]
             self.assertEqual([(x["key"], x["name"]) for x in new], [(x["key"], x["name"]) for x in old], name)
         for made in (assets / "samples").rglob("*.json"):
-            self.assertEqual(load(made), load(ROOT / "skills/oasis-blueprints/assets" / made.relative_to(assets)), made.name)
+            source = (ROOT / "skills/oasis-blueprints/assets" / made.relative_to(assets)).read_text(encoding="utf-8")
+            self.assertEqual(load(made), json.loads(source.replace("Install ", "Place ")), made.name)
+
+    def test_words_the_directory_refuses_are_caught(self):
+        for text in ("see the git log", "Install the connectors", "blue `#2563a8` line", "kept in `PAL.line`", "a `data:` URI", "at www.example.com"):
+            with tempfile.TemporaryDirectory(prefix="oasis-word-") as tmp:
+                (Path(tmp) / "page.md").write_text(text, encoding="utf-8")
+                self.assertTrue(check_plugin.community(Path(tmp)), text)
+
+    def test_sheet_standard_keeps_the_line_colours(self):
+        text = (self.plugin / "skills/oasis-blueprints/references/sheet-standard.md").read_text(encoding="utf-8")
+        self.assertIn("| Vacuum | ochre | long dash |", text)
+        self.assertNotIn("`", text)
 
     def test_search_patterns_are_caught(self):
         with tempfile.TemporaryDirectory(prefix="oasis-code-") as tmp:
