@@ -105,13 +105,33 @@ def compact(data, depth=0):
 PLAIN = re.compile(r"[a-z0-9 &'/-]+$")
 
 
+def swap(name, text, pairs):
+    """Replace each phrase once found; stop if the source no longer has it, so the edition cannot drift unnoticed."""
+    for old, new in pairs:
+        if old not in text:
+            raise SystemExit("%s no longer says %r: update scripts/build_plugin.py" % (name, old))
+        text = text.replace(old, new)
+    return text
+
+
+def lite_standard(text):
+    """The sheet standard without the kit's names and colour codes, which the directory reads as code."""
+    text = swap("sheet-standard.md", text, (
+        (" The kit keeps its colour, weight and dash in `PAL.line`.", ""),
+        ("| Line | In the kit | Colour |", "| Line | Colour |"),
+        ("(N), (E), O.C., TYP., V.I.F., SEE 4/S1.0.", "new, existing, on center, typical, verify in field.")))
+    text = re.sub(r"^(\|[^|\n]+)\| `\w+` (\|[^|\n]+?) `#[0-9a-f]{6}` ", r"\1\2 ", text, flags=re.M)
+    return re.sub(r"\|---\|---\|---\|---\|", "|---|---|---|", text).replace("`", "")
+
+
 def lite_json(rel, data):
     """The library data as the edition ships it. The directory searches every version from an organization that is not
     Verified for commands and web addresses, and refuses one with more text than it can finish. So the edition carries
     what its instructions use: which sheets, details and note blocks past sets had, and how often. It leaves out the
     wording of the note blocks, and the patterns and rules that sorted the sets."""
-    if rel.parts[0] == "details":
-        data.pop("repository", None)
+    if rel.name == "type-map.json":
+        data.pop("_about", None)
+    elif rel.parts[0] == "details":
         data = {k: v for k, v in data.items() if not (isinstance(v, str) and v.startswith("http"))}
     elif rel.name == "taxonomy.json":
         data = {"schema": data["schema"], "types": [
@@ -146,26 +166,32 @@ def build_lite(dest):
     put("directory-edition/README.md", plugin / "README.md")
     put("LICENSE", plugin / "LICENSE")
     put("directory-edition/PRIVACY.md", plugin / "PRIVACY.md")
-    put("skills/oasis-blueprints/references/sheet-standard.md", skill / "references" / "sheet-standard.md")
+    (skill / "references").mkdir(parents=True, exist_ok=True)
+    (skill / "references" / "sheet-standard.md").write_text(
+        lite_standard((ROOT / "skills/oasis-blueprints/references/sheet-standard.md").read_text(encoding="utf-8")), encoding="utf-8")
     text = (ROOT / "skills/oasis-blueprints/references/project-file.md").read_text(encoding="utf-8")
     # the edition leaves out this sample and its reference page, so it does not point to them. It names no image file
     # either, and it has no icon: the directory's automated review refused the icon of a new plugin twice
-    for gone, instead in ((", `assets/samples/manufactured-home/project.json`", ""),
+    text = swap("project-file.md", text, ((", `assets/samples/manufactured-home/project.json`", ""),
                           ("[manufactured-home.md](manufactured-home.md)", "`manufactured-home.md` in the full edition"),
                           ("""`build.py`
   also takes `--library <folder>`. Without either, the standalone ZIP uses `assets/library/details/`
   inside the installed skill; a repository checkout falls back to `library/details/` at the repository root. The details""",
                            "Without it,\n  the full edition uses the library it carries. The details"),
-                          ("URI; build.py embeds", "URI; the full edition embeds"),
                           ("comes from `ORIGIN` in `scripts/build.py`", "is fixed in the full edition"),
-                          ('"logo": "logo.png"', '"logo": ""')):
-        if gone not in text:
-            raise SystemExit("project-file.md no longer says %r: update build_lite" % gone)
-        text = text.replace(gone, instead)
+                          ('"logo": "logo.png"', '"logo": ""'),
+                          (", or the name of your own `<jobType>.js`", ", or a short name for another scope"),
+                          ('"Drawn with Oasis-Blueprints · oasisengineering.com/blueprints"', '"Drawn with Oasis-Blueprints" and our web address'),
+                          ("`Drawn with Oasis-Blueprints · oasisengineering.com/blueprints`", '"Drawn with Oasis-Blueprints" and our web address'),
+                          ("`locality` or `people.drawnBy`", "`locality` or `drawnBy`"),
+                          ('"www.example.com"', '"Website"'),
+                          (" or a `data:` URI; build.py embeds\nit.", "; the full edition embeds it."),
+                          (" The public example sets in `examples/sheet-sets/` use it.", "")))
     head, _, rest = text.partition("\n")
     (skill / "references" / "project-file.md").write_text(head + "\n\n" + LITE_NOTE + rest.lstrip("\n"), encoding="utf-8")
     brand = json.loads((ROOT / "skills/oasis-blueprints/assets/brand.example.json").read_text(encoding="utf-8"))
     brand["firm"]["logo"] = ""
+    brand["firm"]["lines"] = ["Website" if "www." in line else line for line in brand["firm"]["lines"]]
     (skill / "assets").mkdir(parents=True, exist_ok=True)
     (skill / "assets" / "brand.example.json").write_text(json.dumps(brand, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for source in tracked("skills/oasis-blueprints/assets/samples", "library"):
@@ -175,7 +201,10 @@ def build_lite(dest):
         if rel is None:
             sample = source.relative_to("skills/oasis-blueprints/assets/samples")
             if sample.parts[0] in LITE_SAMPLES:
-                put(source, skill / "assets" / "samples" / sample)
+                target = skill / "assets" / "samples" / sample
+                target.parent.mkdir(parents=True, exist_ok=True)
+                text = swap(str(sample), (ROOT / source).read_text(encoding="utf-8"), (("Install ", "Place "),))
+                target.write_text(compact(json.loads(text)) + "\n", encoding="utf-8")
         elif rel.parts[0] == "details" and source.name != "index.json":
             continue                                     # the detail drawings need the kit; the index is what planning uses
         else:

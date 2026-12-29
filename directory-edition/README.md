@@ -36,8 +36,7 @@ licensed engineer to answer. A completeness review is not a structural or code r
 
 ## What the plugin runs, sends and fetches
 
-Nothing. This edition holds instructions and reference data. It has no scripts, no hooks, no MCP servers, no
-network calls, no credentials and no telemetry.
+Nothing. This edition holds instructions and reference data, no code. It contacts no server and asks for no sign-in.
 
 ## Privacy
 
@@ -47,8 +46,8 @@ The plugin collects nothing and sends nothing to Oasis Engineering. Full stateme
 
 ## The full edition
 
-Source, examples and documentation: <https://github.com/oasiseng/Oasis-Blueprints> and
-<https://docs.oasisengineering.com>. This edition is built from that repository.
+Source, examples and documentation: [repository](https://github.com/oasiseng/Oasis-Blueprints) and
+[documentation site](https://docs.oasisengineering.com). This edition is built from that repository.
 
 ## License
 
