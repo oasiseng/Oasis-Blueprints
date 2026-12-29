@@ -90,7 +90,7 @@ class DirectoryEdition(unittest.TestCase):
         self.assertEqual(held, [])
         self.assertEqual(check_plugin.community(self.plugin), [])
         suffixes = {p.suffix for p in self.plugin.rglob("*") if p.is_file()}
-        self.assertLessEqual(suffixes, {".md", ".json", ".png", ""})
+        self.assertLessEqual(suffixes, {".md", ".json", ""})
 
     def test_text_limit(self):
         """The directory refuses more than 500 KiB of text from an organization that is not Verified."""
@@ -101,10 +101,13 @@ class DirectoryEdition(unittest.TestCase):
             self.assertTrue(any("500 KiB" in line for line in check_plugin.community(Path(tmp))))
 
     def test_text_that_names_an_image_is_caught(self):
-        """The directory refuses the icon when any text in the edition names an image file."""
+        """The directory's review refused an icon while the text named an image file, and refused it again without."""
         with tempfile.TemporaryDirectory(prefix="oasis-image-") as tmp:
             (Path(tmp) / "brand.json").write_text('{"logo": "logo.png"}', encoding="utf-8")
-            self.assertTrue(any("logo.png" in line for line in check_plugin.community(Path(tmp))))
+            (Path(tmp) / "icon.png").write_bytes(b"\x89PNG")
+            found = check_plugin.community(Path(tmp))
+            self.assertTrue(any("logo.png" in line for line in found))
+            self.assertTrue(any("icon.png" in line for line in found))
 
     def test_compact_json_keeps_the_data(self):
         assets = self.plugin / "skills/oasis-blueprints/assets"

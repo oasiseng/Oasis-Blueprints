@@ -102,7 +102,7 @@ def compact(data, depth=0):
 
 
 def build_lite(dest):
-    """The directory edition for an organization that is not Verified: Markdown, JSON and the icon only.
+    """The directory edition for an organization that is not Verified: Markdown and JSON only, no icon.
     dest/plugin is the plugin folder; dest itself is the root of the branch the directory tracks."""
     plugin = dest / "plugin"
     skill = plugin / "skills" / "oasis-blueprints"
@@ -118,11 +118,10 @@ def build_lite(dest):
     put("directory-edition/README.md", plugin / "README.md")
     put("LICENSE", plugin / "LICENSE")
     put("PRIVACY.md", plugin / "PRIVACY.md")
-    put("plugin/.claude-plugin/icon.png", plugin / ".claude-plugin" / "icon.png")
     put("skills/oasis-blueprints/references/sheet-standard.md", skill / "references" / "sheet-standard.md")
     text = (ROOT / "skills/oasis-blueprints/references/project-file.md").read_text(encoding="utf-8")
     # the edition leaves out this sample and its reference page, so it does not point to them. It names no image file
-    # either: the directory's automated review then refuses the icon
+    # either, and it has no icon: the directory's automated review refused the icon of a new plugin twice
     for gone, instead in ((", `assets/samples/manufactured-home/project.json`", ""),
                           ("[manufactured-home.md](manufactured-home.md)", "`manufactured-home.md` in the full edition"),
                           ('"logo": "logo.png"', '"logo": ""')):
@@ -152,6 +151,7 @@ def build_lite(dest):
                                "details, the open questions for the engineer, and the project file a set is built from. "
                                "This edition does not draw the sheets; the free full edition does.")
     manifest["keywords"] = [k for k in manifest.get("keywords", []) if k != "video"] + ["plan-review"]
+    (plugin / ".claude-plugin").mkdir(parents=True, exist_ok=True)
     (plugin / ".claude-plugin" / "plugin.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (dest / "README.md").write_text(
         "# Oasis Blueprints: directory edition\n\nThis branch is built from `main` by `scripts/build_plugin.py --lite` "
