@@ -173,6 +173,7 @@ def community(plugin):
         if p.parent.name == ".claude-plugin" and p.name != "plugin.json" and p.suffix.lower() not in (".png", ".jpg", ".jpeg", ".gif", ".webp"):
             out.append("only plugin.json and an image belong in .claude-plugin: " + r)
         if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"):
+            out.append("image, which the automated review refuses in a new plugin: " + r)
             if b"PK\x03\x04" in p.read_bytes():
                 out.append("image looks like it holds a zip archive: " + r)
             continue
@@ -186,7 +187,7 @@ def community(plugin):
             continue
         for n, line in enumerate(text.splitlines(), 1):
             if IMAGE_NAME.search(line):
-                out.append("text names an image or font file, so the icon is refused: %s:%d %s" % (r, n, IMAGE_NAME.search(line).group(0)))
+                out.append("text names an image or font file, which the automated review refuses in a new plugin: %s:%d %s" % (r, n, IMAGE_NAME.search(line).group(0)))
             if INSTALL_LINE.search(line):
                 out.append("install or download command shown in text (link to the tool's own instructions instead): %s:%d" % (r, n))
     return out
