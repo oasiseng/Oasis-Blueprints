@@ -4,7 +4,7 @@
 
 One JSON file per job. Everything on the sheets that is not linework comes from here, so a change of
 address, a new note or an engineer's answer is an edit to this file and a rebuild. Complete examples:
-`assets/samples/sunroom/project.json`, `assets/samples/deck/project.json`, `assets/samples/manufactured-home/project.json`.
+`assets/samples/sunroom/project.json`, `assets/samples/deck/project.json`.
 
 ## Top level
 
@@ -62,7 +62,7 @@ For `sunroom`: `clearL`, `clearD`, `post`, `roofL`, `roofD`, `longBays[]`, `door
 `openings[{x0,x1,label,sill,head}]`.
 
 For `manufactured-home`: three field sheets (site, foundation, deck), each with its own data block. See
-[manufactured-home.md](manufactured-home.md).
+`manufactured-home.md` in the full edition.
 
 ## `scales`
 
