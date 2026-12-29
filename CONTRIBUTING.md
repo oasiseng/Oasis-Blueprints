@@ -94,6 +94,12 @@ changing a skill, the agent or a library, and commit the result. `python scripts
 against the directory's pre-submission rules, and `tests/test_plugin_bundle.py` runs both on every pull request.
 Edit `plugin/README.md` and `plugin/.claude-plugin/plugin.json` by hand.
 
+The responsible-charge skill has two generated parts. `skills/responsible-charge/references/rules.md` is written from
+`assets/rules.json` by `python skills/responsible-charge/scripts/gate.py --rules skills/responsible-charge/references/rules.md`.
+`assets/examples/` and `references/examples.md` are written by `python scripts/build_rc_examples.py`. Run both after
+changing the rules, the gate or the examples, then `python scripts/build_plugin.py`. In `rules.json`, only a statute, a
+rule, an adopted code or a contract may be set to `block`, and every rule carries the date you read its source.
+
 For ClawHub (the OpenClaw skill registry), `clawhub/oasis-blueprints/` is the drawing skill ready to publish or import
 from GitHub. It is built by `python scripts/build_clawhub.py`; run it after changing the drawing skill or a library, and
 commit the result (`tests/test_plugin_bundle.py` fails if it is stale). ClawHub publishes every skill under MIT-0, so that folder has no

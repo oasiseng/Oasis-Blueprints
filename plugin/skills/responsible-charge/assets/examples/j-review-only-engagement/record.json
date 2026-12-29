@@ -1,0 +1,217 @@
+{
+  "schema": "responsible-charge/2.0",
+  "about": "A made-up job. The engineer reviewed a contractor's framing drawings and issued a report with two conclusions.",
+  "project": {
+    "number": "EX-001",
+    "title": "Covered porch",
+    "state": "FL",
+    "jurisdiction": "Anytown"
+  },
+  "engineer": {
+    "name": "A. Engineer, PE",
+    "licenseState": "FL",
+    "licenseNumber": "00000",
+    "licenseExpires": "2027-02-28",
+    "firmRegistration": "Practices in the engineer's own name.",
+    "competence": "Residential wood framing and masonry, including covered porches in this wind region."
+  },
+  "engagement": {
+    "type": "review",
+    "signed": "2026-11-02"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "path": "contractor-drawings.txt",
+      "sha256": "4c300067f541503707cfb35c087fc2c5607356102865856f167b33514c212241",
+      "title": "Contractor's framing drawings",
+      "kind": "contractor-drawing",
+      "received": "2026-10-28",
+      "rights": {
+        "basis": "permission",
+        "terms": "The owner's contract lets the owner share the drawings for an independent review."
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "I0",
+      "topic": "intent",
+      "name": "What the owner wants",
+      "value": "The owner wants an independent opinion on the framing before building.",
+      "from": "S1"
+    },
+    {
+      "id": "I1",
+      "topic": "code",
+      "name": "Code and criteria",
+      "value": "The building code edition and local amendments in force on the permit date.",
+      "basis": "The city building department's page, read 2026-11-03."
+    },
+    {
+      "id": "I2",
+      "topic": "loads",
+      "name": "Wind loads",
+      "value": "Wind speed, exposure and enclosure for the address, as set out in C1.",
+      "basis": "Wind speed looked up for the address. Exposure and enclosure judged on site, 2026-11-05."
+    },
+    {
+      "id": "I3",
+      "topic": "loads",
+      "name": "Roof dead and live loads",
+      "value": "Asphalt shingle roofing on sheathing. Dead and live loads as set out in C2.",
+      "basis": "Roofing weight from the manufacturer's data. Live load from the code."
+    },
+    {
+      "id": "I4",
+      "topic": "ground",
+      "name": "Bearing",
+      "value": "Sandy soil, no fill found. Presumptive bearing from the code.",
+      "basis": "Hand auger at two corners, 2026-11-05."
+    },
+    {
+      "id": "I5",
+      "topic": "existing",
+      "name": "House wall",
+      "value": "Block wall with a bond beam at the porch, on a continuous footing.",
+      "basis": "Site visit, 2026-11-05: photos, measurements and one core at the bond beam."
+    },
+    {
+      "id": "I6",
+      "topic": "geometry",
+      "name": "Spans and spacing",
+      "value": "As shown on the contractor's drawings.",
+      "from": "S1",
+      "verification": "Read from the drawings. The site was not measured, and the report says so."
+    }
+  ],
+  "calcs": [
+    {
+      "id": "C1",
+      "covers": "Wind loads, uplift and the lateral path into the house wall",
+      "method": "By hand from the design basis",
+      "path": "calc-C1.txt",
+      "sha256": "978c9e9654642fa90a01b4c8be533692c3eadeb435bbf2679ec8c35390d2baeb",
+      "inputs": [
+        "I1",
+        "I2",
+        "I5"
+      ]
+    },
+    {
+      "id": "C2",
+      "covers": "Gravity loads, beam, rafters, connections and footings",
+      "method": "Spreadsheet, with an AI assistant checking each proposed size",
+      "path": "calc-C2.txt",
+      "sha256": "35a050a0edae85b490f30ffb8853746f1570a6ad1e177825c127dbfb609d3743",
+      "inputs": [
+        "I1",
+        "I2",
+        "I3",
+        "I6"
+      ],
+      "tool": "T1",
+      "verification": {
+        "method": "hand",
+        "by": "A. Engineer, PE",
+        "evidence": "The beam and one footing worked by hand, last page of calc-C2.txt."
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "conclusion",
+      "component": "Framing members",
+      "selected": "The beam and rafters shown are adequate for the loads in C1 and C2.",
+      "basis": [
+        "I2",
+        "I3",
+        "I6"
+      ],
+      "calcs": [
+        "C2"
+      ],
+      "rationale": "Strength and deflection pass."
+    },
+    {
+      "id": "D2",
+      "topic": "conclusion",
+      "component": "Ledger attachment",
+      "selected": "The ledger attachment shown is not adequate for the uplift in C1. The report recommends a redesign by the project's engineer.",
+      "basis": [
+        "I2",
+        "I5"
+      ],
+      "calcs": [
+        "C1"
+      ],
+      "rationale": "The fasteners shown fall short of the uplift."
+    }
+  ],
+  "tools": [
+    {
+      "id": "T1",
+      "kind": "ai",
+      "tool": "AI assistant",
+      "tier": "reasoning",
+      "usedFor": "Checking each proposed size against the engineer's loads, and drafting this record.",
+      "reasoning": {
+        "setting": "high",
+        "verified": true,
+        "evidence": "Request settings saved with the run log of 2026-11-09."
+      },
+      "processing": "external",
+      "dataTerms": "Firm account. Project files are not used for training and are deleted on the provider's schedule."
+    },
+    {
+      "id": "T2",
+      "kind": "software",
+      "tool": "Drawing kit",
+      "tier": "routine",
+      "usedFor": "Drawing the sheets from the accepted decisions.",
+      "processing": "local"
+    }
+  ],
+  "findings": [],
+  "approvals": [
+    {
+      "id": "A1",
+      "type": "acceptance",
+      "by": "A. Engineer, PE",
+      "date": "2026-11-10",
+      "how": "The engineer's message of 2026-11-10 accepting the basis and both conclusions, kept with the job.",
+      "covers": [
+        "I1",
+        "I2",
+        "I3",
+        "I5",
+        "I6",
+        "D1",
+        "D2"
+      ],
+      "seen": {
+        "I1": "a2a982fcb4671182dd17b286",
+        "I2": "a84d5d461da23176af3d493a",
+        "I3": "75b05e32e0c33055d12bf4ce",
+        "I5": "74d602948db4ee1c4b3df464",
+        "I6": "b5e3e5ec3cae45686a17cc3c",
+        "D1": "066588dbec571a8a83458ccb",
+        "C2": "c0a07c9c131bd9cc70d777ec",
+        "D2": "7b5c0e529ec373918086446a",
+        "C1": "3408643969bf3b030bfd5fea"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC1",
+      "path": "review-report.txt",
+      "sha256": "5cb74b313be7ace893d5337e16437ca2231b4d921f712aed86e4b9ce55d565b6",
+      "kind": "report",
+      "status": "reviewed",
+      "release": "final"
+    }
+  ],
+  "reviews": []
+}

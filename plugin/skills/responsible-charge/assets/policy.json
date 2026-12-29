@@ -1,0 +1,38 @@
+{
+  "schema": "responsible-charge-policy/2.0",
+  "name": "Oasis quality policy",
+  "about": "The firm's own choices, kept once and read on every job. Nothing here is a legal requirement. Copy this file next to your job records as policy.json and edit it. A setting takes block, review, advisory or off.",
+  "firm": {
+    "name": "",
+    "registrations": {},
+    "qualification": {}
+  },
+  "engineers": [],
+  "verification": {
+    "critical": "required",
+    "standard": "recommended",
+    "routine": "none"
+  },
+  "ai": {
+    "minimumReasoning": "high",
+    "levels": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ]
+  },
+  "tools": [],
+  "requirements": {
+    "VERIFY": "block",
+    "AI-MIN": "advisory",
+    "AGREEMENT": "advisory",
+    "AI-DISCLOSURE": "off",
+    "INDEPENDENT-REVIEW": "off"
+  },
+  "retention": {
+    "firmYears": null
+  }
+}

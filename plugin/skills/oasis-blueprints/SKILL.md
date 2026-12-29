@@ -17,11 +17,14 @@ It draws geometry and checks layout; it does not calculate structural adequacy o
 - Do not invent member sizes, spacing, connectors, anchors, embedment, footings, loads, capacities,
   or code editions to complete a drawing. Track missing requirements as keyed `openItems`. An
   explicitly requested engineering analysis is separate from this drafting kit.
-- When the job starts from plans that an owner, a contractor or another AI drew, and an engineer will seal
-  the result, treat those plans as the brief and not as the design. Enter each of their engineering values
-  as an open item, with the value shown on their plans in the item text, and leave the answer blank until
-  the engineer decides it. The [Responsible Charge Protocol](https://docs.oasisengineering.com/responsible-charge/protocol/)
-  has the full procedure; the plugin's `responsible-charge` skill runs it.
+- When the job starts from plans, models or calculations that an owner, a contractor, a designer or an AI
+  prepared, and an engineer will seal the result, those documents are valuable inputs. Keep their geometry and
+  intent. Treat each engineering selection they show as a candidate for the engineer to evaluate: enter it as an
+  open item with the proposed value in the item text, and leave the answer blank until the engineer accepts it.
+  The accepted answer may be the proposed value, word for word. Never change a correct value to make the set look
+  different, and never fill in an answer the engineer has not given. A draft may be drawn at any point and stays a
+  draft. The [Responsible Charge Protocol](https://docs.oasisengineering.com/responsible-charge/protocol/) has the
+  full procedure, and the plugin's `responsible-charge` skill runs it.
 - Sample projects demonstrate layout, not suitable designs. Replace sample addresses, branding,
   notes, geometry, and criteria with this project's evidence. Mark schematic geometry clearly;
   do not dimension it as a selected design. Mark scanned, scaled, or assumed dimensions ± and

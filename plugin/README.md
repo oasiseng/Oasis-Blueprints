@@ -12,7 +12,7 @@ Full documentation, with built examples you can open: <https://docs.oasisenginee
 | Component | What it does |
 |---|---|
 | Skill `oasis-blueprints` | Drafts a sheet set from your project information: cover sheet, true-scale plans, sections and details, general notes, and a title block with your own company and logo. Includes a library of standard construction details and a map of what a typical set of each project type contains. |
-| Skill `responsible-charge` | For a licensed engineer asked to seal plans that an owner, a contractor or an AI drew. Sets the job up as the engineer's own design, keeps the record that shows it, and checks that record. It never seals or approves. |
+| Skill `responsible-charge` | For a licensed engineer working from plans that an owner, a contractor, another engineer or an AI prepared. Classifies what came in, evaluates proposed solutions directly, keeps what is right, records the engineer's decisions as the work happens, and checks the job before each release. It never seals, approves or accepts anything. |
 | Skill `sheet-video` | Makes a narrated, captioned video (a self-contained HTML player and a 1080p MP4) from a drawing set and a script, in your branding. |
 | Agent `sheet-video` | Runs the video skill start to finish. |
 
@@ -59,8 +59,9 @@ or a video. All scripts are readable Python and JavaScript in this folder.
 
 **Responsible charge skill (`responsible-charge`)**
 
-- `scripts/gate.py` reads the job record you name and the files that record lists, and prints what is open. It writes a
-  new record or the rules page only when you ask for one, and changes a record only to fill in file fingerprints. Python
+- `scripts/gate.py` reads the job record you name, the files that record lists and an optional firm policy file, and
+  prints what is open. It writes a new record, a converted record or the rules page only when you ask for one, and
+  changes a record only to fill in fingerprints. It drafts a notice to an earlier engineer and never sends one. Python
   standard library only, no network requests.
 
 **Video skill (`sheet-video`)**
@@ -82,7 +83,7 @@ machine.
 ## What is in this folder
 
 - `skills/oasis-blueprints/`: the drawing skill, its kit, the detail library and the drawing map
-- `skills/responsible-charge/`: the protocol, the rules behind it, contract wording, and the gate
+- `skills/responsible-charge/`: the protocol, the rules behind it, the job record, client wording, ten examples, and the gate
 - `skills/sheet-video/`: the video skill and its scripts
 - `agents/sheet-video.md`: the video agent
 - `LICENSE`: MIT

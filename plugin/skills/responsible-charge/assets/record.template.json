@@ -1,33 +1,98 @@
 {
-  "schema": "responsible-charge/0.1",
-  "project": { "number": "", "title": "", "state": "", "jurisdiction": "" },
+  "schema": "responsible-charge/2.0",
+  "project": {
+    "number": "",
+    "title": "",
+    "state": "",
+    "jurisdiction": ""
+  },
   "engineer": {
-    "name": "", "licenseState": "", "licenseNumber": "", "licenseExpires": "",
-    "firmRegistration": "", "competence": ""
+    "name": ""
   },
-  "clientSet": {
-    "preparedBy": "", "aiTools": "", "received": "", "permissionToUse": null,
-    "files": [ { "path": "", "sha256": "" } ],
-    "sealedByEngineer": null,
-    "priorEngineer": { "name": "", "notified": "", "how": "" }
+  "engagement": {
+    "type": "design",
+    "signed": "",
+    "clientRepresentsRights": null
   },
-  "engagement": { "scope": "", "signed": "", "clientContact": "", "authorityToChange": null, "aiDisclosure": "" },
-  "basis": [
-    { "topic": "code", "value": "", "source": "", "by": "", "date": "" },
-    { "topic": "loads", "value": "", "source": "", "by": "", "date": "" },
-    { "topic": "ground", "value": "", "source": "", "by": "", "date": "" },
-    { "topic": "existing", "value": "", "source": "", "by": "", "date": "" },
-    { "topic": "materials", "value": "", "source": "", "by": "", "date": "" }
+  "scope": {
+    "topics": [
+      "gravity",
+      "lateral",
+      "members",
+      "connections",
+      "foundation"
+    ],
+    "notApplicable": {}
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "path": "",
+      "sha256": "",
+      "title": "",
+      "kind": "",
+      "received": ""
+    }
+  ],
+  "inputs": [
+    {
+      "id": "I1",
+      "topic": "code",
+      "name": "",
+      "value": "",
+      "basis": ""
+    },
+    {
+      "id": "I2",
+      "topic": "loads",
+      "name": "",
+      "value": "",
+      "basis": ""
+    }
+  ],
+  "calcs": [
+    {
+      "id": "C1",
+      "covers": "",
+      "method": "",
+      "path": "",
+      "sha256": "",
+      "inputs": [
+        "I1",
+        "I2"
+      ]
+    }
   ],
   "decisions": [
-    { "id": "D1", "topic": "gravity", "decision": "", "alternatives": "", "why": "", "calc": "", "clientValue": "", "result": "", "by": "", "date": "" },
-    { "id": "D2", "topic": "lateral", "decision": "", "alternatives": "", "why": "", "calc": "", "clientValue": "", "result": "", "by": "", "date": "" },
-    { "id": "D3", "topic": "members", "decision": "", "alternatives": "", "why": "", "calc": "", "clientValue": "", "result": "", "by": "", "date": "" },
-    { "id": "D4", "topic": "connections", "decision": "", "alternatives": "", "why": "", "calc": "", "clientValue": "", "result": "", "by": "", "date": "" },
-    { "id": "D5", "topic": "foundation", "decision": "", "alternatives": "", "why": "", "calc": "", "clientValue": "", "result": "", "by": "", "date": "" }
+    {
+      "id": "D1",
+      "topic": "",
+      "component": "",
+      "proposed": {
+        "value": "",
+        "from": "S1"
+      },
+      "selected": "",
+      "basis": [
+        "I1",
+        "I2"
+      ],
+      "calcs": [
+        "C1"
+      ]
+    }
   ],
-  "calcs": [ { "id": "C1", "covers": "", "method": "", "crossCheck": "", "path": "", "sha256": "" } ],
-  "ai": [ { "tool": "", "usedFor": "", "verifiedHow": "" } ],
-  "sheets": { "drawn": "", "projectFile": "", "files": [ { "path": "", "sha256": "" } ] },
-  "qc": { "by": "", "date": "", "soloReason": "", "explained": [], "findings": [ { "finding": "", "closed": "" } ] }
+  "tools": [],
+  "findings": [],
+  "approvals": [],
+  "documents": [
+    {
+      "id": "DOC1",
+      "path": "",
+      "sha256": "",
+      "kind": "drawings",
+      "release": "final"
+    }
+  ],
+  "reviews": []
 }

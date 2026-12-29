@@ -1,1 +1,0 @@
-Stand-in for the plan set the owner sent. In a real record this is the owner's own file, kept as it arrived.

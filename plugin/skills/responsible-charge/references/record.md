@@ -1,0 +1,167 @@
+# The job record
+
+One JSON file per job, kept with the job and never in a public repository. Tools fill most of it. The engineer
+supplies the decisions. `python scripts/gate.py --new record.json` starts one.
+
+The record is the engineering file's index. Doing the work fills it in: a calculation is its own evidence, a decision
+is reused as a design input, a review finding is the review's documentation, and an issued sheet is traced to what
+stands behind it. Nothing is written up a second time to prove that engineering happened.
+
+## What is in it
+
+| Part | Holds | Filled by |
+|---|---|---|
+| `project`, `engineer` | The job and the engineer in charge. License and firm details can live once in the firm's `policy.json` | Tool, once |
+| `engagement` | `type`: `design`, `review` or `consulting`. Optional: `signed`, `accepted`, `clientRepresentsRights`, `authorityToChange`, `noExternalTools`, `dataConsent`, `clientContact` | Tool, from the agreement |
+| `scope` | `topics` the job covers, and `notApplicable` reasons | Engineer |
+| `sources` | Each outside document: `kind`, `use`, file and fingerprint, `rights`, and `prior` when another professional prepared it | Tool. It asks only what the file does not show |
+| `inputs` | The design basis: `topic`, `value`, `basis`, and `from` and `verification` when the value came from a source | Tool drafts, engineer establishes |
+| `calcs` | Each calculation file, its `inputs`, the `tool` that produced it and its `verification` | Tool |
+| `decisions` | `component`, `proposed`, `selected`, what it rests on (`basis`, `calcs`, `evidence`), `risk`, `appliesTo` for repeats | Tool drafts, engineer decides |
+| `tools` | Software and AI used: `kind`, `tier`, `reasoning`, `processing`, `dataTerms` | Tool |
+| `findings` | Review findings: `severity`, `affects`, `status`, `resolution` | Whoever reviews |
+| `approvals` | The engineer's acceptances and release authorizations | Recorded from what the engineer gave |
+| `documents` | What is released: file, fingerprint, `release`, `status`, `derivedFrom`, `sealed` | Tool |
+| `reviews` | The engineer's written answers to the gate's questions | Engineer |
+| `revisions` | A log of changes, for people. The gate works from fingerprints | Tool |
+| `jurisdictionReview` | For a state with no rules on file: what the engineer read | Engineer |
+
+## How the parts connect
+
+```text
+SourceDocument ──► DesignIntent
+      │
+      ├──► VerifiedInput / DesignBasis ──► Calculation ──┐
+      │                                                  ▼
+      └──► proposed value ─────────────► EngineeringDecision ──► DrawingReference ──► IssuedDocument
+                                               ▲      ▲                                    ▲
+                                    ReviewFinding   ProfessionalApproval ──────────────────┘
+                                                          (acceptance, then release)        Revision reopens what rests on a change
+```
+
+Every item has a short id: `S1` a source, `I1` an input, `C1` a calculation, `D1` a decision, `T1` a tool, `F1` a
+finding, `A1` an approval, `DOC1` a document. Items point to each other by id, and those links are the dependencies.
+
+## A decision
+
+```json
+{
+  "id": "D3", "topic": "members", "component": "Front beam and rafters", "risk": "critical",
+  "proposed": { "value": "Beam and rafter sizes as shown on the owner's plans.", "from": "S1" },
+  "selected": "Beam and rafter sizes as shown on the owner's plans.",
+  "basis": ["I3", "I6"], "calcs": ["C2"],
+  "alternatives": "The next lighter beam fails deflection.",
+  "rationale": "Strength and deflection pass with the loads in C2.",
+  "drawingRefs": ["S-2, detail 3"]
+}
+```
+
+- `selected` equal to `proposed.value` is a kept proposal. The gate reports it as information.
+- Support is one of `calcs`, `evidence` (a source it rests on, such as a product approval) or `noCalc` (the reason
+  none is needed).
+- `appliesTo` covers repeats: `{ "count": 40, "where": "...", "applicability": "why one decision fits them all" }`.
+- `rationale`, `alternatives` and `drawingRefs` may be edited without reopening anything.
+
+## An acceptance
+
+```json
+{
+  "id": "A1", "type": "acceptance", "by": "A. Engineer, PE", "date": "2026-11-10",
+  "how": "The engineer's message of 2026-11-10 accepting the basis and decisions D1 to D5, kept with the job.",
+  "covers": ["I1", "I2", "I3", "D1", "D2", "D3", "D4", "D5"]
+}
+```
+
+- `by` is the engineer in charge. A tool's name is refused.
+- `how` says where the engineer gave it: a message, a signed sheet, a commit, a meeting note. An assistant may record
+  an acceptance the engineer gave in conversation, and says so here. It never supposes one.
+- `--fingerprint` adds `seen`, the fingerprints of what was covered. It is filled once and never refreshed. When a
+  covered item or anything under it changes, the acceptance stops covering it and the item shows as reopened.
+- A later approval that covers the same item replaces the earlier one for that item.
+- `type: "release"` covers documents: the engineer's authorization to issue those exact files.
+
+A record file can be edited by anyone who can open it. It is evidence, not proof. Keep it under version control,
+and point `how` at something harder to change.
+
+## A source
+
+```json
+{
+  "id": "S1", "path": "owner-plans.pdf", "sha256": "", "title": "Owner's porch plans",
+  "kind": "owner-ai-drawing", "use": ["intent", "candidate"], "aiAssisted": true, "received": "2026-10-28"
+}
+```
+
+- `kind` is one of: `owner-sketch`, `owner-concept`, `owner-ai-drawing`, `owner-ai-calculation`,
+  `contractor-drawing`, `drafting-service`, `stock-plan`, `licensed-template`, `manufacturer-drawing`,
+  `product-approval`, `manufacturer-data`, `unsealed-engineering`, `sealed-engineering`, `architectural`,
+  `geotechnical`, `survey`, `permitted-documents`, `construction-record`, `unknown`.
+- `use` is any of `intent`, `facts`, `candidate`, `reliance`, `adoption`, `existing`. Leave it out to take the kind's
+  usual use.
+- `rights`: `basis` (`owner-created`, `licensed`, `permission`, `public`, `restricted`), `terms`, `resolution`,
+  `noExternalTools`.
+- `prior`: `name`, `state`, `licensed`, `sealed`, `notified`, `how`, and in Missouri `successorBasis`.
+- A large file may stay where it is stored: give `location` and `sha256` and leave `path` out.
+- The original is kept untouched. Reused sheets are a new document with `derivedFrom`.
+
+## A calculation and its check
+
+```json
+{
+  "id": "C2", "covers": "Gravity loads, beam, rafters, connections and footings", "method": "Spreadsheet",
+  "path": "calc-C2.pdf", "sha256": "", "inputs": ["I1", "I2", "I3"], "tool": "T1",
+  "verification": { "method": "hand", "by": "A. Engineer, PE", "evidence": "The beam worked by hand, last page." }
+}
+```
+
+`verification.method` is one of `hand`, `software`, `alternate-method`, `benchmark`, `validated-template`,
+`independent-ai`, `engineer-review`, `independent-review`. A claimed check has to point at something.
+
+## A document and its release
+
+```json
+{
+  "id": "DOC1", "path": "S-set.pdf", "sha256": "", "kind": "drawings", "release": "final", "status": "sealed",
+  "sealed": { "date": "2026-11-17", "path": "S-set-signed.pdf", "sha256": "", "of": "fingerprint of S-set.pdf" }
+}
+```
+
+- `release` is `preliminary` or `final`. A preliminary document sets `preliminaryNote` once the note is on the
+  sheets.
+- `implements` lists the decisions a document shows. Left out, it means all of them.
+- `projectFile` names an Oasis-Blueprints project file. The gate then reads its open items too.
+- With Florida's electronic signing, the file does not change and its fingerprint is the SHA code that goes on the
+  signature report. With a digital signature the file changes, and `sealed.of` ties it to the reviewed file.
+
+## The firm's policy file
+
+`policy.json`, beside the job records, holds what does not change from job to job. The gate looks there first, then
+falls back to the one shipped in [`assets/policy.json`](../assets/policy.json).
+
+- `engineers`: each engineer's licenses by state and a line on competence.
+- `firm`: registrations and qualification by state.
+- `tools`: approved tool setups with their data terms. A job's tool points at one with `config`.
+- `verification`: what each risk level asks for. `ai`: the reasoning floor.
+- `requirements`: the firm's own rules, each set to `block`, `review`, `advisory` or `off`. They show as firm
+  policy, never as law.
+- `retention.firmYears`: how long the firm keeps a job. The legal minimum is shown beside it and nothing is deleted
+  when it passes.
+
+## The archive manifest
+
+`python scripts/gate.py record.json --manifest` prints what the archive should hold: every source, calculation and
+document with its fingerprint, the basis and decisions with their state, the findings, the approvals, the sealed
+files and the revisions. It refers to files where they are stored and copies nothing.
+
+## Records from version 0.1
+
+```bash
+python scripts/gate.py --migrate old-record.json --out record.json
+```
+
+- Everything in the old record is kept. The old file is not changed.
+- The client's files become one source each. Its kind is left for you to set.
+- The basis becomes inputs, the decisions keep their text, and `clientValue` becomes the proposed value.
+- Names and dates on the old items are kept under `legacy` as history. They are not turned into acceptances. The
+  engineer accepts the migrated record with one approval.
+- The old QC entries are kept under `legacy` and nothing is asked for in their place.

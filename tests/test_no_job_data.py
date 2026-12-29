@@ -48,6 +48,8 @@ ALLOW = {
     # written in its web address, and Oregon's OAR 820-025-0025, which has the shape of a phone number
     ("permit-like number", "CSR-2030-13-010"),
     ("phone number", "820-025-0025"),
+    # The same for Texas: 22 TAC 137.33 as it is written in the web address of Cornell's Legal Information Institute
+    ("permit-like number", "SS-137-33"),
     # Florida Product Approval numbers in the product approval schedule of the residential set example (doors, windows,
     # connectors, sheathing, soffit and roofing). Public product listings, not permits. Scoped to these two files, so
     # an FL number anywhere else still fails.
