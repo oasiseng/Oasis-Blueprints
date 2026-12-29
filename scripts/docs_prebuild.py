@@ -36,6 +36,10 @@ PAGES = {
     "panel-schedule-kit/README.md": ("kits/panel-schedule", "Panel schedule kit"),
     "panel-schedule-kit/DESIGN.md": ("kits/panel-schedule-design", "Panel schedule design rules"),
     "wind-cc-kit/README.md": ("kits/wind-cc", "Wind components and cladding kit"),
+    "skills/responsible-charge/references/protocol.md": ("responsible-charge/protocol", "Responsible Charge Protocol"),
+    "skills/responsible-charge/references/rules.md": ("responsible-charge/rules", "What the rules say"),
+    "skills/responsible-charge/references/engagement.md": ("responsible-charge/engagement", "Contract and client wording"),
+    "skills/responsible-charge/SKILL.md": ("responsible-charge/assistant", "What the assistant is told"),
     "skills/sheet-video/SKILL.md": ("kits/sheet-video", "Sheet video"),
     "skills/sheet-video/references/player.md": ("kits/sheet-video-player", "Sheet video: scenes and player"),
     "skills/sheet-video/references/style-and-sound.md": ("kits/sheet-video-style", "Sheet video: style and sound"),
@@ -128,7 +132,7 @@ def convert(source, page, title):
 
 
 def main():
-    for folder in ("reference", "project", "kits"):
+    for folder in ("reference", "project", "kits", "responsible-charge"):
         shutil.rmtree(DOCS / folder, ignore_errors=True)
     shutil.rmtree(PUBLIC / "ref", ignore_errors=True)
     PUBLIC.mkdir(parents=True, exist_ok=True)

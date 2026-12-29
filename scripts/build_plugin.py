@@ -6,7 +6,7 @@
     python scripts/build_plugin.py --lite DIR # write the code-free directory edition into DIR/plugin
 
 plugin/ is what Anthropic's directory reads and what a person who installs the plugin gets, so it holds only what
-the plugin needs: the two skills, the agent, and the detail library and drawing map inside the drawing skill (the
+the plugin needs: the skills, the agent, and the detail library and drawing map inside the drawing skill (the
 same layout as the standalone skill ZIP). The examples, the documentation site, the kits and the tests stay in the
 repository. plugin/.claude-plugin/plugin.json and plugin/README.md are written by hand and are not touched here.
 

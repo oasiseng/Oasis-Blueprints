@@ -28,6 +28,7 @@ with your own company and logo in the title block.
 | Standard details the kit can draw | [Detail library](library/details/README.md) |
 | What a set of each project type usually contains | [Drawing map](library/drawing-map/types/README.md) |
 | How those three line up | [Libraries](library/README.md) |
+| Taking over plans that an owner, a contractor or an AI drew, before an engineer seals anything | [Responsible Charge Protocol](skills/responsible-charge/references/protocol.md) |
 | An electrical panel schedule and riser for a house, ADU or tiny home | [Panel schedule kit](panel-schedule-kit/README.md) |
 | Wind pressures on windows, doors, walls and roofing, with the zone drawing | [Wind components and cladding kit](wind-cc-kit/README.md) |
 | A narrated HTML + MP4 video made from a drawing set (PDF or HTML) | [Sheet video](#videos-from-a-drawing-set) |
@@ -113,7 +114,7 @@ bundled with the skill, which the tests also use; they are not the same sets. To
 
 ## Use it
 
-- **As a Claude plugin.** The plugin is the [`plugin/`](plugin/README.md) folder: both skills, the agent, and the detail
+- **As a Claude plugin.** The plugin is the [`plugin/`](plugin/README.md) folder: the skills, the agent, and the detail
   library. In Claude Code: `/plugin install oasis-blueprints --marketplace oasiseng/Oasis-Blueprints`. Then ask for a
   drawing set and describe the job.
 - **As a skill.** Download `oasis-blueprints.zip` from the [latest release](https://github.com/oasiseng/Oasis-Blueprints/releases/latest)
@@ -148,9 +149,32 @@ The tests exercise example exports, actual drawing scale in inches and millimetr
 issue checks, local paths containing reserved URL characters, and saving/reopening browser edits.
 They validate drafting behavior, not structural adequacy or engineer approval.
 
+## Taking over someone else's plans
+
+Owners and contractors now bring plans that an AI drew, and ask an engineer to stamp them. The **responsible-charge**
+skill sets out what has to happen first. The plans are the brief. The engineer designs the job on their own record, draws
+their own set, and seals only that. The result may look nearly the same. What matters is who made the decisions, and the
+file that shows it.
+
+- [The protocol](skills/responsible-charge/references/protocol.md): what independent work means, the ten decisions that
+  have to be the engineer's, the eight steps, and what a machine may and may not do.
+- [What the rules say](skills/responsible-charge/references/rules.md): Florida and Texas first, then Missouri, Oregon and
+  national guidance, each with its link and the date it was read.
+- [Contract and client wording](skills/responsible-charge/references/engagement.md), including an answer to "can you just
+  stamp it?"
+- A gate that checks a job's record before the engineer decides on the seal. Python standard library only:
+
+  ```bash
+  cd skills/responsible-charge
+  python scripts/gate.py assets/example/record.json --today 2026-12-29
+  ```
+
+The gate checks that a record is complete and in order. It cannot tell whether the record is true or the design is
+adequate, and it never calls a set approved or sealed. The protocol is not legal advice, and no board has reviewed it.
+
 ## Videos from a drawing set
 
-The plugin has a second skill, **sheet-video**: give it a drawing set (a PDF, or an HTML set) and a script,
+The plugin also has a video skill, **sheet-video**: give it a drawing set (a PDF, or an HTML set) and a script,
 and it makes a narrated, captioned video in your own branding, as one self-contained HTML player and a
 1080p MP4. It highlights the real sheets (zooms, rings, tints, flow arrows, pipes drawing on), reads the
 narration with a local neural voice, puts an original music bed underneath, and checks every frame
@@ -257,7 +281,10 @@ The drawing skill runs two Python scripts that ship in this repository, on the m
 - `scripts/print.py` is optional. If Playwright and Chromium are already installed, it opens that HTML in
   headless Chromium to save the PDF, run the layout check and write preview images. It installs nothing.
 
-The drawing skill sends nothing and fetches nothing: no network calls, no credentials, no hooks, no MCP servers
+The responsible-charge skill runs one script, `scripts/gate.py`. It reads the job record you name and the files that
+record lists, and prints what is open. It changes the record only to fill in file fingerprints, when you ask it to.
+
+These two skills send nothing and fetch nothing: no network calls, no credentials, no hooks, no MCP servers
 and no telemetry. The video skill is different in one way: its one-time setup installs six Python packages from
 PyPI and Playwright's Chromium, and downloads the Kokoro voice model (about 340 MB) from the kokoro-onnx project's
 GitHub release, checked against a pinned SHA-256. After that it runs on your machine and uploads nothing.
@@ -290,6 +317,7 @@ To add an example set or change the kit, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - `skills/oasis-blueprints/`: the drawing skill: workflow, drawing kit, job types, fonts, and the minimal
   samples in `assets/samples/`
+- `skills/responsible-charge/`: the protocol for taking over plans someone else drew, the rules behind it, and the gate
 - `examples/sheet-sets/`: the showcase sets (project file, previews, and for the sunroom and the site plan their own
   drawing code); the built sets are linked above
 - `library/details/`: the detail library, one folder per collection
