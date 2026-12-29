@@ -4,8 +4,19 @@ An eight-sheet draft set for a new in-ground pool behind an existing house: 25 x
 deep, with a 10 x 4 ft tanning ledge, a concrete deck, an equipment pad, a removable child fence across the patio
 and a screen enclosure by others. The coping sits 5 ft off the house. Ten open items for the engineer show in red.
 
-![Pool plan, sections and steel](preview-shell.png)
+![Piping](preview-piping.png)
 ![Equipment and pump](preview-equipment.png)
+
+## Free tool: Backyard pool designer
+
+[![Backyard pool designer: a pool cut open, with four people standing in it and handles to drag its floor and wall](pool-designer.png)](https://claude.ai/artifact/McGGMDVBDEHBCsmiZ4HES7)
+
+**[Open the Backyard pool designer](https://claude.ai/artifact/McGGMDVBDEHBCsmiZ4HES7).** It is free and runs in the browser. Start from one of seven pools, then drag
+the floor, the walls or the people, and see who can stand and who has to swim. It adds up the gallons, the digging and
+the heat to warm the water, in feet or meters. It opens on a pool as deep as this one. It helps to pick a shape and a
+depth before anything is drawn. It does not design the shell.
+
+## The sheets
 
 | Sheet | What is on it | Preview |
 |---|---|---|
@@ -19,6 +30,11 @@ and a screen enclosure by others. The coping sits 5 ft off the house. Ten open i
 | P7.0 | Bonding plan with the distances from the water, one-line diagram, bonding wire detail, what gets bonded, lights | [electrical](preview-electrical.png) |
 
 Each field sheet also has a picture and the build steps for its trade.
+
+Blue is new work and grey is the house, as in every set. The pipes and wires have colours of their own, the same on every
+sheet: orange-brown suction, ochre vacuum, green return, blue water features, plum fill and overflow, purple 12 V conduit
+and a copper bonding wire. The key is on P4.0, and each line has a label or its own dash too. On P3.0 green keeps a child
+out and orange still needs protecting.
 
 ## What is here
 
@@ -54,6 +70,7 @@ the rear wall of the house, and z runs up from the top of the deck.
 - `pump` holds the pump curves as flow and head points, the duty, the head breakdown and the flow for each use. `units`,
   `valves` and `fittings` are the tables of the equipment and fittings sheets.
 - `geometry.steel` and the `pipes`, `equipment`, `circuits` and `feeder` tables hold the engineer's values as text.
+- The colour, weight and dash of each pipe and wire come from `PAL.line` in the kit, so they match in any other set.
 - A pool that outgrows a view takes a smaller scale on that sheet: `"sheetData": { "shell": { "scales": { "plan": 48 } } }`.
   The layout audit names the views that need it.
 - Numbers written in words (the headline, facts, scope and notes) do not follow the geometry. Edit them too.

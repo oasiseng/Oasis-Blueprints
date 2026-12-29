@@ -32,6 +32,7 @@ with your own company and logo in the title block.
 | An electrical panel schedule and riser for a house, ADU or tiny home | [Panel schedule kit](panel-schedule-kit/README.md) |
 | Wind pressures on windows, doors, walls and roofing, with the zone drawing | [Wind components and cladding kit](wind-cc-kit/README.md) |
 | A narrated HTML + MP4 video made from a drawing set (PDF or HTML) | [Sheet video](#videos-from-a-drawing-set) |
+| **Free tool:** pick a pool shape and depth before anything is drawn, and see who can stand in it | [Backyard pool designer](https://claude.ai/artifact/McGGMDVBDEHBCsmiZ4HES7), in the browser |
 
 ## What a set looks like
 
@@ -40,6 +41,7 @@ with your own company and logo in the title block.
 - **Field sheet** for the person building it: a picture of the finished job, numbered steps with a small
   picture each, a plan, a section and the connection details.
 - **Colour is meaning**: blue is new work, grey is existing, red is waiting on the engineer, orange is a hold.
+  Where pipes or wires share a sheet, each line also has its own colour, with a key.
 
 ## The rule it is built around
 
@@ -89,8 +91,9 @@ bundled with the skill, which the tests also use; they are not the same sets. To
 - **Swimming pool** is a draft eight-sheet set for an in-ground shotcrete pool behind a house: a cover, a site plan, the
   pool shell with its steel, the child barrier, the piping, the equipment pad with its pump curve, the pool fittings and
   the electrical and bonding sheet, each with its own build steps. Its drawing code, `pool.js`, sits beside its project
-  file and draws every sheet from one geometry, so the pool moves or changes size on all of them. The house, the lot and
-  the names are placeholders. The equipment is real, by make and model.
+  file and draws every sheet from one geometry, so the pool moves or changes size on all of them. Each pipe and wire keeps
+  one colour on every sheet. The house, the lot and the names are placeholders. The equipment is real, by make and model.
+  The free [Backyard pool designer](https://claude.ai/artifact/McGGMDVBDEHBCsmiZ4HES7) goes with it.
 - **Freestanding deck** is a draft. It is the example that shows open items in red: the values the
   engineer still owes, counted in the title block and blocking the set from being issued.
 
@@ -103,7 +106,7 @@ bundled with the skill, which the tests also use; they are not the same sets. To
 | Detached ADU | pre-drawn copy of a full small-building set (civil, architectural, mechanical, plumbing, electrical, structural), 23 sheets, draft | [About](examples/sheet-sets/adu/README.md) · [`sheet-set.html`](examples/sheet-sets/adu/sheet-set.html) · [cover](examples/sheet-sets/adu/preview-cover.png) |
 | Detail library | `library` (sheets of standard details only), 12 sheets | [`project.json`](examples/sheet-sets/detail-library/project.json) · [sheet pictures](library/details/typical/sheets/) |
 | Manufactured home foundation | `manufactured-home` (site, foundation and deck sheets from one project file), 4 sheets, draft with open items | [`project.json`](examples/sheet-sets/manufactured-home/project.json) · [cover](examples/sheet-sets/manufactured-home/preview-cover.png) · [site plan](examples/sheet-sets/manufactured-home/preview-site.png) · [foundation](examples/sheet-sets/manufactured-home/preview-foundation.png) · [entry decks](examples/sheet-sets/manufactured-home/preview-deck.png) |
-| Swimming pool | `pool` (site, shell, barrier, piping, equipment, fittings and electrical sheets from one project file), 8 sheets, draft with open items | [About and how to build](examples/sheet-sets/swimming-pool/README.md) · [`project.json`](examples/sheet-sets/swimming-pool/project.json) · [`pool.js`](examples/sheet-sets/swimming-pool/pool.js) · [cover](examples/sheet-sets/swimming-pool/preview-cover.png) · [pool plan](examples/sheet-sets/swimming-pool/preview-shell.png) · [child barrier](examples/sheet-sets/swimming-pool/preview-barrier.png) · [equipment and pump](examples/sheet-sets/swimming-pool/preview-equipment.png) |
+| Swimming pool | `pool` (site, shell, barrier, piping, equipment, fittings and electrical sheets from one project file), 8 sheets, draft with open items | [About and how to build](examples/sheet-sets/swimming-pool/README.md) · [`project.json`](examples/sheet-sets/swimming-pool/project.json) · [`pool.js`](examples/sheet-sets/swimming-pool/pool.js) · [cover](examples/sheet-sets/swimming-pool/preview-cover.png) · [pool plan](examples/sheet-sets/swimming-pool/preview-shell.png) · [child barrier](examples/sheet-sets/swimming-pool/preview-barrier.png) · [piping](examples/sheet-sets/swimming-pool/preview-piping.png) · [equipment and pump](examples/sheet-sets/swimming-pool/preview-equipment.png) |
 | Freestanding deck | `deck` (all new, inches or millimeters), draft with open items | [Live sheet set](https://oasisengineering.com/blueprints/examples/deck/) · [PDF](https://oasisengineering.com/blueprints/examples/deck/sheet-set.pdf) · [`project.json`](examples/sheet-sets/deck/project.json) |
 
 ![Cover of the sunroom repair example](examples/sheet-sets/sunroom-repair/preview-cover.png)
