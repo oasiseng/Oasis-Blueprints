@@ -2,7 +2,7 @@
 
 Last updated: December 29, 2026
 
-This page covers the plan and review edition of the Oasis Blueprints plugin, the one listed in the Claude plugin
+This page covers the plan and review edition of the Oasis Blueprints plugin, the one listed in Anthropic's
 directory. It is published by Oasis Engineering, LLC. The full edition has its own statement in the main branch of the
 same repository.
 

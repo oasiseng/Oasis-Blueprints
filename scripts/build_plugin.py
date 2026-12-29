@@ -119,7 +119,15 @@ def lite_standard(text):
     text = swap("sheet-standard.md", text, (
         (" The kit keeps its colour, weight and dash in `PAL.line`.", ""),
         ("| Line | In the kit | Colour |", "| Line | Colour |"),
-        ("(N), (E), O.C., TYP., V.I.F., SEE 4/S1.0.", "new, existing, on center, typical, verify in field.")))
+        ("(N), (E), O.C., TYP., V.I.F., SEE 4/S1.0.", "new, existing, on center, typical, verify in field."),
+        # "case ... in" is shell syntax to the directory's check; the rest are symbols no other file in the edition has
+        ("- Sentence case in panels and notes; UPPER CASE only inside drawings,", "- Panels and notes read like normal sentences. Use all capitals only inside drawings,"),
+        ("| Red + triangle |", "| Red with a triangle |"),
+        ("| Return, treated water going back |", "| Treated water going back to the pool |"),
+        ("does not say which is\nwhich, so each line", "does not tell them\napart, so each line"),
+        ("Print at 100% for the stated scale.", "Print at full size for the stated scale."),
+        ("plan ½\" or ¼\" = 1'-0\" (1:24, 1:48), section ¾\" or ½\" = 1'-0\"\n  (1:16, 1:24), details 3\" or 1½\" = 1'-0\" (1:4, 1:8).",
+         "to one foot, a plan is drawn at 1/2 or 1/4 inch (1:24, 1:48), a section at 3/4 or\n  1/2 inch (1:16, 1:24), and a detail at 3 or 1 1/2 inches (1:4, 1:8).")))
     text = re.sub(r"^(\|[^|\n]+)\| `\w+` (\|[^|\n]+?) `#[0-9a-f]{6}` ", r"\1\2 ", text, flags=re.M)
     return re.sub(r"\|---\|---\|---\|---\|", "|---|---|---|", text).replace("`", "")
 

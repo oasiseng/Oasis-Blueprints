@@ -130,7 +130,7 @@ class DirectoryEdition(unittest.TestCase):
             self.assertEqual(load(made), json.loads(source.replace("Install ", "Place ")), made.name)
 
     def test_words_the_directory_refuses_are_caught(self):
-        for text in ("see the git log", "Install the connectors", "blue `#2563a8` line", "kept in `PAL.line`", "a `data:` URI", "at www.example.com"):
+        for text in ("see the git log", "in the Claude plugin\ndirectory", "Sentence case in panels", "Install the connectors", "blue `#2563a8` line", "kept in `PAL.line`", "a `data:` URI", "at www.example.com"):
             with tempfile.TemporaryDirectory(prefix="oasis-word-") as tmp:
                 (Path(tmp) / "page.md").write_text(text, encoding="utf-8")
                 self.assertTrue(check_plugin.community(Path(tmp)), text)
