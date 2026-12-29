@@ -18,6 +18,7 @@ import argparse
 import filecmp
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -82,8 +83,8 @@ def build(dest):
     return left_out
 
 
-LITE_NOTE = ("> This reference comes from the full Oasis Blueprints edition. The scripts and view files it names "
-             "(`build.py`, `print.py`, `assets/views/`, `assets/kit/`) are part of that edition, not this one. "
+LITE_NOTE = ("> This reference comes from the full Oasis Blueprints edition. The scripts it names "
+             "are part of that edition, not this one. "
              "Use it here for the format of the project file.\n\n")
 
 
@@ -99,6 +100,33 @@ def compact(data, depth=0):
             return "{\n" + ",\n".join(rows) + "\n}"
         return "[\n" + ",\n".join(compact(v, depth + 1) for v in data) + "\n]"
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+PLAIN = re.compile(r"[a-z0-9 &'/-]+$")
+
+
+def lite_json(rel, data):
+    """The library data as the edition ships it. The directory searches every version from an organization that is not
+    Verified for commands and web addresses, and refuses one with more text than it can finish. So the edition carries
+    what its instructions use: which sheets, details and note blocks past sets had, and how often. It leaves out the
+    wording of the note blocks, and the patterns and rules that sorted the sets."""
+    if rel.parts[0] == "details":
+        data.pop("repository", None)
+        data = {k: v for k, v in data.items() if not (isinstance(v, str) and v.startswith("http"))}
+    elif rel.name == "taxonomy.json":
+        data = {"schema": data["schema"], "types": [
+            {"key": t["key"], "name": t["name"],
+             "variants": list({v["key"]: {"key": v["key"], "name": v["name"]} for v in t.get("variants", [])}.values())}
+            for t in data["types"]]}
+    elif rel.name == "sheet_kinds.json":
+        data = {"schema": data["schema"], "_about": "The standard kinds of sheet, with words a sheet of that kind often has in its name.",
+                "kinds": [{"key": k["key"], "name": k["name"], "words": [w for w in k.get("any", []) if PLAIN.match(w)]} for k in data["kinds"]]}
+    elif rel.parts[:2] == ("drawing-map", "types"):
+        data.pop("template_seed", None)
+        for block in data.get("notes", []):
+            block.pop("variants", None)
+            block.pop("wordings", None)
+    return data
 
 
 def build_lite(dest):
@@ -117,13 +145,19 @@ def build_lite(dest):
     put("directory-edition/SKILL.md", skill / "SKILL.md")
     put("directory-edition/README.md", plugin / "README.md")
     put("LICENSE", plugin / "LICENSE")
-    put("PRIVACY.md", plugin / "PRIVACY.md")
+    put("directory-edition/PRIVACY.md", plugin / "PRIVACY.md")
     put("skills/oasis-blueprints/references/sheet-standard.md", skill / "references" / "sheet-standard.md")
     text = (ROOT / "skills/oasis-blueprints/references/project-file.md").read_text(encoding="utf-8")
     # the edition leaves out this sample and its reference page, so it does not point to them. It names no image file
     # either, and it has no icon: the directory's automated review refused the icon of a new plugin twice
     for gone, instead in ((", `assets/samples/manufactured-home/project.json`", ""),
                           ("[manufactured-home.md](manufactured-home.md)", "`manufactured-home.md` in the full edition"),
+                          ("""`build.py`
+  also takes `--library <folder>`. Without either, the standalone ZIP uses `assets/library/details/`
+  inside the installed skill; a repository checkout falls back to `library/details/` at the repository root. The details""",
+                           "Without it,\n  the full edition uses the library it carries. The details"),
+                          ("URI; build.py embeds", "URI; the full edition embeds"),
+                          ("comes from `ORIGIN` in `scripts/build.py`", "is fixed in the full edition"),
                           ('"logo": "logo.png"', '"logo": ""')):
         if gone not in text:
             raise SystemExit("project-file.md no longer says %r: update build_lite" % gone)
@@ -145,7 +179,10 @@ def build_lite(dest):
         elif rel.parts[0] == "details" and source.name != "index.json":
             continue                                     # the detail drawings need the kit; the index is what planning uses
         else:
-            put(source, skill / "assets" / "library" / rel)
+            target = skill / "assets" / "library" / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            data = lite_json(rel, json.loads((ROOT / source).read_text(encoding="utf-8")))
+            target.write_text(compact(data) + "\n", encoding="utf-8")
     manifest = json.loads((ROOT / "plugin/.claude-plugin/plugin.json").read_text(encoding="utf-8"))
     manifest["description"] = ("Plan or review a construction drawing set: the sheet list for a project type, candidate standard "
                                "details, the open questions for the engineer, and the project file a set is built from. "

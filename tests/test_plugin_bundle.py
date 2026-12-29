@@ -94,7 +94,7 @@ class DirectoryEdition(unittest.TestCase):
 
     def test_text_limit(self):
         """The directory refuses more than 500 KiB of text from an organization that is not Verified."""
-        self.assertLessEqual(check_plugin.text_size(self.plugin), check_plugin.COMMUNITY_TEXT)
+        self.assertLessEqual(check_plugin.text_size(self.plugin), check_plugin.SEARCHABLE_TEXT)
         with tempfile.TemporaryDirectory(prefix="oasis-big-") as tmp:
             for n in range(3):
                 (Path(tmp) / ("%d.md" % n)).write_text("x" * 200 * 1024, encoding="utf-8")
@@ -109,13 +109,29 @@ class DirectoryEdition(unittest.TestCase):
             self.assertTrue(any("logo.png" in line for line in found))
             self.assertTrue(any("icon.png" in line for line in found))
 
-    def test_compact_json_keeps_the_data(self):
+    def test_library_keeps_what_the_instructions_use(self):
+        """Counts, names and details are unchanged; only the note wording, sorting rules and addresses are left out."""
+        load = lambda p: json.loads(p.read_text(encoding="utf-8"))
         assets = self.plugin / "skills/oasis-blueprints/assets"
-        pairs = [(p, ROOT / "library" / p.relative_to(assets / "library")) for p in (assets / "library").rglob("*.json")]
-        pairs += [(p, ROOT / "skills/oasis-blueprints/assets" / p.relative_to(assets)) for p in (assets / "samples").rglob("*.json")]
-        self.assertGreater(len(pairs), 20)
-        for made, source in pairs:
-            self.assertEqual(json.loads(made.read_text(encoding="utf-8")), json.loads(source.read_text(encoding="utf-8")), made.name)
+        maps = sorted((assets / "library/drawing-map/types").glob("*.json"))
+        self.assertGreater(len(maps), 10)
+        for made in maps:
+            new, old = load(made), load(ROOT / "library/drawing-map/types" / made.name)
+            for key in ("type", "variant", "sets", "pages", "attributes", "sheets", "details"):
+                self.assertEqual(new[key], old[key], made.name + " " + key)
+            self.assertEqual(new["notes"], [{k: v for k, v in n.items() if k not in ("variants", "wordings")} for n in old["notes"]], made.name)
+        for made in (assets / "library/details").glob("*/index.json"):
+            self.assertEqual(load(made)["details"], load(ROOT / "library/details" / made.parent.name / "index.json")["details"], made.parent.name)
+        for name, group in (("taxonomy.json", "types"), ("sheet_kinds.json", "kinds")):
+            new, old = load(assets / "library/drawing-map" / name)[group], load(ROOT / "library/drawing-map" / name)[group]
+            self.assertEqual([(x["key"], x["name"]) for x in new], [(x["key"], x["name"]) for x in old], name)
+        for made in (assets / "samples").rglob("*.json"):
+            self.assertEqual(load(made), load(ROOT / "skills/oasis-blueprints/assets" / made.relative_to(assets)), made.name)
+
+    def test_search_patterns_are_caught(self):
+        with tempfile.TemporaryDirectory(prefix="oasis-code-") as tmp:
+            (Path(tmp) / "rules.json").write_text(r'{"any": ["(?<![a-z])cmu", "\\d+ feet"]}', encoding="utf-8")
+            self.assertTrue(any("search pattern" in line for line in check_plugin.community(Path(tmp))))
 
     def test_names_no_sample_it_lacks(self):
         import re
