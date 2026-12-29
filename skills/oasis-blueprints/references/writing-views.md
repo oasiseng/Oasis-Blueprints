@@ -69,6 +69,7 @@ v.arc(cx, cy, r, a0, a1, cls)              // degrees, counter-clockwise
 v.lumber(x0, y0, x1, y1, cls)              // a member cut in section: rectangle with an X
 v.text(s, x, y, { cls, anchor: 'start'|'middle'|'end', rot, size })   // '\n' makes lines
 v.arrow(tipX, tipY, fromX, fromY)
+v.run([[x, y], ...], 'suction')            // a pipe, conduit or wire in its line colour, on a white edge
 v.dimH(x1, x2, y, yo, { text, approx })    // dimension line at y; extension lines start at yo
 v.dimV(y1, y2, x, xo, { text, approx })
 v.note(s, tx, ty, ex, ey, { side: 'r'|'l', kind })   // leader from target (tx,ty) to elbow (ex,ey); text runs to `side`
@@ -108,6 +109,13 @@ Colours for the picture come from `PAL` (`PAL.newSolid`, `PAL.existSolid`, `PAL.
 
 Colour is meaning: blue is new, grey is existing, red is the engineer's, orange is a hold or temporary
 work. Do not use colour for decoration.
+
+Pipes, conduits and wires also have a line colour that says what they carry: `suction`, `vacuum`, `return`,
+`feature`, `fill`, `lowvolt` and `bond` in `PAL.line` (the sheet standard says when to use them).
+`v.run(pts, kind)` draws one on a plan or a diagram with its own weight and dash. For a pipe at its true
+width, use `PAL.line[kind].c` for the outline and `.tint` for the inside; in the picture use `.solid`. Add a
+label or a key, because colour never works alone. A line the kit does not name takes your own `{ c, w, dash }`
+in place of the kind: pick one that is not a status colour, and use it on every view.
 
 ## Iso: the picture
 
@@ -179,6 +187,7 @@ Otherwise every job carries its own copy of a view, the copies drift apart and t
 - [ ] No job number typed in the view that belongs in `P.geometry`.
 - [ ] Every size in the view goes through `I()`, every printed dimension through `FMT()`.
 - [ ] New work blue, existing grey; hidden members dashed.
+- [ ] Pipes and wires in their line colours, the same on every view, each with a label or a key.
 - [ ] Each engineering unknown is a red note tied to an open item with `answer(P, key)`.
 - [ ] Notes cross-reference details with `REF`, and each detail is referenced from the plan or section.
 - [ ] `print.py` audit is clean and the previews were looked at.

@@ -1,23 +1,56 @@
 ---
-title: Install (Claude, ChatGPT, Codex, OpenClaw)
-description: Install Oasis-Blueprints as a Claude plugin, as a skill in your assistant, as a local Codex skill, from ClawHub for OpenClaw, or use it by hand.
+title: Install (Claude Code, ChatGPT, Codex, OpenClaw)
+description: Install Oasis-Blueprints in Claude Code as a plugin, as a skill in your assistant, as a local Codex skill, from ClawHub for OpenClaw, or use it by hand.
 ---
 
 The same drawing skill is used every way; each route gets a copy packaged for it. Pick the one that matches where you
 work.
 
-## As a Claude plugin
+## In Claude Code
 
-The plugin is the [`plugin/`](https://github.com/oasiseng/Oasis-Blueprints/tree/main/plugin) folder of the
-repository, and the repository is its own marketplace. In Claude Code:
+You need [Claude Code](https://code.claude.com/docs/en/overview) and Python 3 on your computer. Python builds the
+drawings.
+
+1. In a terminal, add the marketplace and install the plugin:
+
+   ```bash
+   claude plugin marketplace add oasiseng/oasis-blueprints
+   claude plugin install oasis-blueprints@oasis-blueprints
+   ```
+
+   Or type the same thing inside a Claude Code session:
+
+   ```text
+   /plugin marketplace add oasiseng/oasis-blueprints
+   /plugin install oasis-blueprints@oasis-blueprints
+   ```
+
+2. Start a new session, so the plugin loads.
+
+3. Ask for a drawing set and describe the job. For example:
+
+   ```text
+   Use oasis-blueprints to draw a freestanding deck,
+   16 by 12 feet, 30 inches above grade.
+   Ask me for anything you need, and leave what the
+   engineer decides as open items.
+   ```
+
+Claude gives you one HTML file to open in your browser. For the PDF and the layout check it also needs Playwright and
+Chromium, as under [By hand](#by-hand); without them, print from the browser.
+
+To check what is installed, or to update later:
 
 ```bash
-claude plugin marketplace add oasiseng/oasis-blueprints
-claude plugin install oasis-blueprints@oasis-blueprints
+claude plugin list
+claude plugin marketplace update oasis-blueprints
+claude plugin update oasis-blueprints@oasis-blueprints
 ```
 
-Then ask for a drawing set and describe the job. The plugin also brings the `sheet-video` skill and agent, which turn
-a drawing set into a narrated video: see [Make a video from a drawing set](/guides/make-a-video/).
+The plugin also brings the `sheet-video` skill and agent, which turn a drawing set into a narrated video: see
+[Make a video from a drawing set](/guides/make-a-video/). It is the
+[`plugin/`](https://github.com/oasiseng/Oasis-Blueprints/tree/main/plugin) folder of the repository, and the repository
+is its own marketplace.
 
 ### If you added it from the Claude directory
 

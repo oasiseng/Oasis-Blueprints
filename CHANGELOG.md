@@ -68,7 +68,11 @@ Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what change
   the engineer's questions open. Its own job type, `pool.js`, draws every sheet from one geometry: change the distance to
   the house or the size of the pool and all the views follow. The pump curve is drawn from points in the project file. It
   started as a real job and was anonymized: the house, the lot and the names are placeholders, and the equipment is named
-  as it was picked.
+  as it was picked. Each pipe and wire has one colour on every sheet, with the key on P4.0, and on the barrier sheet green
+  keeps a child out and orange still needs protecting. Its README links a free tool, the Backyard pool designer.
+- The kit has line colours for pipes, conduits and wires. `PAL.line` holds the colour, weight and dash of seven of them,
+  `v.run(points, kind)` draws one on a plan, and the sheet standard says when to use them. Blue, grey, red and the hold
+  orange keep their meaning. A set that does not call `v.run` prints exactly as before.
 - New example, `examples/sheet-sets/detached-patio-cover/`: a finished six-sheet set for a freestanding patio cover
   (cover, site plan, structural notes and wind design, plans, elevations, details), built with the `cadset` job type
   from drawings made by script.

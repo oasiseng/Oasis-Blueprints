@@ -19,6 +19,7 @@ own company and logo in the title block. It is open source under the MIT License
   and reserved sheets that hold a number for a drawing that comes from elsewhere.
 
 Colour is meaning: **blue** is new work, **grey** is existing, **red** is waiting on the engineer, **orange** is a hold.
+Where pipes or wires share a sheet, each line also has its own colour, with a key.
 
 ![Cover of the sunroom repair example](/ref/examples/sheet-sets/sunroom-repair/preview-cover.png)
 
