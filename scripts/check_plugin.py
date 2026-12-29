@@ -155,6 +155,8 @@ FLAGGED = re.compile(
     r"\b(un)?install\w*|\bdownload\w*|\b(npm|npx|pnpm|yarn|bun|pip3?|pipx|uvx?|poetry|conda|brew|homebrew|apt-get|yum|dnf|cargo|winget|choco|git|sudo|"
     r"bash|zsh|powershell|curl|wget|chmod|ssh|docker|python3?|setup|credentials?|hooks?|mcp|subagents?)\b|\bdata:|&#|&[a-z]+;|<https?:|"
     r"#[0-9a-f]{6}`|`[A-Za-z]\w*\.(?!json|md)\w+`|\.(sh|py|js|env|toml|ya?ml)\b|\b(claude|agents)\.md\b|(?<![\w-])--[a-z]", re.I)
+# Ordinary words that are also a command, even across a line break: "the Claude plugin directory", "sentence case in panels"
+SPLIT_COMMAND = re.compile(r"\bclaude\s+(plugin|mcp)\b|\bcase\s+in\b", re.I)
 # Addresses are accepted in a new plugin, but once it is live they stop an update unless only these files hold them
 ADDRESS = re.compile(r"https?://|\bwww\.|\b[a-z0-9-]+\.(com|org|net|io|dev|ai)\b", re.I)
 ADDRESS_FILES = {"README.md", "LICENSE", ".claude-plugin/plugin.json"}
@@ -200,6 +202,8 @@ def community(plugin):
         except UnicodeDecodeError:
             out.append("not UTF-8: " + r)
             continue
+        for found in SPLIT_COMMAND.finditer(text):
+            out.append("words the directory reads as a command: %s:%d %s" % (r, text.count("\n", 0, found.start()) + 1, " ".join(found.group(0).split())))
         for n, line in enumerate(text.splitlines(), 1):
             if IMAGE_NAME.search(line):
                 out.append("text names an image or font file, which the automated review refuses in a new plugin: %s:%d %s" % (r, n, IMAGE_NAME.search(line).group(0)))
