@@ -100,6 +100,12 @@ class DirectoryEdition(unittest.TestCase):
                 (Path(tmp) / ("%d.md" % n)).write_text("x" * 200 * 1024, encoding="utf-8")
             self.assertTrue(any("500 KiB" in line for line in check_plugin.community(Path(tmp))))
 
+    def test_text_that_names_an_image_is_caught(self):
+        """The directory refuses the icon when any text in the edition names an image file."""
+        with tempfile.TemporaryDirectory(prefix="oasis-image-") as tmp:
+            (Path(tmp) / "brand.json").write_text('{"logo": "logo.png"}', encoding="utf-8")
+            self.assertTrue(any("logo.png" in line for line in check_plugin.community(Path(tmp))))
+
     def test_compact_json_keeps_the_data(self):
         assets = self.plugin / "skills/oasis-blueprints/assets"
         pairs = [(p, ROOT / "library" / p.relative_to(assets / "library")) for p in (assets / "library").rglob("*.json")]
