@@ -21,7 +21,7 @@ picture showing only what that step adds. Bottom: the connection details at larg
 |---|---|---|
 | Blue | New work under this permit | emphasis |
 | Grey | Existing, stays | new work |
-| Red + triangle | The engineer still owes this. Do not build from it | warnings in general |
+| Red with a triangle | The engineer still owes this. Do not build from it | warnings in general |
 | Orange | Hold point: stop and ask. Also temporary work (shoring) | new work |
 | ± | Scanned, scaled or assumed. Verify in field | |
 
@@ -30,14 +30,14 @@ states it on both sheets. A user's accent colour only tints their wordmark.
 
 ### Line colours: what a pipe or a wire carries
 
-Status comes first. But where several lines share one trench, "all new, all blue" does not say which is
-which, so each line takes a colour of its own.
+Status comes first. But where several lines share one trench, "all new, all blue" does not tell them
+apart, so each line takes a colour of its own.
 
 | Line | Colour | Drawn as |
 |---|---|---|
 | Suction, on its way to a pump | orange-brown | solid, the heaviest |
 | Vacuum | ochre | long dash |
-| Return, treated water going back | green | solid |
+| Treated water going back to the pool | green | solid |
 | Water features: jets, bubblers, fountains | steel blue | dash |
 | Fill and overflow | plum | solid, thin |
 | Low-voltage conduit | purple | short dash |
@@ -58,7 +58,7 @@ protecting. Say so in the caption. The swimming pool example uses both.
 
 - Headline: one short sentence, plain words, the whole job. "New rafters, new columns, same sunroom."
 - Say what to do, not what was considered. One action per step, in build order.
-- Sentence case in panels and notes; UPPER CASE only inside drawings, where it is the drafting
+- Panels and notes read like normal sentences. Use all capitals only inside drawings, where it is the drafting
   convention and stays legible at half size.
 - Use the trade's ordinary abbreviations inside drawings only: new, existing, on center, typical, verify in field.
 - Name things the same way everywhere. If the plan says "column", the detail does not say "post".
@@ -67,12 +67,12 @@ protecting. Say so in the caption. The swimming pool example uses both.
 
 ## Scale and size
 
-- Sheets are 24 × 36 in landscape. Print at 100% for the stated scale. An 11 × 17 print is
+- Sheets are 24 × 36 in landscape. Print at full size for the stated scale. An 11 × 17 print is
   reduced to fit, not exactly half size; verify legibility and do not use its original scale labels.
 - Every measured view states its scale and carries a graphic scale bar; each sheet has a 1 in check
   square. The picture is labelled "Isometric · not to scale".
-- Usual imperial scales: plan ½" or ¼" = 1'-0" (1:24, 1:48), section ¾" or ½" = 1'-0"
-  (1:16, 1:24), details 3" or 1½" = 1'-0" (1:4, 1:8). Metric ratios such as 1:25 and 1:50
+- Usual imperial scales: to one foot, a plan is drawn at 1/2 or 1/4 inch (1:24, 1:48), a section at 3/4 or
+  1/2 inch (1:16, 1:24), and a detail at 3 or 1 1/2 inches (1:4, 1:8). Metric ratios such as 1:25 and 1:50
   are separate scales, not equivalents of those imperial labels. The plan is the largest view.
 
 ## Open items and status
