@@ -1,7 +1,7 @@
 {
   "name": "oasis-blueprints",
   "displayName": "Oasis Blueprints",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Draw engineering and construction sheet sets as HTML and PDF: true-scale plans, sections and details, a title block with your own company and logo, and open items the engineer must close before issue. Turn a drawing set into a narrated HTML and MP4 video in your branding.",
   "author": {
     "name": "Oasis Engineering, LLC",

@@ -63,11 +63,15 @@ export default defineConfig({
 					],
 				},
 				{
-					label: 'Taking over plans',
+					label: 'Engineering from existing plans',
 					items: [
+						{ label: 'Bring your own plans', slug: 'guides/bring-your-plans' },
+						{ label: 'AI-enabled engineering', slug: 'concepts/ai-enabled-engineering' },
 						{ label: 'Responsible Charge Protocol', slug: 'responsible-charge/protocol' },
 						{ label: 'What the rules say', slug: 'responsible-charge/rules' },
-						{ label: 'Contract and client wording', slug: 'responsible-charge/engagement' },
+						{ label: 'The job record', slug: 'responsible-charge/record' },
+						{ label: 'Ten worked examples', slug: 'responsible-charge/examples' },
+						{ label: 'Client, proposal and contract wording', slug: 'responsible-charge/engagement' },
 						{ label: 'What the assistant is told', slug: 'responsible-charge/assistant' },
 					],
 				},

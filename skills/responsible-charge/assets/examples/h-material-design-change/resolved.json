@@ -1,0 +1,385 @@
+{
+  "schema": "responsible-charge/2.0",
+  "about": "The same job after the calculation was rerun and the engineer accepted the reopened items. The beam grew. The rest did not change.",
+  "project": {
+    "number": "EX-001",
+    "title": "Covered porch",
+    "state": "FL",
+    "jurisdiction": "Anytown"
+  },
+  "engineer": {
+    "name": "A. Engineer, PE",
+    "licenseState": "FL",
+    "licenseNumber": "00000",
+    "licenseExpires": "2027-02-28",
+    "firmRegistration": "Practices in the engineer's own name.",
+    "competence": "Residential wood framing and masonry, including covered porches in this wind region."
+  },
+  "engagement": {
+    "type": "design",
+    "signed": "2026-11-02",
+    "clientRepresentsRights": true,
+    "authorityToChange": true
+  },
+  "scope": {
+    "topics": [
+      "gravity",
+      "lateral",
+      "members",
+      "connections",
+      "foundation"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "path": "owner-plans.txt",
+      "sha256": "766a7f497ed2415ccb4df67a66f2a56f98411e111e0dc7f41c77df98d77677d6",
+      "title": "Owner's porch plans",
+      "kind": "owner-ai-drawing",
+      "use": [
+        "intent",
+        "candidate"
+      ],
+      "preparedBy": "The owner",
+      "aiAssisted": true,
+      "received": "2026-10-28"
+    },
+    {
+      "id": "S2",
+      "path": "owner-calcs.txt",
+      "sha256": "603a1d2781192e9b3dee9b092f6f6332f394e7afba353f44438894edce1a766b",
+      "title": "Owner's calculations",
+      "kind": "owner-ai-calculation",
+      "preparedBy": "The owner",
+      "aiAssisted": true,
+      "received": "2026-10-28"
+    },
+    {
+      "id": "S3",
+      "path": "connector-approval.txt",
+      "sha256": "181c0718b5052bf50e316702d59da1ced829603133fed919070703185bc8f9d8",
+      "title": "Connector product approval",
+      "kind": "product-approval",
+      "received": "2026-11-06"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "I0",
+      "topic": "intent",
+      "name": "What the owner wants",
+      "value": "An open porch on the back of the house with no post in the opening.",
+      "from": "S1"
+    },
+    {
+      "id": "I1",
+      "topic": "code",
+      "name": "Code and criteria",
+      "value": "The building code edition and local amendments in force on the permit date.",
+      "basis": "The city building department's page, read 2026-11-03."
+    },
+    {
+      "id": "I2",
+      "topic": "loads",
+      "name": "Wind loads",
+      "value": "Wind speed, exposure and enclosure for the address, as set out in C1.",
+      "basis": "Wind speed looked up for the address. Exposure and enclosure judged on site, 2026-11-05."
+    },
+    {
+      "id": "I3",
+      "topic": "loads",
+      "name": "Roof dead and live loads",
+      "value": "Concrete tile roofing on sheathing. Dead and live loads as set out in C2, revision 1.",
+      "basis": "Roofing weight from the manufacturer's data. Live load from the code."
+    },
+    {
+      "id": "I4",
+      "topic": "ground",
+      "name": "Bearing",
+      "value": "Sandy soil, no fill found. Presumptive bearing from the code.",
+      "basis": "Hand auger at two corners, 2026-11-05."
+    },
+    {
+      "id": "I5",
+      "topic": "existing",
+      "name": "House wall",
+      "value": "Block wall with a bond beam at the porch, on a continuous footing.",
+      "basis": "Site visit, 2026-11-05: photos, measurements and one core at the bond beam."
+    },
+    {
+      "id": "I6",
+      "topic": "geometry",
+      "name": "Spans and spacing",
+      "value": "As drawn on the owner's plans.",
+      "from": "S1",
+      "verification": "Measured on site, 2026-11-05. The drawn spans match."
+    }
+  ],
+  "calcs": [
+    {
+      "id": "C1",
+      "covers": "Wind loads, uplift and the lateral path into the house wall",
+      "method": "By hand from the design basis",
+      "path": "calc-C1.txt",
+      "sha256": "978c9e9654642fa90a01b4c8be533692c3eadeb435bbf2679ec8c35390d2baeb",
+      "inputs": [
+        "I1",
+        "I2",
+        "I5"
+      ]
+    },
+    {
+      "id": "C2",
+      "covers": "Gravity loads, beam, rafters, connections and footings",
+      "method": "Spreadsheet, with an AI assistant checking each proposed size",
+      "path": "calc-C2-rev1.txt",
+      "sha256": "fb009738da83560cac9318ec6838578e1613f1fb82c64d967b7b7b9f27b55f22",
+      "inputs": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I6"
+      ],
+      "tool": "T1",
+      "verification": {
+        "method": "hand",
+        "by": "A. Engineer, PE",
+        "evidence": "The beam and one footing worked by hand, last page of calc-C2.txt."
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "gravity",
+      "component": "Roof support",
+      "proposed": {
+        "value": "A new beam at the front and the house wall at the back.",
+        "from": "S1"
+      },
+      "selected": "A new beam at the front and the house wall at the back.",
+      "basis": [
+        "I3",
+        "I5"
+      ],
+      "calcs": [
+        "C2"
+      ],
+      "alternatives": "A free-standing frame on four posts. It leaves the wall alone and adds two footings for no gain.",
+      "rationale": "The wall and its footing have room for the added load."
+    },
+    {
+      "id": "D2",
+      "topic": "lateral",
+      "component": "Uplift and side load path",
+      "proposed": {
+        "value": "Down the posts to the footings, and through the ledger into the bond beam.",
+        "from": "S1"
+      },
+      "selected": "Down the posts to the footings, and through the ledger into the bond beam.",
+      "basis": [
+        "I2",
+        "I5"
+      ],
+      "calcs": [
+        "C1"
+      ],
+      "rationale": "Both paths carry the wind loads in C1, and the bond beam is where the ledger needs it."
+    },
+    {
+      "id": "D3",
+      "topic": "members",
+      "component": "Front beam and rafters",
+      "risk": "critical",
+      "proposed": {
+        "value": "Beam and rafter sizes as shown on the owner's plans.",
+        "from": "S1"
+      },
+      "selected": "A deeper front beam, and the rafter size as shown on the owner's plans.",
+      "basis": [
+        "I3",
+        "I6"
+      ],
+      "calcs": [
+        "C2"
+      ],
+      "alternatives": "The next lighter beam fails deflection. The next deeper one lowers the opening for no gain.",
+      "rationale": "The proposed beam fails deflection under the tile load. The rafters still pass.",
+      "outcome": "revised"
+    },
+    {
+      "id": "D4",
+      "topic": "connections",
+      "component": "Rafter straps and post caps",
+      "proposed": {
+        "value": "The strap and post cap named on the owner's plans.",
+        "from": "S1"
+      },
+      "selected": "The strap and post cap named on the owner's plans.",
+      "basis": [
+        "I2",
+        "I3"
+      ],
+      "calcs": [
+        "C2"
+      ],
+      "evidence": [
+        "S3"
+      ],
+      "rationale": "The approved capacity in S3 exceeds the uplift in C1."
+    },
+    {
+      "id": "D5",
+      "topic": "foundation",
+      "component": "Post footings",
+      "proposed": {
+        "value": "Two spread footings, sized as on the owner's plans.",
+        "from": "S1"
+      },
+      "selected": "Two spread footings, sized as on the owner's plans.",
+      "basis": [
+        "I2",
+        "I4"
+      ],
+      "calcs": [
+        "C2"
+      ],
+      "rationale": "Uplift sets the footing weight. The proposed footings pass for uplift and bearing."
+    }
+  ],
+  "tools": [
+    {
+      "id": "T1",
+      "kind": "ai",
+      "tool": "AI assistant",
+      "tier": "reasoning",
+      "usedFor": "Checking each proposed size against the engineer's loads, and drafting this record.",
+      "reasoning": {
+        "setting": "high",
+        "verified": true,
+        "evidence": "Request settings saved with the run log of 2026-11-09."
+      },
+      "processing": "external",
+      "dataTerms": "Firm account. Project files are not used for training and are deleted on the provider's schedule."
+    },
+    {
+      "id": "T2",
+      "kind": "software",
+      "tool": "Drawing kit",
+      "tier": "routine",
+      "usedFor": "Drawing the sheets from the accepted decisions.",
+      "processing": "local"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "minor",
+      "finding": "The strap note on the first print did not name the strap.",
+      "affects": [
+        "D4"
+      ],
+      "status": "closed",
+      "resolution": "Corrected and printed again before the set was fingerprinted."
+    }
+  ],
+  "approvals": [
+    {
+      "id": "A1",
+      "type": "acceptance",
+      "by": "A. Engineer, PE",
+      "date": "2026-11-10",
+      "how": "The engineer's message of 2026-11-10 accepting the basis and decisions D1 to D5, kept with the job.",
+      "covers": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "I6",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "seen": {
+        "I1": "a2a982fcb4671182dd17b286",
+        "I2": "a84d5d461da23176af3d493a",
+        "I3": "75b05e32e0c33055d12bf4ce",
+        "I4": "91381d4b694168a36afaa184",
+        "I5": "74d602948db4ee1c4b3df464",
+        "I6": "12cbc0901db757286e62ad65",
+        "D1": "9d407c38aaa8b85678d04c53",
+        "C2": "df9af3da9258131575973a5c",
+        "D2": "ee7946aab1966f36594a05a3",
+        "C1": "3408643969bf3b030bfd5fea",
+        "D3": "2edff28d44c3001fe05e6e48",
+        "D4": "253321cdb854493f02cbaa31",
+        "S3": "72a69260911a939ce1f8d22e",
+        "D5": "575b60408c4a068bc6f87012"
+      },
+      "snapshot": {
+        "taken": "2026-11-10",
+        "basis": "acceptance"
+      }
+    },
+    {
+      "id": "A2",
+      "type": "acceptance",
+      "by": "A. Engineer, PE",
+      "date": "2026-11-24",
+      "how": "The engineer's message of 2026-11-24 accepting the tile load and the reopened decisions, kept with the job.",
+      "covers": [
+        "I3",
+        "D1",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "seen": {
+        "I3": "9896010b8e6ed8b06c6536ef",
+        "D1": "8e26953e627dd7bbe7766e69",
+        "I5": "74d602948db4ee1c4b3df464",
+        "C2": "b4edfc9034bcf572759ab49f",
+        "I1": "a2a982fcb4671182dd17b286",
+        "I2": "a84d5d461da23176af3d493a",
+        "I4": "91381d4b694168a36afaa184",
+        "I6": "12cbc0901db757286e62ad65",
+        "D3": "7f80663e8c448e91e5b803a6",
+        "D4": "228a3eea53c112d4f7623a1a",
+        "S3": "72a69260911a939ce1f8d22e",
+        "D5": "df67b87491bfe187b123613f"
+      },
+      "snapshot": {
+        "taken": "2026-11-24",
+        "basis": "acceptance"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC1",
+      "path": "issued-set-rev1.txt",
+      "sha256": "4ec6871956ee30c9d03ebf98800fb180ff6dd2ddc20e80cd74782ffd59a2d07f",
+      "kind": "drawings",
+      "status": "reviewed",
+      "release": "final",
+      "revision": "1"
+    }
+  ],
+  "reviews": [],
+  "revisions": [
+    {
+      "id": "R1",
+      "date": "2026-11-20",
+      "kind": "engineering",
+      "change": "The owner changed the roofing from asphalt shingles to concrete tile.",
+      "changed": [
+        "I3"
+      ]
+    }
+  ]
+}

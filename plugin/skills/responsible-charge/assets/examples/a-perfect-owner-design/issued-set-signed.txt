@@ -1,0 +1,1 @@
+Stands in for the signed and sealed file. A signature changes a file, so its fingerprint differs.

@@ -45,8 +45,11 @@ approval.**
 
 ## When the plans came from someone else
 
-An owner, a contractor or another AI may hand over plans that look finished. They are the brief, not the design. What an
-engineer has to do before sealing anything is in the [Responsible Charge Protocol](/responsible-charge/protocol/).
+An owner, a contractor or another AI may hand over plans that look finished. They are a real head start. Each engineering
+selection they show is a candidate for the engineer to evaluate, and a correct one is kept as it is. In the drawing kit it
+stays an open item until the engineer accepts it. How an engineer gets from those plans to a sealed set is in the
+[Responsible Charge Protocol](/responsible-charge/protocol/), and [Bring your own plans](/guides/bring-your-plans/) says
+what to expect as an owner.
 
 ## What the kit does and does not check
 

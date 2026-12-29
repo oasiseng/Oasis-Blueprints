@@ -1,0 +1,1 @@
+Stands in for the engineer's gravity, member, connection and footing calculation. Made up for this example.

@@ -2,17 +2,72 @@
 
 Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what changed for someone using the skill.
 
-## Unreleased
+## 0.5.0 - 2026-12-29
 
-- New skill, `responsible-charge`: what a licensed engineer has to do before sealing a job that arrives as plans an owner,
-  a contractor or an AI drew. It holds a short protocol (three tests for independent work, ten decisions that have to be
-  the engineer's, eight steps, who does what), what the boards' own text says in Florida, Texas, Missouri and Oregon with
-  links and the date read, contract and client wording, and `gate.py`, which checks the job's record. The gate stops when
-  the job is set up as "review and stamp", when a decision was made after the sheets were drawn, when a source or a reason
-  leans on the client's set, when an open item is left on the sheets, or when a file changed after it was checked. It never
-  calls a set approved or sealed. Version 0.1; no board has reviewed it.
-- The drawing skill treats plans that someone else drew as the brief: their engineering values come in as open items
-  until the engineer decides them.
+- New skill, `responsible-charge`, version 2.0: how a licensed engineer gets from plans that an owner, a contractor,
+  another engineer or an AI prepared to sealed documents. A client may bring a complete proposed design. The engineer
+  sets the design basis, evaluates each proposed item directly, keeps what is right, and issues documents prepared under
+  their own control. A set that matches the proposal in every value is a normal result and raises no warning. (Version
+  0.1 was merged in pull request 53 and never released. This replaces it.)
+  - `gate.py` reports each finding as BLOCK, REVIEW, ADVISORY or INFO. Every BLOCK names its origin (law, safety,
+    contract, firm policy or the record) and says what is wrong, why, which authority applies, what it affects and how
+    to fix it. A REVIEW is a question the engineer settles with a short written answer. It checks one step at a time
+    (`intake`, `engineering`, `preliminary`, `final`, `issued`), prints JSON with `--json`, and never calls a set
+    approved, compliant or sealed.
+  - The rules file gives every rule an id, its kind of authority, citation, link, date read, effective date, when it
+    applies and what the gate does with it. Only a statute, rule, adopted code or contract can stop the gate as law.
+    Board guidance, ethics opinions and model rules are shown as advice. A rule from one state is never applied in
+    another, and a state with no rules on file is handled by the engineer's own review instead of a stop.
+  - Read again from current sources: Florida (2026 statutes; the Board's rule compilation as of October 5, 2026,
+    including the June 2026 amendment to the responsible charge definition), Texas (the Board's handbook effective
+    December 10, 2026) and Missouri (20 CSR 2030-13.010 as amended effective August 30, 2026). Florida's rule that
+    relying on a sealed soils report or survey is not adopting it, and Texas's rule that building on another license
+    holder's work needs written notice whether or not that work was sealed, are now both in the gate.
+  - Outside documents are classified one by one (owner sketch, AI drawing, stock plan, product approval, another
+    engineer's sealed or unsealed work, and so on) and each kind has its own path. AI involvement changes nothing.
+    Document rights are tracked apart from engineering rules.
+  - One acceptance by the engineer covers a whole group of decisions. Each accepted item is fingerprinted with
+    everything it rests on, so a change reopens what depends on it and nothing else: `--affected` lists it. A
+    restyled sheet asks for a document review and reopens no calculation.
+  - A firm policy file (`assets/policy.json`) holds what does not change per job: licenses, approved tools, checking
+    by risk level, and an AI quality policy that asks for high reasoning or better on engineering analysis and names
+    no model. It is labelled as firm policy everywhere it shows. `assets/policy.oasis.example.json` shows Oasis's own
+    configuration: the issued set produced by the firm, high reasoning or an equivalent as the minimum, and the
+    highest practical setting preferred for safety-critical work. An equivalent validated workflow stands in for a
+    setting, and a level a provider adds later goes on the ladder in the policy file.
+  - Which policy runs is never a guess. The gate looks for `--policy FILE`, then the file named by the environment
+    variable `RESPONSIBLE_CHARGE_POLICY`, then `policy.json` beside the record, then the public default. A firm sets
+    the variable once and every job runs under the firm's file, with nothing copied into job folders. A policy that
+    was asked for and is missing, unreadable or invalid stops the run with exit code 1: the gate does not fall back to
+    the default. A misspelt requirement or level counts as invalid. Every result names the policy in force, on its
+    second line and under `policy` in the JSON.
+  - A stop is labelled law only for an obligation the text states. A firm's way of meeting it is labelled firm
+    policy, a technical requirement is labelled safety, and the protocol's own record keeping is labelled record.
+    Producing the issued set anew is Oasis policy. Under the default, sheets edited from a client's file are a
+    question for the engineer in every state, and another engineer's sealed sheets go through the successor
+    procedure untouched by that policy. A missing acceptance stops as record, with the rule behind it named: the
+    obligation to make or approve each decision is the law's, and what the gate can see is that the record of it is
+    missing.
+  - An acceptance is tied to a snapshot of what it covered. `--accept` writes the acceptance and its snapshot in one
+    step, for a whole group, and nothing writes a snapshot afterwards. `--fingerprint` fills in file fingerprints
+    only, so an approval given in the morning is never tied to a record changed in the afternoon. An approval on file
+    with no snapshot takes the engineer's confirmation of the record as it stands, once for the group: `--confirm`
+    writes the confirmation and its snapshot together. A fresh acceptance supersedes it just as well.
+  - Texas: the gate shows the notice duty at intake, holds the engineering step until the notice is on record, and
+    puts any gap between acceptance and notice to the engineer. It names no number of days, because the rule names
+    none.
+  - Ten generated examples (`assets/examples/`, A to J), an archive manifest (`--manifest`), a notice draft for an
+    earlier engineer (`--notice`, never sent), and `--migrate` for version 0.1 records. Migration keeps everything and
+    turns nothing into an acceptance.
+  - No longer required, because no rule we could cite asks for it: an alternative on every decision, a second
+    calculation for every calculation, a second person's QC or a reason for its absence, three decisions explained
+    aloud, a fixed order of dates between drawing and deciding, first client contact before the basis (outside
+    Missouri), and reasons that avoid mentioning the client's set.
+  - The protocol is not legal advice and no board has reviewed it.
+- The drawing skill treats plans that someone else prepared as valuable inputs: their engineering selections come in
+  as open items for the engineer to evaluate, and a correct one is kept word for word once accepted.
+- Documentation site: "Bring your own plans" for owners and builders, "AI-enabled engineering", the job record and
+  the ten examples.
 
 - Window openings now have a browser starter and matching Node command. ChatGPT or another assistant
   can prepare measurements for the same three-sheet template, with a layout check before download.

@@ -28,7 +28,7 @@ with your own company and logo in the title block.
 | Standard details the kit can draw | [Detail library](library/details/README.md) |
 | What a set of each project type usually contains | [Drawing map](library/drawing-map/types/README.md) |
 | How those three line up | [Libraries](library/README.md) |
-| Taking over plans that an owner, a contractor or an AI drew, before an engineer seals anything | [Responsible Charge Protocol](skills/responsible-charge/references/protocol.md) |
+| Engineering from plans that an owner, a contractor or an AI prepared | [Responsible Charge Protocol](skills/responsible-charge/references/protocol.md) |
 | An electrical panel schedule and riser for a house, ADU or tiny home | [Panel schedule kit](panel-schedule-kit/README.md) |
 | Wind pressures on windows, doors, walls and roofing, with the zone drawing | [Wind components and cladding kit](wind-cc-kit/README.md) |
 | A narrated HTML + MP4 video made from a drawing set (PDF or HTML) | [Sheet video](#videos-from-a-drawing-set) |
@@ -152,28 +152,38 @@ The tests exercise example exports, actual drawing scale in inches and millimetr
 issue checks, local paths containing reserved URL characters, and saving/reopening browser edits.
 They validate drafting behavior, not structural adequacy or engineer approval.
 
-## Taking over someone else's plans
+## Engineering from plans you already have
 
-Owners and contractors now bring plans that an AI drew, and ask an engineer to stamp them. The **responsible-charge**
-skill sets out what has to happen first. The plans are the brief. The engineer designs the job on their own record, draws
-their own set, and seals only that. The result may look nearly the same. What matters is who made the decisions, and the
-file that shows it.
+Owners, builders and contractors now arrive with detailed plans and calculations, often made with AI. We welcome them.
+The **responsible-charge** skill is how an engineer turns that work into sealed documents quickly and properly. The
+engineer sets the design basis, checks each proposed item directly, keeps what is right, changes what is not, and issues
+documents prepared under their own control. If the plans are right, the sealed set shows the same sizes, and nothing is
+changed for the sake of looking different.
 
-- [The protocol](skills/responsible-charge/references/protocol.md): what independent work means, the ten decisions that
-  have to be the engineer's, the eight steps, and what a machine may and may not do.
+- [The protocol](skills/responsible-charge/references/protocol.md): the core principle, what independent engineering
+  means, how each kind of outside document is used, another engineer's work, checking in proportion to risk, the AI
+  quality policy, and what a machine may and may not do.
 - [What the rules say](skills/responsible-charge/references/rules.md): Florida and Texas first, then Missouri, Oregon and
-  national guidance, each with its link and the date it was read.
-- [Contract and client wording](skills/responsible-charge/references/engagement.md), including an answer to "can you just
-  stamp it?"
-- A gate that checks a job's record before the engineer decides on the seal. Python standard library only:
+  national guidance. Every line names its kind of authority, its link and the date it was read. Law, guidance and
+  firm policy are kept apart.
+- [The job record](skills/responsible-charge/references/record.md): one file per job that fills in as the work is done,
+  with one acceptance by the engineer for a whole group of decisions.
+- [Client, proposal and contract wording](skills/responsible-charge/references/engagement.md), including an answer to
+  "can you just stamp my plans?"
+- [Ten worked examples](skills/responsible-charge/references/examples.md), from a perfect owner design to a successor
+  engineer, a design change and a review-only job.
+- A gate that says what stands between a job and its next step. Python standard library only:
 
   ```bash
   cd skills/responsible-charge
-  python scripts/gate.py assets/example/record.json --today 2026-12-29
+  python scripts/gate.py assets/examples/a-perfect-owner-design/record.json --today 2026-12-29
+  python scripts/gate.py assets/examples/h-material-design-change/record.json --today 2026-12-29
   ```
 
-The gate checks that a record is complete and in order. It cannot tell whether the record is true or the design is
-adequate, and it never calls a set approved or sealed. The protocol is not legal advice, and no board has reviewed it.
+Each finding is a BLOCK, a REVIEW question, an ADVISORY or INFO, and each BLOCK says whether it comes from law, safety,
+a contract, the firm's policy or the record itself. A design that matches the proposal is information, not a warning.
+The gate reads the record. It cannot tell whether the record is true or the design is adequate, and it never calls a
+set approved, compliant or sealed. The protocol is not legal advice, and no board has reviewed it.
 
 ## Videos from a drawing set
 
@@ -284,8 +294,12 @@ The drawing skill runs two Python scripts that ship in this repository, on the m
 - `scripts/print.py` is optional. If Playwright and Chromium are already installed, it opens that HTML in
   headless Chromium to save the PDF, run the layout check and write preview images. It installs nothing.
 
-The responsible-charge skill runs one script, `scripts/gate.py`. It reads the job record you name and the files that
-record lists, and prints what is open. It changes the record only to fill in file fingerprints, when you ask it to.
+The responsible-charge skill runs one script, `scripts/gate.py`. It reads the job record you name, the files that
+record lists and an optional firm policy file (named on the command line, by the environment variable
+`RESPONSIBLE_CHARGE_POLICY`, or kept beside the record), and prints what is open and which policy was in force. It
+writes a file only when you ask for a new record, a converted record or the rules page, and changes a record only to
+fill in file fingerprints or to record an acceptance or a confirmation you tell it the engineer gave. It never sends a
+notice.
 
 These two skills send nothing and fetch nothing: no network calls, no credentials, no hooks, no MCP servers
 and no telemetry. The video skill is different in one way: its one-time setup installs six Python packages from
@@ -320,7 +334,8 @@ To add an example set or change the kit, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - `skills/oasis-blueprints/`: the drawing skill: workflow, drawing kit, job types, fonts, and the minimal
   samples in `assets/samples/`
-- `skills/responsible-charge/`: the protocol for taking over plans someone else drew, the rules behind it, and the gate
+- `skills/responsible-charge/`: the protocol for engineering from plans someone else prepared, the rules behind it, the
+  job record, ten examples, and the gate
 - `examples/sheet-sets/`: the showcase sets (project file, previews, and for the sunroom and the site plan their own
   drawing code); the built sets are linked above
 - `library/details/`: the detail library, one folder per collection
