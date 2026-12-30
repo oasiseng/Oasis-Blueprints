@@ -1,0 +1,12 @@
+{
+  "deck": {"fits": ["deck", "platform", "freestanding deck"], "shows": "A freestanding wood deck, drawn from its project file."},
+  "sunroom-repair": {"fits": ["sunroom", "porch", "patio roof", "lanai", "repair"], "shows": "New rafters, columns and sheathing on an existing sunroom."},
+  "manufactured-home": {"fits": ["manufactured home", "mobile home", "pier foundation", "entry deck"], "shows": "A pier foundation, a site plan and entry decks."},
+  "swimming-pool": {"fits": ["pool", "spa", "child barrier", "pool equipment"], "shows": "An in-ground pool: shell, barrier, piping, equipment and electrical."},
+  "site-plan": {"fits": ["site plan", "plot plan", "garage", "shed", "metal building", "setbacks"], "shows": "A site plan for a detached metal garage."},
+  "detached-patio-cover": {"fits": ["patio cover", "pergola", "carport", "open cover"], "shows": "A freestanding patio cover with framing, elevations and wind pressures."},
+  "residential-set": {"fits": ["house", "new home", "addition", "floor plan", "electrical plan"], "shows": "A full set for a new single family home."},
+  "adu": {"fits": ["ADU", "guest house", "tiny house", "studio", "small building"], "shows": "A full set for a detached studio with a covered porch.", "title": "Detached ADU", "sheet_count": 23},
+  "window-opening": {"fits": ["window", "door", "wider opening", "header"], "shows": "A homeowner draft for widening a window opening.", "title": "Window opening modifications", "sheet_count": 3},
+  "detail-library": {"fits": ["standard details", "typical details", "connections"], "shows": "The standard details, laid out on sheets."}
+}

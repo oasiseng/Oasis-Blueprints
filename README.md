@@ -120,6 +120,11 @@ bundled with the skill, which the tests also use; they are not the same sets. To
 - **As a Claude plugin.** The plugin is the [`plugin/`](plugin/README.md) folder: the skills, the agent, and the detail
   library. In Claude Code: `/plugin install oasis-blueprints --marketplace oasiseng/Oasis-Blueprints`. Then ask for a
   drawing set and describe the job.
+- **From the Claude directory, to plan first.** The
+  [directory listing](https://claude.ai/customize/plugins/id/89cb117e-e467-4faf-b1f5-fb1c1a670f24%40anthropic-plugin-directory?via=directory)
+  (you need to be signed in to Claude) is the plan and review edition. It works out the sheets, the details and the
+  open questions, or checks a set you have. It does not draw. When a plan is ready it offers to prepare the project
+  file, and the full plugin above draws the sheets from it.
 - **As a skill.** Download `oasis-blueprints.zip` from the [latest release](https://github.com/oasiseng/Oasis-Blueprints/releases/latest)
   or from [oasisengineering.com/blueprints](https://oasisengineering.com/blueprints/), and upload it where your assistant manages skills. The same folder loads in other assistants that
   support Agent Skills, including ChatGPT. The release ZIP includes the detail libraries, drawing map,
