@@ -155,8 +155,9 @@ FLAGGED = re.compile(
     r"\b(un)?install\w*|\bdownload\w*|\b(npm|npx|pnpm|yarn|bun|pip3?|pipx|uvx?|poetry|conda|brew|homebrew|apt-get|yum|dnf|cargo|winget|choco|git|sudo|"
     r"bash|zsh|powershell|curl|wget|chmod|ssh|docker|python3?|setup|credentials?|hooks?|mcp|subagents?)\b|\bdata:|&#|&[a-z]+;|<https?:|"
     r"#[0-9a-f]{6}`|`[A-Za-z]\w*\.(?!json|md)\w+`|\.(sh|py|js|env|toml|ya?ml)\b|\b(claude|agents)\.md\b|(?<![\w-])--[a-z]", re.I)
-# Ordinary words that are also a command, even across a line break: "the Claude plugin directory", "sentence case in panels"
-SPLIT_COMMAND = re.compile(r"\bclaude\s+(plugin|mcp)\b|\bcase\s+in\b", re.I)
+# Ordinary words that are also a command, even across a line break: "the Claude plugin directory", "sentence case in panels",
+# and "dash", which is a shell
+SPLIT_COMMAND = re.compile(r"\bclaude\s+(plugin|mcp)\b|\bcase\s+in\b|\b(da|k|c|tc)sh\b", re.I)
 # Addresses are accepted in a new plugin, but once it is live they stop an update unless only these files hold them
 ADDRESS = re.compile(r"https?://|\bwww\.|\b[a-z0-9-]+\.(com|org|net|io|dev|ai)\b", re.I)
 ADDRESS_FILES = {"README.md", "LICENSE", ".claude-plugin/plugin.json"}

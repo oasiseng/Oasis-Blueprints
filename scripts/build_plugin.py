@@ -122,6 +122,10 @@ def lite_standard(text):
         ("(N), (E), O.C., TYP., V.I.F., SEE 4/S1.0.", "new, existing, on center, typical, verify in field."),
         # "case ... in" is shell syntax to the directory's check; the rest are symbols no other file in the edition has
         ("- Sentence case in panels and notes; UPPER CASE only inside drawings,", "- Panels and notes read like normal sentences. Use all capitals only inside drawings,"),
+        # "| dash |" in a table reads as a pipe into the dash shell
+        ("| long dash |", "| broken line, long strokes |"),
+        ("| short dash |", "| broken line, short strokes |"),
+        ("| dash |", "| broken line |"),
         ("| Red + triangle |", "| Red with a triangle |"),
         ("| Return, treated water going back |", "| Treated water going back to the pool |"),
         ("does not say which is\nwhich, so each line", "does not tell them\napart, so each line"),
