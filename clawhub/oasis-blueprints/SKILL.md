@@ -119,6 +119,14 @@ clipped notes, misplaced leaders, and legible dimensions. Verify PDF page size a
 scale; a 192 in span at 1:24 must occupy 8 in. Print at 100% on the specified paper size; resizing
 changes physical scale. The isometric illustration is not to scale.
 
+A set with status `permit` or `construction` also goes through `scripts/release_check.py`, which `print.py`
+runs by itself (it needs `pymupdf` and `pillow`; without them a construction set exits 4 and is not checked).
+It fails on anything a reader cannot see: hidden or covered text, notes, attachments, scripts, extra metadata,
+local paths. Over 10 MB it saves a `-light.pdf` beside the PDF with the heaviest sheets as images, each compared
+with the original. Look at those sheets before offering the copy, and say text on them cannot be searched.
+Sealing comes last: never rewrite or compress a signed PDF. Send recipients the PDF. The HTML holds the whole
+project file, so it stays with the engineer.
+
 If PDF tooling is unavailable, deliver the HTML with that limitation stated. Open it in an available
 browser to inspect its layout badge and drawing, or state that visual/layout checking remains
 unverified. Manual Chrome/Edge Print / Save as PDF is an alternative, using actual size and the

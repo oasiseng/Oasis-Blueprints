@@ -2,6 +2,14 @@
 
 Versions follow `plugin/.claude-plugin/plugin.json`. Each entry says what changed for someone using the skill.
 
+## Unreleased
+
+- New `release_check.py`, run by `print.py` on every set issued for permit or released for construction. It fails when
+  the PDF holds anything a reader cannot see (hidden, covered or off-sheet text, notes, attachments, scripts, form
+  fields, extra metadata, local file paths). Over 10 MB it names the heaviest sheets and saves a light copy with them
+  as images, after comparing each one with the original. It refuses a PDF that is already signed. A set released for
+  construction does not pass without this check. It needs PyMuPDF and Pillow.
+
 ## 0.5.0 - 2026-12-29
 
 - New skill, `responsible-charge`, version 2.0: how a licensed engineer gets from plans that an owner, a contractor,

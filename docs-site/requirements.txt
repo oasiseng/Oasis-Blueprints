@@ -2,3 +2,5 @@
 playwright==1.65.2
 # read by tests/test_plugin_bundle.py (the ClawHub SKILL.md front matter), which the docs workflow runs
 pyyaml==6.0.3
+pymupdf
+pillow
