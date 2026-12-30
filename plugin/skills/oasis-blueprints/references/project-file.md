@@ -31,10 +31,7 @@ address, a new note or an engineer's answer is an edit to this file and a rebuil
 
 ## `firm` (or `brand.json`)
 
-```json
-{ "name": "Your Company, LLC", "wordmark": "Your Company", "logo": "", "accent": "#1f63d6",
-  "lines": ["123 Main St", "City, ST 00000", "Firm license no. 00000", "P: 000-000-0000", "Website"] }
-```
+Example: `{ "name": "Your Company, LLC", "wordmark": "Your Company", "logo": "", "accent": "#1f63d6", "lines": ["123 Main St", "City, ST 00000", "Firm license no. 00000", "P: 000-000-0000", "Website"] }`
 
 `logo` is a path (relative to the project file or the brand file); the full edition embeds it. Without a logo the first word of `wordmark` is set large and the rest small. `accent` colours the
 wordmark only: it does not change the blue that means "new work". `brand.json` may hold these keys
@@ -111,11 +108,7 @@ An existing unanswered item keyed `criteria` represents these blanks until it is
 
 ## `openItems`
 
-```json
-{ "key": "anchor", "title": "Column base anchorage",
-  "text": "Anchor type, size, embedment and edge distance into the existing concrete.",
-  "who": "Engineer", "answer": "" }
-```
+Example: `{ "key": "anchor", "title": "Column base anchorage", "text": "Anchor type, size, embedment and edge distance into the existing concrete.", "who": "Engineer", "answer": "" }`
 
 - `key`: short, unique, letters and digits. It is how text and drawing code refer to the item.
 - `text`: what is needed, specific enough to answer in one line.
@@ -132,11 +125,7 @@ the drawing assumes.
 
 ## `sheets`
 
-```json
-[ { "no": "S0.0", "type": "cover",    "name": "Cover, scope and notes", "what": "..." },
-  { "no": "A0.1", "type": "reserved", "name": "Site plan", "what": "Reserved. Site plan to be added." },
-  { "no": "S1.0", "type": "field",    "name": "Framing plan, section and details", "what": "..." } ]
-```
+Example: `[ { "no": "S0.0", "type": "cover", "name": "Cover, scope and notes", "what": "..." }, { "no": "A0.1", "type": "reserved", "name": "Site plan", "what": "Reserved. Site plan to be added." }, { "no": "S1.0", "type": "field", "name": "Framing plan, section and details", "what": "..." } ]`
 
 `cover` and `field` once each; `reserved` holds a place for a sheet that comes from elsewhere.
 `what` is the line in the sheet index.
@@ -147,13 +136,7 @@ A library detail is a drawing converted from CAD and kept as data, one `<id>.jso
 (schema `oasis-blueprints/detail/0.1`). A sheet of type `details` lays them out in rows, numbered
 1, 2, 3 on that sheet, each at its own scale:
 
-```json
-"library": "path/to/library",
-"sheets": [
-  { "no": "S5.0", "type": "details", "name": "Standard details",
-    "details": ["cde3eaaa", { "id": "8de7e595", "title": "Strip footing at masonry wall", "note": "Typical" }] }
-]
-```
+Example: `"library": "path/to/library", "sheets": [ { "no": "S5.0", "type": "details", "name": "Standard details", "details": ["cde3eaaa", { "id": "8de7e595", "title": "Strip footing at masonry wall", "note": "Typical" }] } ]`
 
 - `library` is the folder that holds the detail files (directly, in its `kit` subfolder, or one folder below either). Without it,
   the full edition uses the library it carries. The details a set uses are embedded in the built file.

@@ -38,7 +38,7 @@ drawing set.
 | [references/project-file.md](references/project-file.md) | The project file: every field, with the rules for open items and details |
 | [assets/samples/deck/project.json](assets/samples/deck/project.json), [assets/samples/sunroom/project.json](assets/samples/sunroom/project.json) | Two sample project files. Samples of the format only, never of a design |
 | [assets/brand.example.json](assets/brand.example.json) | The company block for the title block |
-| [assets/examples.json](assets/examples.json) | The finished example sets in the repository, what each is good for and its sheets |
+| [assets/examples.json](assets/examples.json) | The finished example sets published on GitHub, what each is good for and its sheets |
 | [assets/library/type-map.json](assets/library/type-map.json) | How project types, sheet kinds and detail categories line up |
 | [assets/library/drawing-map/index.json](assets/library/drawing-map/index.json) | The project types that have a map, with how many past sets each is built from |
 | `assets/library/drawing-map/types/<type>__<variant>.json` | For one project type: the sheets, details and note blocks past sets contained, and how often |
@@ -56,7 +56,7 @@ anything you add from general knowledge as general practice. An answer without t
 had without this plugin.
 
 Then name the closest finished example, in a sentence: what it shows, how many sheets it has, and that it is a sample
-in the repository, not a design to copy.
+published on GitHub, not a design to copy.
 
 ## Plan a set
 

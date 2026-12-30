@@ -1,5 +1,5 @@
 {
-"_about":"Finished example sets in the Oasis Blueprints repository, with placeholder names. Each is a sample of what a set looks like, not a design to copy.",
+"_about":"Finished example sets that Oasis Blueprints publishes on GitHub, with placeholder names. Each is a sample of what a set looks like, not a design to copy.",
 "examples":[
 {"example":"deck","title":"Backyard Deck","fits":["deck","platform","freestanding deck"],"shows":"A freestanding wood deck, drawn from its project file.","sheet_count":2,"sheets":["Cover, scope and notes","Framing plan, section and details"],"drawn_from":"project file"},
 {"example":"sunroom-repair","title":"Rear Sunroom","fits":["sunroom","porch","patio roof","lanai","repair"],"shows":"New rafters, columns and sheathing on an existing sunroom.","sheet_count":3,"sheets":["Cover, scope and notes","Site plan","Framing plan, section and details"],"drawn_from":"project file and its own drawing code"},
