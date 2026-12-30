@@ -161,6 +161,36 @@ def lite_json(rel, data):
     return data
 
 
+def lite_examples():
+    """The finished examples in the repository, so the edition can point a person to the closest one. The folder names
+    come from examples/, what each is good for from directory-edition/examples.json. A folder without an entry stops the
+    build, so a new example is not forgotten."""
+    about = json.loads((ROOT / "directory-edition/examples.json").read_text(encoding="utf-8"))
+    folders = {}
+    for path in tracked("examples"):
+        parts = path.parts
+        if parts[1] == "sheet-sets" and len(parts) > 3:
+            folders[parts[2]] = ROOT.joinpath(*parts[:3])
+        elif parts[1] != "sheet-sets" and len(parts) > 2:
+            folders[parts[1]] = ROOT.joinpath(*parts[:2])
+    if set(folders) != set(about):
+        raise SystemExit("directory-edition/examples.json does not match examples/: %s" % ", ".join(sorted(set(folders) ^ set(about))))
+    out = []
+    for slug, entry in about.items():
+        row = {"example": slug, "title": entry.get("title"), "fits": entry["fits"], "shows": entry["shows"]}
+        source = folders[slug] / "project.json"
+        if source.is_file():
+            project = json.loads(source.read_text(encoding="utf-8"))
+            sheets = project.get("sheets", [])
+            row.update(title=project["project"]["title"], sheet_count=len(sheets), sheets=[s["name"] for s in sheets],
+                       drawn_from="project file and its own drawing code" if any(folders[slug].glob("*.js")) else "project file")
+        else:
+            row.update(sheet_count=entry["sheet_count"], drawn_from="finished copy, to look at")
+        out.append(row)
+    return {"_about": "Finished example sets in the Oasis Blueprints repository, with placeholder names. Each is a sample of what a set "
+                      "looks like, not a design to copy.", "examples": out}
+
+
 def build_lite(dest):
     """The directory edition for an organization that is not Verified: Markdown and JSON only, no icon.
     dest/plugin is the plugin folder; dest itself is the root of the branch the directory tracks."""
@@ -206,6 +236,7 @@ def build_lite(dest):
     brand["firm"]["lines"] = ["Website" if "www." in line else line for line in brand["firm"]["lines"]]
     (skill / "assets").mkdir(parents=True, exist_ok=True)
     (skill / "assets" / "brand.example.json").write_text(json.dumps(brand, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (skill / "assets" / "examples.json").write_text(compact(lite_examples()) + "\n", encoding="utf-8")
     for source in tracked("skills/oasis-blueprints/assets/samples", "library"):
         rel = source.relative_to("library") if source.parts[0] == "library" else None
         if source.suffix != ".json" or any(part.startswith(".") for part in source.parts):

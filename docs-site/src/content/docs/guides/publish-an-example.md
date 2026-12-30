@@ -15,7 +15,9 @@ builds it, prints it and audits it on every push to `main`. Publishing an exampl
 2. Replace every real name, address and number with the placeholders in
    [Contributing](/project/contributing/#anonymizing-a-real-job): `Your Company`, `123 Example St`,
    `Anytown, FL 00000`, `EX-001`, `PERMIT-000000`.
-3. Run the checks:
+3. Add a line for it in `directory-edition/examples.json`: what it is good for and what it shows. The plugin in the
+   Claude directory uses that list to point people to the closest example.
+4. Run the checks:
 
    ```bash
    python scripts/check_examples.py
@@ -23,7 +25,7 @@ builds it, prints it and audits it on every push to `main`. Publishing an exampl
    python scripts/build_examples.py
    ```
 
-4. Open a pull request. The pull request template has a short checklist.
+5. Open a pull request. The pull request template has a short checklist.
 
 The folder name is the address: `carport` is published at `/examples/carport/`, its live set at
 `/examples/carport/set/`, its PDF at `/examples/carport/sheet-set.pdf`. The gallery lists examples in the order they

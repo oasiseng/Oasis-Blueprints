@@ -15,6 +15,7 @@ open source: see "The full edition" below.
 | "What sheets does a permit set for a detached ADU need?" | A proposed sheet index for that project type, with how common each sheet was across past permit sets |
 | "Plan the drawings for a 12 by 16 ft deck." | The sheet list, candidate standard details, and every question the engineer still has to answer |
 | "Write the project file for this job." | A `project.json` in the Oasis Blueprints format, ready for the full edition to build from |
+| "Yes, get it ready to draw." | The project file, the questions to answer first, and a request to paste into the full edition, which draws the sheets |
 | "Review this plan set. What is missing?" | A completeness check against the sheet standard and against what sets of that type usually contain |
 
 ## What is inside
@@ -24,6 +25,7 @@ One skill, `oasis-blueprints`, with:
 - the sheet standard: what each sheet is for, what the colours mean, how notes are worded
 - the project file reference and two sample project files
 - a drawing map: what past permit sets of each project type contained (sheets, details, note blocks), as counts
+- an index of the finished example sets in the repository, to show the one closest to your job
 - the index of the standard detail library: title, category, scale, and whether the engineer has checked each one
 
 The drawing map counts what past sets contained. It is evidence, not a code requirement.
@@ -45,6 +47,11 @@ The plugin collects nothing and sends nothing to Oasis Engineering. Full stateme
 (also in this folder as `PRIVACY.md`).
 
 ## The full edition
+
+This edition plans the set; the full edition draws it. When a plan is ready, Claude offers to prepare the job for the
+full edition and does so only if you say yes. You then add the full edition yourself, give it the project file, and get
+true-scale draft sheets as HTML and PDF. It also has the drawing code, the standard details as drawings, and worked
+examples: a deck, a sunroom, a site plan, a pool and a manufactured home foundation among them.
 
 Source, examples and documentation: [repository](https://github.com/oasiseng/Oasis-Blueprints) and
 [documentation site](https://docs.oasisengineering.com). This edition is built from that repository.

@@ -140,6 +140,17 @@ class DirectoryEdition(unittest.TestCase):
         self.assertIn("| Vacuum | ochre | broken line, long strokes |", text)
         self.assertNotIn("`", text)
 
+    def test_examples_index(self):
+        """Every example folder is in the edition's index, so the plugin can point to it."""
+        index = json.loads((self.plugin / "skills/oasis-blueprints/assets/examples.json").read_text(encoding="utf-8"))["examples"]
+        by_name = {e["example"]: e for e in index}
+        for source in (ROOT / "examples/sheet-sets").glob("*/project.json"):
+            project = json.loads(source.read_text(encoding="utf-8"))
+            self.assertEqual(by_name[source.parent.name]["title"], project["project"]["title"])
+            self.assertEqual(by_name[source.parent.name]["sheet_count"], len(project["sheets"]))
+        self.assertIn("adu", by_name)
+        self.assertIn("window-opening", by_name)
+
     def test_search_patterns_are_caught(self):
         with tempfile.TemporaryDirectory(prefix="oasis-code-") as tmp:
             (Path(tmp) / "rules.json").write_text(r'{"any": ["(?<![a-z])cmu", "\\d+ feet"]}', encoding="utf-8")
