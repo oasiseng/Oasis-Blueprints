@@ -36,11 +36,11 @@ apart, so each line takes a colour of its own.
 | Line | Colour | Drawn as |
 |---|---|---|
 | Suction, on its way to a pump | orange-brown | solid, the heaviest |
-| Vacuum | ochre | long dash |
+| Vacuum | ochre | broken line, long strokes |
 | Treated water going back to the pool | green | solid |
-| Water features: jets, bubblers, fountains | steel blue | dash |
+| Water features: jets, bubblers, fountains | steel blue | broken line |
 | Fill and overflow | plum | solid, thin |
-| Low-voltage conduit | purple | short dash |
+| Low-voltage conduit | purple | broken line, short strokes |
 | Bare copper bonding wire | copper | solid, on the electrical sheet only |
 
 - A line keeps its colour on every view: plan, section, diagram, picture and steps.
