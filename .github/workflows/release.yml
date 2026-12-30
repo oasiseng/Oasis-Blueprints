@@ -30,7 +30,7 @@ jobs:
         run: python scripts/package_skill.py oasis-blueprints.zip
       - name: Install export dependencies
         run: |
-          python -m pip install playwright
+          python -m pip install playwright pymupdf pillow
           python -m playwright install --with-deps chromium
       - name: Test the release artifact in isolation
         env:

@@ -4,6 +4,10 @@
 
     python print.py sheet-set.html sheet-set.pdf [--png preview-]
 
+A set issued for permit or released for construction then goes through release_check.py: nothing hidden in the
+PDF, and a light copy when it is too large to send. That part needs PyMuPDF and Pillow. A set released for
+construction does not pass without it (exit 4).
+
 Exits 2 when the audit finds anything (overflow, wrong scale, open items on an issued set), so a set
 with problems is not issued by accident. --png also writes one image per sheet for a visual check.
 
@@ -18,6 +22,7 @@ from pathlib import Path
 def main():
     ap = argparse.ArgumentParser(description="Print an HTML sheet set to PDF and run the layout audit.")
     ap.add_argument("html"), ap.add_argument("pdf"), ap.add_argument("--png", help="prefix for one preview image per sheet")
+    ap.add_argument("--limit", type=float, default=10, help="size in MB that calls for a light copy of an issued set")
     a = ap.parse_args()
     try:
         from playwright.sync_api import sync_playwright
@@ -55,8 +60,15 @@ def main():
             page.add_style_tag(content="#ui,#audit{display:none!important} #set{zoom:1!important}")
             for i, sh in enumerate(page.query_selector_all(".sheet")):
                 sh.screenshot(path="%s%d.png" % (a.png, i))
+        status = page.evaluate("typeof PROJECT === 'undefined' ? '' : PROJECT.status") or ""
         browser.close()
-        sys.exit(2 if (audit or errors) else 0)
+    code = 0
+    if status in ("permit", "construction"):
+        from release_check import check
+        code = check(a.pdf, a.limit)
+        if code == 4 and status == "permit":
+            code = 0
+    sys.exit(2 if (audit or errors) else code)
 
 
 if __name__ == "__main__":
