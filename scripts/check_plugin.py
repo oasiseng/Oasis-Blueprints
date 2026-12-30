@@ -161,6 +161,9 @@ SPLIT_COMMAND = re.compile(r"\bclaude\s+(plugin|mcp)\b|\bcase\s+in\b|\b(da|k|c|t
 # Addresses are accepted in a new plugin, but once it is live they stop an update unless only these files hold them
 ADDRESS = re.compile(r"https?://|\bwww\.|\b[a-z0-9-]+\.(com|org|net|io|dev|ai)\b", re.I)
 ADDRESS_FILES = {"README.md", "LICENSE", ".claude-plugin/plugin.json"}
+# Once the plugin is live an update may hold no code block, and only the README may name the files and fields with links
+CODE_BLOCK = re.compile(r"^\s*(```|~~~)|<(pre|code)\b", re.I)
+LINK_NAMES = re.compile(r"\b(readme|changelog|homepage|repository)\b", re.I)
 CODE_LIKE = re.compile(r"\(\?[<:=!]|\\\\[a-zA-Z.]|\$\{|\$\(|&& ")
 
 
@@ -212,6 +215,10 @@ def community(plugin):
                 out.append("word or form the directory reads as a command: %s:%d %s" % (r, n, FLAGGED.search(line).group(0)))
             if ADDRESS.search(line) and r not in ADDRESS_FILES:
                 out.append("web address outside the README and plugin.json: %s:%d %s" % (r, n, ADDRESS.search(line).group(0)))
+            if CODE_BLOCK.search(line):
+                out.append("code block, which stops an update to a live plugin: %s:%d" % (r, n))
+            if LINK_NAMES.search(line) and r not in ADDRESS_FILES:
+                out.append("names a file or field that holds links: %s:%d %s" % (r, n, LINK_NAMES.search(line).group(0)))
             if CODE_LIKE.search(line):
                 out.append("search pattern or shell variable in text: %s:%d" % (r, n))
             if INSTALL_LINE.search(line):
