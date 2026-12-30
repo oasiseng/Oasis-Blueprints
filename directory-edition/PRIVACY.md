@@ -3,8 +3,8 @@
 Last updated: December 29, 2026
 
 This page covers the plan and review edition of the Oasis Blueprints plugin, the one listed in Anthropic's
-directory. It is published by Oasis Engineering, LLC. The full edition has its own statement in the main branch of the
-same repository.
+directory. It is published by Oasis Engineering, LLC. The full edition has its own statement, published
+with it on GitHub.
 
 ## In short
 
@@ -37,7 +37,7 @@ The plugin is meant for professionals and property owners. It is not intended fo
 
 ## Changes
 
-Changes to this page are made in this file, and its history is public in the repository.
+Changes to this page are made in this file, and its history is public on GitHub.
 
 ## Contact
 

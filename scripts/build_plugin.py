@@ -187,7 +187,7 @@ def lite_examples():
         else:
             row.update(sheet_count=entry["sheet_count"], drawn_from="finished copy, to look at")
         out.append(row)
-    return {"_about": "Finished example sets in the Oasis Blueprints repository, with placeholder names. Each is a sample of what a set "
+    return {"_about": "Finished example sets that Oasis Blueprints publishes on GitHub, with placeholder names. Each is a sample of what a set "
                       "looks like, not a design to copy.", "examples": out}
 
 
@@ -229,6 +229,8 @@ def build_lite(dest):
                           ('"www.example.com"', '"Website"'),
                           (" or a `data:` URI; build.py embeds\nit.", "; the full edition embeds it."),
                           (" The public example sets in `examples/sheet-sets/` use it.", "")))
+    # once the plugin is live, the directory refuses any update that has a code block in it
+    text = re.sub(r"^```\w*\n(.*?)\n```$", lambda m: "Example: `%s`" % " ".join(m.group(1).split()), text, flags=re.M | re.S)
     head, _, rest = text.partition("\n")
     (skill / "references" / "project-file.md").write_text(head + "\n\n" + LITE_NOTE + rest.lstrip("\n"), encoding="utf-8")
     brand = json.loads((ROOT / "skills/oasis-blueprints/assets/brand.example.json").read_text(encoding="utf-8"))
